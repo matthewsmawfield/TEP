@@ -1,0 +1,463 @@
+{
+  "step": "step_53b_unified_compact_bodies",
+  "timestamp_utc": "2026-12-08T10:39:48.542821+00:00",
+  "purpose": "issues.md #139 red-team minimal action: unified two-branch kinetic+potential NS/WD interior solve for PSR J1738+0333; computes the selected-action leaking-branch charges and the actual stellar-surface Gauss-flux responses to a common orbital-local field under the symmetric same-equation treatment",
+  "operator": "two_branch",
+  "equation": "(1/r^2)d/dr[r^2 P_,X u'] = dV_eff/du; P_,X=(k/sqrt2)(c|u'|/H0)+(c u'/H0)^2; V_eff=lambda u^4/4+rho e^-u",
+  "scope_control_not_closure": [
+    "static, spherical, uniform-mean-density, isolated bodies",
+    "no relativistic compactness structure",
+    "no equilibrium-structure (DEF-type) sensitivity/backreaction",
+    "no time-dependent radiation sourcing",
+    "multi-centre problem and its error bound are not solved"
+  ],
+  "validity_note": "Both bodies are solved with the SAME unified two-branch kinetic+potential equation, so the symmetric invalidity concern is addressed for the STATIC FIXED-STRUCTURE flux-response channel. The full DEF scalar charges require relativistic equilibrium-mass sensitivities that this solve deliberately does not claim.",
+  "claim_status": "Selected-action static fixed-structure flux-response channel computed; full relativistic DEF compact-body dipole closure open.",
+  "full_def_equilibrium_sensitivity_computed": false,
+  "radiation_inputs": {
+    "path": "results/step_69_dipole_transmission.json",
+    "sha256": "008443bc4b7d5d9f447fc2ffc88e6f41a8914d48e9ba1563b3b7f44be494313d",
+    "T_amp_two_branch": 0.011714461803404299,
+    "bound_KD_0p5": 0.00400278170161947,
+    "a_orb_m": 1728771367.1526408
+  },
+  "response_scan_grids": [
+    3000,
+    6000,
+    12000,
+    20000,
+    40000
+  ],
+  "ambient": {
+    "rho_amb_g_cm3": 1e-24
+  },
+  "branches": {
+    "lambda_ref": {
+      "lambda": 7.526e-71,
+      "NS": {
+        "u_int_over_u_eq": 2.277943668132066e-10,
+        "u_int_over_u_amb": 1675.0864832230134,
+        "Q_surf_over_Q_bare": 0.9510752062790383,
+        "retention_ratio_tailLen_over_R": 6023732380222.62,
+        "saturated": false,
+        "S_A_from_solve": 6.171072023974658e-06,
+        "final_res": 5.0792768263111136e-11,
+        "iters": 10,
+        "rho_bar_g_cm3": 401087891794543.44,
+        "charge_response_R_far_boundary": 0.9999999535150682,
+        "surface_response": 0.9999999535150612,
+        "core_response": 0.9999999535125985,
+        "orbital_local": {
+          "R_orb_field_tracking_weighted": 1.0000000005809015,
+          "resp_core_orb_loc": 1.0000000005785168,
+          "Q_enclosed_a_orb": 4350.0348911405545,
+          "a_orb_over_R": 144064.2805960534,
+          "surface_flux_response": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000000312255455,
+            "R_surface_uniform_field_shift_cross_check": -1.0000000306446477,
+            "uniform_cross_check_abs_difference": 5.808977743271271e-10,
+            "matter_contribution": -1.0000000312255455,
+            "potential_contribution": -1.8699288622286734e-17,
+            "decomposition_abs_residual": 1.8699288622286734e-17,
+            "max_abs_field_response_minus_one_inside_surface": 5.835254501818099e-10,
+            "Q_surface_enclosed": 4099.028070710016,
+            "delta_Q_surface_enclosed": -4099.028198704404,
+            "surface_node_index": 8571,
+            "body_radius_m": 12000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "Q_a_orb_over_Q_bare": 1.009314954677997
+        }
+      },
+      "WD": {
+        "u_int_over_u_eq": 6.011021859460107e-07,
+        "u_int_over_u_amb": 2652.470477196754,
+        "Q_surf_over_Q_bare": 0.9510752465801346,
+        "retention_ratio_tailLen_over_R": 770389754.3418493,
+        "saturated": false,
+        "S_A_from_solve": 9.771785827292334e-06,
+        "final_res": 6.593682408531406e-11,
+        "iters": 8,
+        "rho_bar_g_cm3": 85922.91626081901,
+        "charge_response_R_far_boundary": 0.00026529390667272225,
+        "surface_response": 0.00026529390663046926,
+        "core_response": 0.00026529390662884984,
+        "orbital_local": {
+          "R_orb_field_tracking_weighted": 1.0000000000022513,
+          "resp_core_orb_loc": 0.9999999999953857,
+          "Q_enclosed_a_orb": 539.2851735993153,
+          "a_orb_over_R": 172.87713671526407,
+          "surface_flux_response": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000002068147915,
+            "R_surface_uniform_field_shift_cross_check": -1.0000002068125016,
+            "uniform_cross_check_abs_difference": 2.289946010591848e-12,
+            "matter_contribution": -0.9999999882715422,
+            "potential_contribution": -2.185432494386114e-07,
+            "decomposition_abs_residual": 1.6343985114238436e-16,
+            "max_abs_field_response_minus_one_inside_surface": 4.614975068761851e-12,
+            "Q_surface_enclosed": 508.16720016232034,
+            "delta_Q_surface_enclosed": -508.16730525881394,
+            "surface_node_index": 8571,
+            "body_radius_m": 10000000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "Q_a_orb_over_Q_bare": 1.0093150035935952
+        }
+      },
+      "charge_flux_ratio_NS_over_WD": 0.9999999576257541,
+      "static_flux_response_dipole": {
+        "observable": "stellar-surface d ln Q(R_body) / d u_loc",
+        "R_NS_surface_dlnQ": -1.0000000312255455,
+        "R_WD_surface_dlnQ": -1.0000002068147915,
+        "delta_R_surface_point_estimate": 1.755892460320041e-07,
+        "response_grid_scan": {
+          "3000": {
+            "R_NS_surface_dlnQ": -0.9999999918820822,
+            "R_WD_surface_dlnQ": -1.0000002178501115,
+            "delta_R_surface": 2.259680292882038e-07,
+            "NS_uniform_cross_check_abs_difference": 2.0725865468307347e-11,
+            "WD_uniform_cross_check_abs_difference": 5.0177639820958575e-12,
+            "NS_matter_contribution": -0.9999999918820822,
+            "NS_potential_contribution": -1.8781223606501402e-17,
+            "WD_matter_contribution": -0.9999999983509608,
+            "WD_potential_contribution": -2.1949915069047544e-07
+          },
+          "6000": {
+            "R_NS_surface_dlnQ": -1.0000000186466702,
+            "R_WD_surface_dlnQ": -1.000000238923398,
+            "delta_R_surface": 2.2027672774704854e-07,
+            "NS_uniform_cross_check_abs_difference": 6.556200027318937e-11,
+            "WD_uniform_cross_check_abs_difference": 4.7346571108164426e-12,
+            "NS_matter_contribution": -1.0000000186466702,
+            "NS_potential_contribution": -1.87937831071417e-17,
+            "WD_matter_contribution": -1.0000000192773633,
+            "WD_potential_contribution": -2.1964603471195726e-07
+          },
+          "12000": {
+            "R_NS_surface_dlnQ": -1.0000000133424138,
+            "R_WD_surface_dlnQ": -1.0000001909328338,
+            "delta_R_surface": 1.7759041992526647e-07,
+            "NS_uniform_cross_check_abs_difference": 3.5693137334646963e-10,
+            "WD_uniform_cross_check_abs_difference": 1.1051159987118808e-12,
+            "NS_matter_contribution": -1.0000000133424138,
+            "NS_potential_contribution": -1.8725613410412614e-17,
+            "WD_matter_contribution": -0.9999999720823617,
+            "WD_potential_contribution": -2.1885047226534408e-07
+          },
+          "20000": {
+            "R_NS_surface_dlnQ": -1.0000000312255455,
+            "R_WD_surface_dlnQ": -1.0000002068147915,
+            "delta_R_surface": 1.755892460320041e-07,
+            "NS_uniform_cross_check_abs_difference": 5.808977743271271e-10,
+            "WD_uniform_cross_check_abs_difference": 2.289946010591848e-12,
+            "NS_matter_contribution": -1.0000000312255455,
+            "NS_potential_contribution": -1.8699288622286734e-17,
+            "WD_matter_contribution": -0.9999999882715422,
+            "WD_potential_contribution": -2.185432494386114e-07
+          },
+          "40000": {
+            "R_NS_surface_dlnQ": -0.9999999807352148,
+            "R_WD_surface_dlnQ": -1.0000002441393097,
+            "delta_R_surface": 2.6340409486902416e-07,
+            "NS_uniform_cross_check_abs_difference": 1.843973862492021e-10,
+            "WD_uniform_cross_check_abs_difference": 9.35473920549157e-13,
+            "NS_matter_contribution": -0.9999999807352148,
+            "NS_potential_contribution": -1.8722155352568152e-17,
+            "WD_matter_contribution": -1.000000025329173,
+            "WD_potential_contribution": -2.1881013661491485e-07
+          }
+        },
+        "delta_R_surface_grid_family_max": 2.6340409486902416e-07,
+        "surface_response_decomposition": {
+          "NS": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000000312255455,
+            "R_surface_uniform_field_shift_cross_check": -1.0000000306446477,
+            "uniform_cross_check_abs_difference": 5.808977743271271e-10,
+            "matter_contribution": -1.0000000312255455,
+            "potential_contribution": -1.8699288622286734e-17,
+            "decomposition_abs_residual": 1.8699288622286734e-17,
+            "max_abs_field_response_minus_one_inside_surface": 5.835254501818099e-10,
+            "Q_surface_enclosed": 4099.028070710016,
+            "delta_Q_surface_enclosed": -4099.028198704404,
+            "surface_node_index": 8571,
+            "body_radius_m": 12000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "WD": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000002068147915,
+            "R_surface_uniform_field_shift_cross_check": -1.0000002068125016,
+            "uniform_cross_check_abs_difference": 2.289946010591848e-12,
+            "matter_contribution": -0.9999999882715422,
+            "potential_contribution": -2.185432494386114e-07,
+            "decomposition_abs_residual": 1.6343985114238436e-16,
+            "max_abs_field_response_minus_one_inside_surface": 4.614975068761851e-12,
+            "Q_surface_enclosed": 508.16720016232034,
+            "delta_Q_surface_enclosed": -508.16730525881394,
+            "surface_node_index": 8571,
+            "body_radius_m": 10000000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          }
+        },
+        "field_tracking_diagnostic_not_flux_response": {
+          "R_NS_orb_field_tracking_weighted": 1.0000000005809015,
+          "R_WD_orb_field_tracking_weighted": 1.0000000000022513
+        },
+        "Q_a_orb_over_Q_bare_NS": 1.009314954677997,
+        "Q_a_orb_over_Q_bare_WD": 1.0093150035935952,
+        "alpha0_DEF": 1.4142135623730951,
+        "T_amp_two_branch": 0.011714461803404299,
+        "delta_alpha_eff_flux_response_grid_family_proxy": 4.363749988404395e-09,
+        "bound_KD_0p5": 0.00400278170161947,
+        "margin_KD_0p5_flux_response_grid_family_proxy": 917280.2548853371,
+        "passes_KD_0p5_flux_response_proxy": true,
+        "mechanism": "actual linearized stellar-surface Gauss-flux response on the leaking branch: both matter-dominated responses are close to -1; the residual NS-WD asymmetry is dominated by the WD potential-source contribution on the Cassini branch",
+        "numerical_residual_is_physical_prediction": false,
+        "grid_family_max_is_rigorous_continuum_upper_bound": false,
+        "orbital_zone_flux_used_for_margin": false,
+        "full_def_equilibrium_sensitivity_computed": false,
+        "far_boundary_diagnostic": {
+          "R_NS": 0.9999999535150682,
+          "R_WD": 0.00026529390667272225,
+          "note": "response to the artificial Dirichlet boundary at 1e8 body radii (1e15 m for the WD).  The WD attenuation accumulates in the far zone r > 1e13 m, i.e. 1e4-1e6 x the physical orbital separation; it is not the common orbital-local boundary perturbation used for the surface-flux response."
+        },
+        "scope": "static uniform-density spherical fixed-structure solve; relativistic equilibrium-mass sensitivities at fixed baryon number (the DEF backreaction channel), time-dependent sourcing, and the full multi-centre problem are not included.  The grid-family maximum is conservative within the tested resolutions, not a rigorous continuum bound.",
+        "multi_centre_conservativeness_proven": false
+      }
+    },
+    "lambda_cassini": {
+      "lambda": 7.526000000000001e-66,
+      "NS": {
+        "u_int_over_u_eq": 1.0531831845714819e-08,
+        "u_int_over_u_amb": 77664.64799107607,
+        "Q_surf_over_Q_bare": 0.9510752300792273,
+        "retention_ratio_tailLen_over_R": 130144017755.49234,
+        "saturated": false,
+        "S_A_from_solve": 0.000286119010186048,
+        "final_res": 3.349738386141012e-11,
+        "iters": 11,
+        "rho_bar_g_cm3": 401087891794543.44,
+        "charge_response_R_far_boundary": 0.9948556343919601,
+        "surface_response": 0.994855634391331,
+        "core_response": 0.9948556343846985,
+        "orbital_local": {
+          "R_orb_field_tracking_weighted": 1.00000000092811,
+          "resp_core_orb_loc": 1.0000000009208123,
+          "Q_enclosed_a_orb": 4350.0349680894815,
+          "a_orb_over_R": 144064.2805960534,
+          "surface_flux_response": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000000065501458,
+            "R_surface_uniform_field_shift_cross_check": -1.0000000056220075,
+            "uniform_cross_check_abs_difference": 9.281382329362486e-10,
+            "matter_contribution": -1.0000000065482801,
+            "potential_contribution": -1.8657938849407445e-12,
+            "decomposition_abs_residual": 1.7511436063142459e-16,
+            "max_abs_field_response_minus_one_inside_surface": 9.302796311061456e-10,
+            "Q_surface_enclosed": 4099.028173286176,
+            "delta_Q_surface_enclosed": -4099.028200135408,
+            "surface_node_index": 8571,
+            "body_radius_m": 12000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "Q_a_orb_over_Q_bare": 1.0093149725320383
+        }
+      },
+      "WD": {
+        "u_int_over_u_eq": 1.2529948101974095e-05,
+        "u_int_over_u_amb": 55290.72172124143,
+        "Q_surf_over_Q_bare": 0.9510752346549985,
+        "retention_ratio_tailLen_over_R": 16597572.215876484,
+        "saturated": false,
+        "S_A_from_solve": 0.0002036927608707061,
+        "final_res": 6.039742412325832e-11,
+        "iters": 9,
+        "rho_bar_g_cm3": 85922.91626081901,
+        "charge_response_R_far_boundary": 3.7365344888687904e-16,
+        "surface_response": 0.0,
+        "core_response": 0.0,
+        "orbital_local": {
+          "R_orb_field_tracking_weighted": 0.9999999999649395,
+          "resp_core_orb_loc": 0.9999999999718564,
+          "Q_enclosed_a_orb": 539.2851532764727,
+          "a_orb_over_R": 172.87713671526407,
+          "surface_flux_response": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0043955414184398,
+            "R_surface_uniform_field_shift_cross_check": -1.0043955414536636,
+            "uniform_cross_check_abs_difference": 3.5223823857677417e-11,
+            "matter_contribution": -1.000000000774485,
+            "potential_contribution": -0.00439554064395503,
+            "decomposition_abs_residual": 1.6479873021779667e-16,
+            "max_abs_field_response_minus_one_inside_surface": 3.6157632443689636e-11,
+            "Q_surface_enclosed": 508.1671937906236,
+            "delta_Q_surface_enclosed": -510.40086373842263,
+            "surface_node_index": 8571,
+            "body_radius_m": 10000000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "Q_a_orb_over_Q_bare": 1.0093149655577822
+        }
+      },
+      "charge_flux_ratio_NS_over_WD": 0.9999999951888441,
+      "static_flux_response_dipole": {
+        "observable": "stellar-surface d ln Q(R_body) / d u_loc",
+        "R_NS_surface_dlnQ": -1.0000000065501458,
+        "R_WD_surface_dlnQ": -1.0043955414184398,
+        "delta_R_surface_point_estimate": 0.0043955348682940265,
+        "response_grid_scan": {
+          "3000": {
+            "R_NS_surface_dlnQ": -0.9999999918555783,
+            "R_WD_surface_dlnQ": -1.0044146843393233,
+            "delta_R_surface": 0.004414692483745042,
+            "NS_uniform_cross_check_abs_difference": 4.9106052557590374e-11,
+            "WD_uniform_cross_check_abs_difference": 6.949751885088062e-11,
+            "NS_matter_contribution": -0.9999999918537043,
+            "NS_potential_contribution": -1.8739691918255515e-12,
+            "WD_matter_contribution": -0.9999999990097215,
+            "WD_potential_contribution": -0.0044146853296017675
+          },
+          "6000": {
+            "R_NS_surface_dlnQ": -1.0000000183871167,
+            "R_WD_surface_dlnQ": -1.0044176606087951,
+            "delta_R_surface": 0.004417642221678397,
+            "NS_uniform_cross_check_abs_difference": 3.6631586652902115e-11,
+            "WD_uniform_cross_check_abs_difference": 6.40472119783908e-11,
+            "NS_matter_contribution": -1.0000000183852418,
+            "NS_potential_contribution": -1.875222429619716e-12,
+            "WD_matter_contribution": -1.0000000037357193,
+            "WD_potential_contribution": -0.004417656873075867
+          },
+          "12000": {
+            "R_NS_surface_dlnQ": -1.0000000559950755,
+            "R_WD_surface_dlnQ": -1.0044017126374656,
+            "delta_R_surface": 0.004401656642390117,
+            "NS_uniform_cross_check_abs_difference": 1.5652767970664172e-10,
+            "WD_uniform_cross_check_abs_difference": 4.091171845743702e-11,
+            "NS_matter_contribution": -1.0000000559932072,
+            "NS_potential_contribution": -1.868420588532425e-12,
+            "WD_matter_contribution": -1.0000000102705284,
+            "WD_potential_contribution": -0.00440170236693721
+          },
+          "20000": {
+            "R_NS_surface_dlnQ": -1.0000000065501458,
+            "R_WD_surface_dlnQ": -1.0043955414184398,
+            "delta_R_surface": 0.0043955348682940265,
+            "NS_uniform_cross_check_abs_difference": 9.281382329362486e-10,
+            "WD_uniform_cross_check_abs_difference": 3.5223823857677417e-11,
+            "NS_matter_contribution": -1.0000000065482801,
+            "NS_potential_contribution": -1.8657938849407445e-12,
+            "WD_matter_contribution": -1.000000000774485,
+            "WD_potential_contribution": -0.00439554064395503
+          },
+          "40000": {
+            "R_NS_surface_dlnQ": -1.0000000268979738,
+            "R_WD_surface_dlnQ": -1.004400906793788,
+            "delta_R_surface": 0.004400879895814169,
+            "NS_uniform_cross_check_abs_difference": 1.5395782426708138e-09,
+            "WD_uniform_cross_check_abs_difference": 1.8968226989102277e-10,
+            "NS_matter_contribution": -1.000000026896106,
+            "NS_potential_contribution": -1.8680755524313707e-12,
+            "WD_matter_contribution": -1.0000000117611003,
+            "WD_potential_contribution": -0.004400895032687696
+          }
+        },
+        "delta_R_surface_grid_family_max": 0.004417642221678397,
+        "surface_response_decomposition": {
+          "NS": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0000000065501458,
+            "R_surface_uniform_field_shift_cross_check": -1.0000000056220075,
+            "uniform_cross_check_abs_difference": 9.281382329362486e-10,
+            "matter_contribution": -1.0000000065482801,
+            "potential_contribution": -1.8657938849407445e-12,
+            "decomposition_abs_residual": 1.7511436063142459e-16,
+            "max_abs_field_response_minus_one_inside_surface": 9.302796311061456e-10,
+            "Q_surface_enclosed": 4099.028173286176,
+            "delta_Q_surface_enclosed": -4099.028200135408,
+            "surface_node_index": 8571,
+            "body_radius_m": 12000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          },
+          "WD": {
+            "definition": "d ln Q(R_body) / d u_loc from linearized discrete Gauss-flux balance",
+            "R_surface_dlnQ_duloc": -1.0043955414184398,
+            "R_surface_uniform_field_shift_cross_check": -1.0043955414536636,
+            "uniform_cross_check_abs_difference": 3.5223823857677417e-11,
+            "matter_contribution": -1.000000000774485,
+            "potential_contribution": -0.00439554064395503,
+            "decomposition_abs_residual": 1.6479873021779667e-16,
+            "max_abs_field_response_minus_one_inside_surface": 3.6157632443689636e-11,
+            "Q_surface_enclosed": 508.1671937906236,
+            "delta_Q_surface_enclosed": -510.40086373842263,
+            "surface_node_index": 8571,
+            "body_radius_m": 10000000.0,
+            "orbital_zone_flux_used_for_margin": false,
+            "reason": "Step 69 propagates the stellar-surface source through the exterior shell; using the orbital-zone enclosed-flux derivative would count that exterior response twice."
+          }
+        },
+        "field_tracking_diagnostic_not_flux_response": {
+          "R_NS_orb_field_tracking_weighted": 1.00000000092811,
+          "R_WD_orb_field_tracking_weighted": 0.9999999999649395
+        },
+        "Q_a_orb_over_Q_bare_NS": 1.0093149725320383,
+        "Q_a_orb_over_Q_bare_WD": 1.0093149655577822,
+        "alpha0_DEF": 1.4142135623730951,
+        "T_amp_two_branch": 0.011714461803404299,
+        "delta_alpha_eff_flux_response_grid_family_proxy": 7.318597762578242e-05,
+        "bound_KD_0p5": 0.00400278170161947,
+        "margin_KD_0p5_flux_response_grid_family_proxy": 54.693287313679946,
+        "passes_KD_0p5_flux_response_proxy": true,
+        "mechanism": "actual linearized stellar-surface Gauss-flux response on the leaking branch: both matter-dominated responses are close to -1; the residual NS-WD asymmetry is dominated by the WD potential-source contribution on the Cassini branch",
+        "numerical_residual_is_physical_prediction": false,
+        "grid_family_max_is_rigorous_continuum_upper_bound": false,
+        "orbital_zone_flux_used_for_margin": false,
+        "full_def_equilibrium_sensitivity_computed": false,
+        "far_boundary_diagnostic": {
+          "R_NS": 0.9948556343919601,
+          "R_WD": 3.7365344888687904e-16,
+          "note": "response to the artificial Dirichlet boundary at 1e8 body radii (1e15 m for the WD).  The WD attenuation accumulates in the far zone r > 1e13 m, i.e. 1e4-1e6 x the physical orbital separation; it is not the common orbital-local boundary perturbation used for the surface-flux response."
+        },
+        "scope": "static uniform-density spherical fixed-structure solve; relativistic equilibrium-mass sensitivities at fixed baryon number (the DEF backreaction channel), time-dependent sourcing, and the full multi-centre problem are not included.  The grid-family maximum is conservative within the tested resolutions, not a rigorous continuum bound.",
+        "multi_centre_conservativeness_proven": false
+      }
+    }
+  },
+  "red_team_prototype_comparison": {
+    "lambda_ref": {
+      "NS": {
+        "prototype_u_int_over_u_eq": 2.2780937845e-10,
+        "this_solve_u_int_over_u_eq": 2.277943668132066e-10,
+        "log10_difference": 2.8619040531197015e-05
+      },
+      "WD": {
+        "prototype_u_int_over_u_eq": 6.0114036315e-07,
+        "this_solve_u_int_over_u_eq": 6.011021859460107e-07,
+        "log10_difference": 2.7582036660867004e-05
+      }
+    },
+    "lambda_cassini": {
+      "NS": {
+        "prototype_u_int_over_u_eq": 1.0532525128e-08,
+        "this_solve_u_int_over_u_eq": 1.0531831845714819e-08,
+        "log10_difference": 2.8587501754273603e-05
+      },
+      "WD": {
+        "prototype_u_int_over_u_eq": 1.2530617991e-05,
+        "this_solve_u_int_over_u_eq": 1.2529948101974095e-05,
+        "log10_difference": 2.321807946703558e-05
+      }
+    }
+  },
+  "conclusion": "Both bodies sit on the flux-following (leaking) branch on BOTH lambda branches: u_int << u_eq and Q_surf/Q_bare ~ 1, so the potential-pinned charge suppression assumed by the scale-separated Step 24 x Step 69 factorization does not engage in the unified two-branch static solve. The selected action's STATIC FIXED-STRUCTURE stellar-surface flux response is computed from the actual linearized discrete Gauss-flux balance, not from the former field-tracking average. Both surface responses are close to -1; the Cassini-branch asymmetry is dominated by the WD potential-source contribution and is stable across the grid family. Using the largest |Delta R_surface| seen across the 3000-40000-node family gives formal static grid-family proxies below the J1738+0333 K_D=0.5 bound by 9.17e+05x on lambda_ref and 54.7x on lambda_cassini. These are not rigorous continuum upper bounds. The stellar surface is used to avoid double-counting the exterior shell already treated by Step 69. This does NOT close the full strong-field dipole problem: relativistic equilibrium-mass sensitivities at fixed baryon number (the DEF backreaction channel), time-dependent sourcing, and a proved multi-centre error bound remain open."
+}

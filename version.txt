@@ -1,5 +1,5 @@
-v0.18 (Jakarta) — 24 October 2026 — Unified two-branch screening action, exact preferred-foliation metric, and classical cosmological closure
+v0.19 (Jakarta) — 15 December 2026 — Standalone two-metric chronometric formulation, shared B=0 wave operator, and relativistic compact-body closure
 
-- Established the zero-free-parameter two-branch kinetic screening law directly in Axiom A4 across Solar-System, wide-binary, galactic, cluster, and cosmological scales
-- Included the mixed time–space disformal cross-term explicitly in the resolved preferred-foliation metric so the compact and expanded forms match identically
-- Added the classical cosmological observable closure on the static manifold, showing exact preservation of supernova time dilation, distance duality, Tolman surface brightness, and the CMB blackbody spectrum
+- Formulated the foundational two-metric theory natively as a standalone chronometric principle, demonstrating that at B=0 the quadratic gravitational and electromagnetic sectors share a single principal wave operator and geometric-optics cone
+- Derived the unified multi-scale environmental screening operator connecting terrestrial saturation, nested stellar-envelope boundary-value profiles, galactic halos, and relativistic Tolman-Oppenheimer-Volkoff compact-body scalar-charge suppression
+- Restated the GW170817 differential delay bound and the parameter-free standard-siren distance discriminator Xi(z) = 1/(1+z) with full source-to-detector normalization

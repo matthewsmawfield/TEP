@@ -13,7 +13,8 @@ def run_derivation():
     print(r"")
     print(r"[1] Sourced Emission & Einstein-Frame Scaling")
     print(r"---------------------------------------------")
-    print(r"The Einstein-frame action is:")
+    print(r"Homogeneous conformal source model. In this calculation t denotes conformal time eta, with d eta = dt_foliation/A_sp.")
+    print(r"The assumed source action is:")
     print(r"  S = \int d^4x \sqrt{-g} [M_Pl^2 R / 2] + S_m[\tilde{g}_ab, \psi]")
     print(r"where \tilde{g}_ab = A^2(\phi) g_ab.")
     print(r"")
@@ -193,11 +194,11 @@ def run_derivation():
             "einstein_frame_chirp_mass": "M_e = A_e M_tilde"
         },
         "propagation": {
-            "time_intervals": "Delta t_o = Delta t_e (static background)",
-            "frequency": "f_o = f_e"
+            "time_intervals": "Delta eta_o = Delta eta_e (stationary conformal metric)",
+            "frequency": "f_eta,o = f_eta,e"
         },
         "detector_inference": {
-            "matter_proper_time": "d_tau_tilde_o = A_o dt",
+            "matter_proper_time": "d_tau_tilde_o = A_o d_eta",
             "matter_frequency": "f_tilde_o = f_o / A_o",
             "chirp_combination": "G_loc,o M_det = A_o G_dyn M_e",
             "detector_frame_chirp_mass":
@@ -213,7 +214,7 @@ def run_derivation():
         "siren_ratio": {
             "Xi_z": "1 / (1+z)",
             "matches_manuscript": True,
-            "refutes_cancellation_argument": True
+            "scope": "Conditional on conformal emission and detector source law. Shared propagation alone does not fix the mass map."
         },
         "symbolic_verification": {
             "chirp_mass_map_verified": bool(mass_ok),

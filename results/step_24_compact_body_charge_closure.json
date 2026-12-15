@@ -1,0 +1,132 @@
+{
+  "action": {
+    "kinetic": "canonical",
+    "potential": "unified_quartic_plus_plateau",
+    "lambda": 7.526e-71,
+    "beta_A": -1.0,
+    "lambda_branch_note": "charges evaluated at the fiducial lambda_ref = 7.526e-71; at the operative Cassini branch lambda_Cassini = 1e5*lambda_ref the embedded charge response is ~10-300x smaller (step_67), so the reference-branch charges quoted here are conservative upper bounds on the compact-body scalar charges"
+  },
+  "bodies": {
+    "lambda_ref": {
+      "NS": {
+        "mass_Msun": 1.46,
+        "radius_m": 12000.0,
+        "S_charge_ratio": 0.0006555064727652347,
+        "S_charge_ratio_at_a_orb": 0.0006518181460073159,
+        "x_orb_in_radii": 144064.2805960534,
+        "extraction_radius_scan": {
+          "x_100": 0.0011429960524551915,
+          "x_1000": 0.000836208343397631,
+          "x_10000": 0.0007080449072067141,
+          "x_100000": 0.0006555064727652347
+        },
+        "alpha_eff": -0.0006555064727652347,
+        "alpha_def": -0.0009270261440079447,
+        "alpha_def_at_a_orb": -0.0009218100622844325
+      },
+      "WD": {
+        "mass_Msun": 0.18100000000000002,
+        "radius_m": 10000000.0,
+        "S_charge_ratio": 0.004962074426243104,
+        "S_charge_ratio_at_a_orb": 0.008132597854910838,
+        "x_orb_in_radii": 172.87713671526407,
+        "extraction_radius_scan": {
+          "x_100": 0.008882251317251209,
+          "x_1000": 0.006546589040616811,
+          "x_10000": 0.005471894597286408,
+          "x_100000": 0.004962074426243104
+        },
+        "alpha_eff": -0.004962074426243104,
+        "alpha_def": -0.007017432951097692,
+        "alpha_def_at_a_orb": -0.011501230183741249
+      }
+    },
+    "lambda_cassini": {
+      "NS": {
+        "mass_Msun": 1.46,
+        "radius_m": 12000.0,
+        "S_charge_ratio": 3.675768731727087e-06,
+        "S_charge_ratio_at_a_orb": 3.6880612556603126e-06,
+        "x_orb_in_radii": 144064.2805960534,
+        "extraction_radius_scan": {
+          "x_100": 4.042231358576047e-06,
+          "x_1000": 3.6798088020105577e-06,
+          "x_10000": 3.6558265621244014e-06,
+          "x_100000": 3.675768731727087e-06
+        },
+        "alpha_eff": -3.675768731727087e-06,
+        "alpha_def": -5.198321992555398e-06,
+        "alpha_def_at_a_orb": -5.2157062466175614e-06
+      },
+      "WD": {
+        "mass_Msun": 0.18100000000000002,
+        "radius_m": 10000000.0,
+        "S_charge_ratio": 2.6847526558800376e-05,
+        "S_charge_ratio_at_a_orb": 2.9613466173918203e-05,
+        "x_orb_in_radii": 172.87713671526407,
+        "extraction_radius_scan": {
+          "x_100": 3.1342156394468196e-05,
+          "x_1000": 2.730467197276594e-05,
+          "x_10000": 2.67894147989512e-05,
+          "x_100000": 2.6847526558800376e-05
+        },
+        "alpha_eff": -2.6847526558800376e-05,
+        "alpha_def": -3.796813617562737e-05,
+        "alpha_def_at_a_orb": -4.1879765492032016e-05
+      }
+    }
+  },
+  "constraint": {
+    "lambda_ref": {
+      "predicted_diff": 0.004306567953477869,
+      "predicted_diff_at_a_orb": 0.007480779708903523,
+      "predicted_diff_def": 0.006090406807089746,
+      "predicted_diff_def_at_a_orb": 0.010579420121456816,
+      "observational_bound": 0.002,
+      "passes_without_refitting": false,
+      "passes_def_at_a_orb_without_refitting": false,
+      "margin_over_bound": 0.4644069295098093,
+      "margin_def_at_a_orb_over_bound": 0.18904627824956766
+    },
+    "lambda_cassini": {
+      "predicted_diff": 2.317175782707329e-05,
+      "predicted_diff_at_a_orb": 2.592540491825789e-05,
+      "predicted_diff_def": 3.2769814183071966e-05,
+      "predicted_diff_def_at_a_orb": 3.666405924541445e-05,
+      "observational_bound": 0.002,
+      "passes_without_refitting": true,
+      "passes_def_at_a_orb_without_refitting": true,
+      "margin_over_bound": 86.3119671336825,
+      "margin_def_at_a_orb_over_bound": 54.549333629776385
+    },
+    "operative_branch": "lambda_cassini"
+  },
+  "preferred_frame_alpha1_hat": {
+    "formula": "alpha_1_hat_charge_only = -8 beta_A^2 S_charge(NS)",
+    "derivation_note": "uses the Step 80 orbit-averaged alpha_1 mapping with the compact-body scalar charge ratio as the source-side screening operator; environmental orbital propagation suppression is additional and not included",
+    "observational_bound": 4e-05,
+    "branches": {
+      "lambda_ref": {
+        "S_charge_NS": 0.0006555064727652347,
+        "alpha1_hat_abs_charge_only": 0.005244051782121877,
+        "passes_charge_only": false,
+        "margin_charge_only": 0.007627689744858885
+      },
+      "lambda_cassini": {
+        "S_charge_NS": 3.675768731727087e-06,
+        "alpha1_hat_abs_charge_only": 2.9406149853816695e-05,
+        "passes_charge_only": true,
+        "margin_charge_only": 1.3602596803337825
+      }
+    }
+  },
+  "unified_two_branch_sigma1_relativistic_tov_closure": {
+    "artifact": "results/step_89_relativistic_tov_binary_pulsar_closure.json",
+    "companion_unified_interior_artifact": "results/step_53b_unified_compact_bodies.json",
+    "status": "PASS",
+    "full_def_strong_field_closure_established_spherical_tov": true,
+    "tolman_charge_theorem_verified": true,
+    "all_four_binary_pulsars_pass_both_branches": true,
+    "j0337_triple_pulsar_sep_passes": true
+  }
+}

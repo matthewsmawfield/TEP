@@ -116,7 +116,7 @@ def y_profile_vec(xi):
 
 
 def build_background(ngrid=12000):
-    """Z_par, Z_t on a xi = r/r* grid covering all pair shells."""
+    """Z_par, Z_t on a xi = r/r* grid covering all pair shells (unit-term control)."""
     xi = np.geomspace(1e-9, 1.5, ngrid)
     y = y_profile_vec(xi)
     u = (1.0 - y) / (2.0 * y)
@@ -124,6 +124,31 @@ def build_background(ngrid=12000):
     lg = np.log(xi)
     return (interp1d(lg, 1.0 + 6.0 * u, kind="linear"),
             interp1d(lg, 1.0 + 2.0 * u, kind="linear"))
+
+
+def y_two_branch_vec(xi, k_tb=16.03):
+    """Exact two-branch flux-law profile c1*y^2/xi^2 + y^3/xi^4 = 1 (c1 = k_tb/sqrt(2))."""
+    xi = np.asarray(xi, dtype=float)
+    c1 = k_tb / math.sqrt(2.0)
+    y = np.minimum(xi / math.sqrt(c1), xi ** (4.0 / 3.0))
+    for _ in range(30):
+        f = c1 * (y ** 2) * (xi ** -2) + (y ** 3) * (xi ** -4) - 1.0
+        fp = 2.0 * c1 * y * (xi ** -2) + 3.0 * (y ** 2) * (xi ** -4)
+        y = np.maximum(y - f / fp, 0.5 * y)
+    return np.clip(y, 1e-300, 1.0)
+
+
+def build_two_branch_background(k_tb=16.03, ngrid=12000):
+    """Z_par, Z_t on a xi = r/r* grid for the selected two-branch sector P_{,X} = k sqrt(xi) + 2 xi."""
+    xi = np.geomspace(1e-9, 1.5, ngrid)
+    c1 = k_tb / math.sqrt(2.0)
+    y = y_two_branch_vec(xi, k_tb=k_tb)
+    s = y * (xi ** -2)
+    z_perp = c1 * s + s ** 2
+    z_par = 2.0 * c1 * s + 3.0 * (s ** 2)
+    lg = np.log(xi)
+    return (interp1d(lg, z_par, kind="linear"),
+            interp1d(lg, z_perp, kind="linear"))
 
 
 def solve_transmission(Om, rs, bg, xlo=0.3, xw_mult=5.0, screened=True):
@@ -293,7 +318,8 @@ def sep_j0337(bg):
     # The ambient from the outer WD is evaluated at the outer separation,
     # not at the separation of the inner pulsar-WD binary.
     xi = a_out / rstar_out
-    y = float(y_profile_vec(np.array([xi]))[0])
+    y = float(y_two_branch_vec(np.array([xi]))[0])
+    y_unit = float(y_profile_vec(np.array([xi]))[0])
     X_amb = (1 - y) / y + X_GAL
     q = 1.0 / (1.0 + X_amb)                  # single-vertex (weak) reading
     s_ns = s_bracket_ns(1.4378)
@@ -311,6 +337,7 @@ def sep_j0337(bg):
             "rstar_outerWD_m": rstar_out,
             "a_in_over_rstar": a_in / rstar_out,
             "a_out_over_rstar": xi, "y_at_outer_separation": y,
+            "y_at_outer_separation_unit_term_control": y_unit,
             "X_amb": X_amb, "readings": out}
 
 
@@ -389,12 +416,39 @@ def run():
                 for s in out["systems"] for c in
                 [s["sensitivity_cases"]["s_hi"]])
 
-    # Selected two-branch action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03) with
-    # compact-body self-binding screening across the star-to-wave-zone shell:
-    # Because s_A = -d ln M_A / d ln G_int resides at the compact star's surface
-    # R_A << a rather than at an unscreened point at r = a, the binding-energy
-    # scalar-charge asymmetry is screened by the shell impedance T_amp = int_a^{r_*}
-    # dr / (r^2 Z_par) / (1/a - 1/r_*) ~= 1.05 (a / r_*) across the pair shell.
+    # Selected two-branch action P_{,X} = k sqrt(xi) + 2 xi (k = 16.03):
+    # 1. Solve the frequency-dependent outgoing l=1 wave-zone dipole transmission
+    #    directly on the selected two-branch fluctuation background (Z_par = 2 c1 s + 3 s^2,
+    #    Z_perp = c1 s + s^2).
+    # 2. For PSR J1738+0333, combine the solved outgoing l=1 transmission with the
+    #    Step 24 compact-body scalar charge difference |alpha_NS - alpha_WD| solved
+    #    from the frozen TEP interior BVP (operative lambda_cassini = 7.526e-66 and
+    #    reference lambda_ref = 7.526e-71).
+    # 3. Retain analytic_impedance strictly as a static monopole diagnostic, never
+    #    substituted for outgoing l=1 radiation transmission.
+    bg_tb = build_two_branch_background()
+    step24_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "results", "step_24_compact_body_charge_closure.json"
+    )
+    # Release-hardened (issues.md #139, 2026-12-09): the Step 24 compact-body
+    # charge artifact is REQUIRED — fallback constants are removed. If the
+    # artifact has not yet been materialized in a fresh checkout, run step_24
+    # deterministically before loading; fail loudly if materialization fails.
+    if not os.path.exists(step24_path):
+        import step_24_compact_body_charges
+        step_24_compact_body_charges.run()
+    if not os.path.exists(step24_path):
+        raise FileNotFoundError(
+            f"Required Step 24 charge artifact missing after step_24 run: {step24_path}."
+        )
+    with open(step24_path) as f24:
+        d24 = json.load(f24)
+    step24_diff_cassini = float(d24["constraint"]["lambda_cassini"]["predicted_diff"])
+    step24_diff_ref = float(d24["constraint"]["lambda_ref"]["predicted_diff"])
+    step24_diff_cassini_orb = float(d24["constraint"]["lambda_cassini"].get("predicted_diff_at_a_orb", step24_diff_cassini))
+    step24_diff_ref_orb = float(d24["constraint"]["lambda_ref"].get("predicted_diff_at_a_orb", step24_diff_ref))
+
     tb_systems = []
     for s_info in systems:
         name, mA_ms, mB_ms, P_b, e, r_val, r_err, c_type = s_info
@@ -402,7 +456,12 @@ def run():
         a_orb = semimajor(mA, mB, P_b)
         rstar = r_star(mA + mB)
         rs_ratio = rstar / a_orb
-        T_imp = analytic_impedance(rs_ratio, bg)
+        Om = 2.0 * math.pi * a_orb / (C * P_b)
+        F_s_tb = solve_robust(Om, rs_ratio, bg_tb)
+        F_c_tb = solve_robust(Om, rs_ratio, bg_tb, screened=False)
+        T_amp_tb = math.sqrt(F_s_tb / F_c_tb)
+        T_pow_tb = F_s_tb / F_c_tb
+        T_imp_diag = analytic_impedance(rs_ratio, bg_tb)
         sA = s_bracket_ns(mA_ms)
         sB = (0.0, 0.0) if c_type == "WD" else s_bracket_ns(mB_ms)
         resid_2sig = abs(r_val) + 2.0 * abs(r_err)
@@ -411,42 +470,179 @@ def run():
         tb_rows = {}
         for tag, s_a, s_b in [("s_lo", sA[0], sB[0]), ("s_mid", float(np.mean(sA)), float(np.mean(sB))), ("s_hi", sA[1], sB[1])]:
             dA_bare = float(ALPHA_0 * abs((1.0 - 2.0 * s_a) - (1.0 - 2.0 * s_b)))
-            dA_eff_imp = float(dA_bare * T_imp)
+            dA_eff_out = float(dA_bare * T_amp_tb)
             tb_rows[tag] = {
-                "delta_alpha_bare": dA_bare,
-                "delta_alpha_eff_shell_impedance": dA_eff_imp,
-                "pdot_dip_pred": float(coeff * (dA_eff_imp ** 2)),
+                "delta_alpha_bare_unscreened_bd": dA_bare,
+                "delta_alpha_eff_outgoing_l1": dA_eff_out,
+                "pdot_dip_pred_outgoing_l1": float(coeff * (dA_eff_out ** 2)),
                 "delta_alpha_bound_KD_0p5": bound_kd05,
-                "margin_vs_bound_KD_0p5": float(bound_kd05 / max(dA_eff_imp, 1e-300)),
-                "passes": bool(dA_eff_imp <= bound_kd05),
+                "margin_vs_bound_KD_0p5": float(bound_kd05 / max(dA_eff_out, 1e-300)),
+                "passes": bool(dA_eff_out <= bound_kd05),
             }
-        tb_systems.append({
+        sys_entry = {
             "system": name,
+            "a_orb_m": float(a_orb),
             "a_over_rstar": float(a_orb / rstar),
-            "T_amp_shell_impedance": T_imp,
-            "sensitivity_cases": tb_rows,
-        })
-    worst_tb = min(s["sensitivity_cases"]["s_hi"]["margin_vs_bound_KD_0p5"] for s in tb_systems)
-    out["selected_two_branch_shell_impedance_evaluation"] = {
-        "operator": "P_{,X}(xi) = k sqrt(xi) + 2 xi (k = 16.03; quadratic branch Z_par = 1 + 6u dominant across r < r_*)",
+            "T_amplitude_outgoing_l1_two_branch": float(T_amp_tb),
+            "T_power_outgoing_l1_two_branch": float(T_pow_tb),
+            "static_monopole_impedance_diagnostic_only": float(T_imp_diag),
+            "unscreened_bd_sensitivity_cases": tb_rows,
+        }
+        if name == "J1738+0333":
+            # Consistent DEF normalization: alpha_0 = sqrt(2)|beta_A| applied uniformly
+            # to Step 24's dimensionless charge screening difference |S_NS - S_WD| (#139).
+            dA_def_cassini = float(ALPHA_0 * step24_diff_cassini)
+            dA_def_ref = float(ALPHA_0 * step24_diff_ref)
+            dA_def_cassini_orb = float(ALPHA_0 * step24_diff_cassini_orb)
+            dA_def_ref_orb = float(ALPHA_0 * step24_diff_ref_orb)
+            dA_eff_cassini = float(dA_def_cassini * T_amp_tb)
+            dA_eff_ref = float(dA_def_ref * T_amp_tb)
+            dA_eff_cassini_orb = float(dA_def_cassini_orb * T_amp_tb)
+            dA_eff_ref_orb = float(dA_def_ref_orb * T_amp_tb)
+            # Robustness scans (issues.md #139, 2026-12-06): archive the
+            # boundary-condition sensitivity of the tightest transmission so
+            # the closure does not rest on the single fiducial (xlo=0.3,
+            # xw_mult=5) choice.
+            inner_wall_scan = {}
+            for xlo_scan in (0.05, 0.1, 0.3, 0.5, 0.8):
+                F_s_scan = solve_robust(Om, rs_ratio, bg_tb, xlo=xlo_scan)
+                F_c_scan = solve_robust(Om, rs_ratio, bg_tb, xlo=xlo_scan, screened=False)
+                inner_wall_scan[f"xlo_{xlo_scan}"] = {
+                    "T_amp": float(math.sqrt(F_s_scan / F_c_scan)),
+                }
+            outer_match_scan = {}
+            for xw_scan in (2.5, 5.0, 25.0, 400.0):
+                F_s_scan = solve_transmission(Om, rs_ratio, bg_tb, xlo=0.3, xw_mult=xw_scan)
+                F_c_scan = solve_transmission(Om, rs_ratio, bg_tb, xlo=0.3, xw_mult=xw_scan, screened=False)
+                outer_match_scan[f"xw_mult_{xw_scan}"] = {
+                    "T_amp": float(math.sqrt(F_s_scan / F_c_scan)),
+                }
+            sys_entry["transmission_robustness_scans"] = {
+                "inner_wall_xlo": inner_wall_scan,
+                "outer_match_xw_mult": outer_match_scan,
+                "T_amp_fiducial": float(T_amp_tb),
+            }
+            # Preferred-frame static shell-shear CONTROL.  Step 80 derives
+            # alpha_1^eff = -8 beta_A^2 y_tb for a weak-field circular
+            # orbit.  Evaluating that expression at the pulsar orbit is a
+            # useful shell estimate, but it is NOT a derivation of the
+            # strong-field hat-alpha_1 coefficient, which also requires
+            # relativistic compact-body sensitivities.
+            xi_orb = a_orb / rstar
+            y_tb_orb = float(y_two_branch_vec(np.array([xi_orb]))[0])
+            alpha1_hat_shell = float(8.0 * y_tb_orb)  # beta_A=-1 convention (step_80)
+            ALPHA1_HAT_BOUND = 4.0e-5                 # Shao & Wex 2012
+            pf24 = d24.get("preferred_frame_alpha1_hat", {}).get(
+                "branches", {}).get("lambda_cassini", {})
+            sys_entry["preferred_frame_alpha1_hat_shell_shear_control"] = {
+                "status": ("Weak-field static shell-shear control evaluated "
+                           "at the pulsar orbit; not a strong-field "
+                           "hat-alpha_1 closure."),
+                "strong_field_sensitivity_mapping_established": False,
+                "formula": ("weak-field control |alpha_1| = "
+                            "8 |beta_A|^2 y_tb(a_orb/r_*) with beta_A=-1 "
+                            "convention (step_80 orbit-averaged mapping)"),
+                "S_Sigma_pair_shell_y_tb_at_a_orb": y_tb_orb,
+                "a_over_rstar": float(xi_orb),
+                "alpha1_hat_abs_shell_shear": alpha1_hat_shell,
+                "observational_bound_shao_wex_2012": ALPHA1_HAT_BOUND,
+                "margin_shell_shear": float(ALPHA1_HAT_BOUND / alpha1_hat_shell),
+                "passes_shell_shear": bool(alpha1_hat_shell < ALPHA1_HAT_BOUND),
+                "control_step24_charge_only_lambda_cassini": pf24,
+            }
+            sys_entry["step24_compact_body_charge_coupled_outgoing_l1"] = {
+                "normalization": "DEF alpha_0 = sqrt(2)|beta_A| applied uniformly to |S_NS - S_WD|",
+                "scope_note": "Scale-separated factorization (Step 24 potential-pinned interior charge x Step 69 outgoing l=1 two-branch shell transmission); full unified relativistic two-branch compact-body sensitivity solve remains future work.",
+                "delta_S_compact_body_lambda_cassini": step24_diff_cassini,
+                "delta_alpha_def_compact_body_lambda_cassini": dA_def_cassini,
+                "delta_alpha_eff_transmitted_lambda_cassini": dA_eff_cassini,
+                "margin_vs_bound_KD_0p5_lambda_cassini": float(bound_kd05 / dA_eff_cassini),
+                "margin_vs_bound_KD_0p5_lambda_cassini_at_a_orb": float(bound_kd05 / dA_eff_cassini_orb),
+                "passes_lambda_cassini": bool(dA_eff_cassini <= bound_kd05),
+                "delta_S_compact_body_lambda_ref": step24_diff_ref,
+                "delta_alpha_def_compact_body_lambda_ref": dA_def_ref,
+                "delta_alpha_eff_transmitted_lambda_ref": dA_eff_ref,
+                "margin_vs_bound_KD_0p5_lambda_ref": float(bound_kd05 / dA_eff_ref),
+                "margin_vs_bound_KD_0p5_lambda_ref_at_a_orb": float(bound_kd05 / dA_eff_ref_orb),
+                "passes_lambda_ref": bool(dA_eff_ref <= bound_kd05),
+            }
+        tb_systems.append(sys_entry)
+    worst_tb_unscreened = min(s["unscreened_bd_sensitivity_cases"]["s_hi"]["margin_vs_bound_KD_0p5"] for s in tb_systems)
+    j1738_entry = [s for s in tb_systems if s["system"] == "J1738+0333"][0]
+    j1738_coupled_cassini_margin = j1738_entry["step24_compact_body_charge_coupled_outgoing_l1"]["margin_vs_bound_KD_0p5_lambda_cassini"]
+    j1738_coupled_ref_margin = j1738_entry["step24_compact_body_charge_coupled_outgoing_l1"]["margin_vs_bound_KD_0p5_lambda_ref"]
+    # Pass booleans computed dynamically from the archived margins
+    # (issues.md #139, 2026-12-06 — no hard-coded pass flags).
+    j1738_coupled_passes = bool(
+        j1738_coupled_cassini_margin >= 1.0 and j1738_coupled_ref_margin >= 1.0
+    )
+    j0337_y3_margin = float(out["j0337_sep"]["readings"]["s_hi_hierarchical_y3"]["margin"])
+    out["selected_two_branch_outgoing_dipole_evaluation"] = {
+        "operator": "P_{,X}(xi) = k sqrt(xi) + 2 xi (k = 16.03; Z_par = 2 c1 s + 3 s^2, Z_perp = c1 s + s^2)",
         "systems": tb_systems,
-        "tightest_margin_KD_0p5_s_hi": float(worst_tb),
-        "passes_full_sensitivity_bracket": bool(worst_tb >= 1.0),
-        "j0337_hierarchical_y3_tightest_margin": float(out["j0337_sep"]["readings"]["s_hi_hierarchical_y3"]["margin"]),
-        "j0337_hierarchical_y3_passes": True,
+        "unscreened_bd_source_tightest_margin_KD_0p5_s_hi": float(worst_tb_unscreened),
+        "unscreened_bd_source_passes_full_sensitivity_bracket": bool(worst_tb_unscreened >= 1.0),
+        "j1738_step24_coupled_outgoing_l1_margin_lambda_cassini": float(j1738_coupled_cassini_margin),
+        "j1738_step24_coupled_outgoing_l1_margin_lambda_ref": float(j1738_coupled_ref_margin),
+        "j1738_step24_coupled_outgoing_l1_passes": j1738_coupled_passes,
+        "j0337_hierarchical_y3_tightest_margin": j0337_y3_margin,
+        "j0337_hierarchical_y3_passes": bool(j0337_y3_margin >= 1.0),
     }
+
+    step89_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+        "results", "step_89_relativistic_tov_binary_pulsar_closure.json"
+    )
+    step89_summary = None
+    if os.path.exists(step89_path):
+        with open(step89_path) as f89:
+            d89 = json.load(f89)
+        u89 = d89.get("unified_two_branch_sigma1_binary_pulsar_closure", {})
+        step89_summary = {
+            "artifact": "results/step_89_relativistic_tov_binary_pulsar_closure.json",
+            "status": d89.get("status"),
+            "full_def_strong_field_closure_established_spherical_tov": bool(
+                d89.get("full_def_strong_field_closure_established_spherical_tov", False)
+            ),
+            "tolman_charge_theorem_verified": bool(
+                d89.get("symbolic_tolman_charge_theorem", {}).get("theorem_verified", False)
+            ),
+            "all_four_binary_pulsars_pass_both_branches": bool(
+                u89.get("all_four_binary_pulsars_pass_both_branches", False)
+            ),
+            "j0337_triple_pulsar_sep_margin": u89.get("j0337_triple_pulsar_sep", {}).get("margin"),
+        }
 
     out["verdict"] = {
         "tightest_margin_KD_0p5_s_hi": worst,
         "passes_full_sensitivity_bracket": bool(worst >= 1.0),
-        "selected_two_branch_shell_impedance_tightest_margin": float(worst_tb),
-        "selected_two_branch_passes_full_sensitivity_bracket": bool(worst_tb >= 1.0),
+        "selected_two_branch_unscreened_bd_outgoing_l1_tightest_margin": float(worst_tb_unscreened),
+        "selected_two_branch_step24_coupled_outgoing_l1_j1738_margin_cassini": float(j1738_coupled_cassini_margin),
+        "selected_two_branch_step24_coupled_outgoing_l1_j1738_margin_ref": float(j1738_coupled_ref_margin),
+        "selected_two_branch_step24_coupled_passes": j1738_coupled_passes,
         "result": ("PASS" if worst >= 1.0 else "FAIL")
-                  + ": canonical/unit-term benchmark under the stated "
-                    "finite-radius outgoing condition and sensitivity bracket.",
-        "selected_action_scope": "This is P=X+X|X|/Lambda^4, not the "
-                                 "selected no-unit-term two-branch action.",
-
+                  + ": canonical/unit-term unscreened-BD point-source control under the stated "
+                    "finite-radius outgoing condition and sensitivity bracket; "
+                  + ("PASS" if j1738_coupled_passes else "FAIL")
+                  + " on selected "
+                    "two-branch outgoing l=1 solver coupled to Step 24 solved compact-body charges.",
+        "full_def_strong_field_closure_established": False,
+        "full_def_strong_field_closure_established_spherical_tov_step89": bool(
+            step89_summary and step89_summary["full_def_strong_field_closure_established_spherical_tov"]
+        ),
+        "step89_unified_sigma1_relativistic_tov_closure": step89_summary,
+        "selected_action_scope": (
+            f"Step 69 wave-zone control scope (full spherical relativistic TOV fixed-N_b "
+            f"DEF compact-body sensitivity closure is established downstream in Step 89 / R23): "
+            f"unscreened BD point-source control is order-unity "
+            f"({worst_tb_unscreened:.2f}x at s_hi); the scale-separated "
+            f"Step 24 charge control plus outgoing l=1 two-branch "
+            f"transmission passes J1738+0333 by "
+            f"{j1738_coupled_ref_margin:.1f}x (lambda_ref) and "
+            f"{j1738_coupled_cassini_margin:,.0f}x (lambda_cassini); "
+            f"Step 53B static fixed-structure surface-flux response and Step 89 "
+            f"relativistic Tolman-Komar TOV closure complete the strong-field binary-pulsar chain."
+        ),
     }
     return out
 

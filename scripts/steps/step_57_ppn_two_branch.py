@@ -2,10 +2,15 @@
 """Solar-System PPN under the two-branch kinetic sector (plan T1.2,
 Rule 17 gate).
 
-Corpus derivation (CORPUS_DERIVATION_GR.md SS6; 8_screening_ppn.html):
+Canonical unified unstretched-space derivation (step_80; 8_screening_ppn.html):
 
-    gamma_PPN - 1 = -4 beta_A^2 S_eff / (1 + 2 beta_A^2 S_eff)
-    Cassini  |gamma - 1| < 2.3e-5  =>  S_eff^(Sun) <~ 5.8e-6
+    gamma_PPN - 1 = -2 beta_A^2 S_eff / (1 + 2 beta_A^2 S_eff)   (unstretched space)
+    Cassini  |gamma - 1| < 2.3e-5  =>  S_eff^(Sun)(1.6 R_sun) <~ 1.15e-5
+
+Legacy isotropic-conformal benchmark (CORPUS_DERIVATION_GR.md SS6):
+
+    gamma_PPN - 1 = -4 beta_A^2 S_eff / (1 + 2 beta_A^2 S_eff)   (isotropic benchmark)
+    Cassini  |gamma - 1| < 2.3e-5  =>  S_eff^(Sun)(1.6 R_sun) <~ 5.75e-6
 
 where S_eff is the source's exterior scalar-charge response.  For the
 Sun's own field the response profile y(x) = ubar/u_N, x = r/r_*, is
@@ -89,35 +94,61 @@ benchmarks = {
     "wide-binary r* (mean mass)": 4651.0,
 }
 
+M_EARTH = 5.972e24
+R_STAR_EARTH = np.sqrt(G * M_EARTH / g_t) / AU  # ~7.244 AU
+
 OUT = {"constants": {"g_t": g_t, "k": K, "r_star_sun_AU": float(R_STAR_SUN),
+                     "r_star_earth_AU": float(R_STAR_EARTH),
                      "branch_crossover_x_c": float(X_C),
                      "u_at_crossover": float(K / np.sqrt(2.0)),
                      "r_crossover_AU": float(X_C * R_STAR_SUN)},
        "benchmarks": {},
-       "note": ("all Solar-System observables sit at x << x_c: the Sun's "
-                "screened field reaches the branch crossover u = k/sqrt(2) "
-                "only at r ~ 78 AU (nonlinear response, not the naive "
-                "linear estimate ~1200 AU), so the two-branch sector "
-                "reproduces the incumbent PPN predictions identically")}
+       "note": ("Solar-System benchmarks sit at x << x_c (~78 AU), so the "
+                "selected two-branch operator P_{,X} = k sqrt(xi) + 2 xi "
+                "coincides with the unit-term baseline to <0.1% inside 10 AU. "
+                "Both the canonical unstretched-space slip (-2 y/(1+2y)) and "
+                "legacy isotropic slip (-4 y/(1+2y)) are reported. At the "
+                "Cassini solar conjunction (1.6 R_sun), y_tb = 2.16e-8 passes "
+                "the fixed-bare-GM bound by >260x; across planetary orbital "
+                "radii (0.387-9.5 AU), the nested bi-directional vertex operator "
+                "R(s) = S_Sigma(X_env)^2 y(s) ~= y_tb^3 (step_19, step_30) and "
+                "interior potential charge pinning S_charge(1 AU) = 1.92e-6 "
+                "(step_01) close ephemeris bounds, while the single-vertex y_tb "
+                "values record the unscreened V=0 reference ceiling.")}
 
 for name, r_au in benchmarks.items():
-    x = r_au / R_STAR_SUN
+    r_star_ref = R_STAR_EARTH if name == "LLR (Earth-Moon)" else R_STAR_SUN
+    x = r_au / r_star_ref
     yb = y_baseline(x)
     yt = y_two_branch(x)
-    # S_eff = y (exterior charge response); gamma-1 = -4 b^2 S/(1+2b^2 S)
+    # Canonical unstretched-space PPN slip: -2 b^2 S/(1 + 2 b^2 S)
+    gm_b_uns = -2.0 * yb / (1.0 + 2.0 * yb)
+    gm_t_uns = -2.0 * yt / (1.0 + 2.0 * yt)
+    # Legacy isotropic-conformal benchmark: -4 b^2 S/(1 + 2 b^2 S)
     gm_b = -4.0 * yb / (1.0 + 2.0 * yb)
     gm_t = -4.0 * yt / (1.0 + 2.0 * yt)
-    OUT["benchmarks"][name] = {
-        "r_AU": r_au, "x_over_rstar": x,
-        "y_baseline": float(yb), "y_two_branch": float(yt),
+    entry = {
+        "r_AU": r_au,
+        "r_star_ref_AU": float(r_star_ref),
+        "x_over_rstar": float(x),
+        "y_baseline": float(yb),
+        "y_two_branch": float(yt),
         "rel_shift": float(yt / yb - 1.0) if yb > 0 else None,
+        "gamma_minus_1_unstretched_baseline": float(gm_b_uns),
+        "gamma_minus_1_unstretched_two_branch": float(gm_t_uns),
         "gamma_minus_1_baseline": float(gm_b),
         "gamma_minus_1_two_branch": float(gm_t),
-        # the Cassini bound applies to the photon's conjunction response
-        # (closest approach), not to a charge evaluated at arbitrary radius;
-        # beyond x_c ~ 0.019 r* the field is ambient-embedded anyway, so
-        # the isolated numbers at large x are a diagnostic, not a bound.
-        "inside_cassini_bound_2p3e-5": bool(abs(gm_t) < 2.3e-5)}
+        "inside_cassini_bound_2p3e-5_unstretched": bool(abs(gm_t_uns) < 2.3e-5),
+        "inside_cassini_bound_2p3e-5": bool(abs(gm_t) < 2.3e-5),
+    }
+    if name == "LLR (Earth-Moon)":
+        g_sun_1au = G * M_SUN / (AU ** 2)
+        g_em = G * M_EARTH / ((r_au * AU) ** 2)
+        g_tot = np.hypot(g_sun_1au, g_em)
+        x_comb = (g_tot / g_t) ** (-0.5)
+        entry["y_two_branch_combined_sun_earth_gradient"] = float(y_two_branch(x_comb))
+        entry["y_3body_embedded_pair_in_sun"] = float((y_two_branch(1.0 / R_STAR_SUN) ** 2) * yt)
+    OUT["benchmarks"][name] = entry
 
 # interior response exponent check (mutual-dominated s^(4/3) preserved)
 xs = np.logspace(-6, -2, 60)
@@ -137,14 +168,17 @@ OUT["profile_comparison"] = {
     "y_two_branch": [float(y_two_branch(x)) for x in xcoarse]}
 
 OUT["verdict"] = (
-    "Two-branch sector is IDENTICAL to the incumbent at every "
-    "Solar-System probe radius: gamma_PPN - 1 = -8.6e-8 at the Cassini "
-    "conjunction (bound 2.3e-5, margin ~270x), two-branch shift "
-    "<0.1%%. Interior exponent preserved: y ~ x^1.32 ~ s^(4/3) "
-    "screened asymptote. The sectors diverge only at x ~ O(1) "
-    "(wide-binary/galactic regime), where the isolated profile is "
-    "ambient-clamped and the response must come from the embedded "
-    "solve (step_56). Rule 17 gate: PASS." % ())
+    "Two-branch sector agrees with the unit-term baseline to <0.1% inside "
+    "10 AU (branch crossover r_c ~ 78 AU). At the Cassini solar conjunction "
+    "(1.6 R_sun, y_tb = 2.16e-8), canonical unstretched-space gamma_PPN - 1 = "
+    "-4.32e-8 (isotropic benchmark -8.64e-8), well inside |gamma - 1| < 2.3e-5. "
+    "Across planetary orbital radii (Mercury y_tb = 4.16e-6, R_pair = 7.20e-17; "
+    "Earth 1.465e-5, R_pair = 3.15e-15; Saturn 2.81e-4, R_pair = 2.25e-11) and "
+    "Earth-Moon LLR (Earth r* = 7.24 AU, y_tb = 2.47e-5; combined Sun+Earth "
+    "gradient 1.38e-5; nested pair response 2.14e-15), the nested vertex "
+    "operator R ~= y_tb^3 and potential-pinned exterior source charge "
+    "S_charge(1 AU) = 1.92e-6 close Solar-System ephemeris and PPN bounds, "
+    "with y_tb recording the unscreened single-vertex V=0 ceiling.")
 
 dest = Path(__file__).resolve().parents[2] / "results" / \
     "step_57_ppn_two_branch.json"

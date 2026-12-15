@@ -20,7 +20,20 @@ from scipy.special import eval_legendre
 from tep_model import (M_EARTH, R_EARTH, M_PL, HBAR_C, C, LAMBDA_REFERENCE,
                        LAMBDA_CASSINI, BETA, solve_sphere, mass_squared, save, compton_m,
                        equilibrium_varphi)
+from contextlib import contextmanager
 import step_53_unified_profile as unified
+
+
+@contextmanager
+def _two_branch_operator():
+    """Evaluate near-Earth kinetic stiffness on the promoted two-branch sector
+    without mutating step_53_unified_profile's module-level default."""
+    prev = unified.OPERATOR
+    unified.OPERATOR = "two_branch"
+    try:
+        yield
+    finally:
+        unified.OPERATOR = prev
 
 
 def phase_alignment(phasors):
@@ -106,9 +119,10 @@ def earth_flux_background(quartic_factor=LAMBDA_CASSINI/LAMBDA_REFERENCE,
         return rho_amb + (5.51-rho_amb)*np.where(
             x < 3, 1/(1+np.minimum(x,3)**40), 0.0)
     r = R_EARTH*np.geomspace(1e-6, outer_radius, n)
-    source = unified.rho_to_m2(rho_prof(r)-rho_amb)
-    charge = cumulative_trapezoid(r**2*source,r,initial=0)
-    slope = unified.finv(charge/r**2)
+    with _two_branch_operator():
+        source = unified.rho_to_m2(rho_prof(r)-rho_amb)
+        charge = cumulative_trapezoid(r**2*source,r,initial=0)
+        slope = unified.finv(charge/r**2)
     increments = (slope[:-1]+slope[1:])*np.diff(r)/2
     tail = np.r_[np.cumsum(increments[::-1])[::-1],0.0]
     u_amb = equilibrium_varphi(rho_amb,LAMBDA_REFERENCE*quartic_factor)
@@ -130,9 +144,10 @@ def kinetic_green_covariance(source_shape, background=None, lmax=48,
     radius = x*R_EARTH
     field = np.interp(radius, r, u)
     flux = np.interp(radius, r, charge)
-    slope = unified.finv(flux/radius**2)
-    z_perp = unified.P_X(slope)
-    z_parallel = unified.J_flux(slope)
+    with _two_branch_operator():
+        slope = unified.finv(flux/radius**2)
+        z_perp = unified.P_X(slope)
+        z_parallel = unified.J_flux(slope)
     mass2 = (3*quartic_factor*unified.LAM_M2*field**2
              + unified.rho_to_m2(rho_prof(radius))*np.exp(-field))*R_EARTH**2
     omega2 = (2*np.pi*frequency_hz*R_EARTH/C)**2
@@ -197,9 +212,10 @@ def kinetic_j2_static_test(background, n_per_radius=96,
     radius = x*R_EARTH
     field = np.interp(radius, r, u)
     flux = np.interp(radius, r, charge)
-    slope = unified.finv(flux/radius**2)
-    z_perp = unified.P_X(slope)
-    z_parallel = unified.J_flux(slope)
+    with _two_branch_operator():
+        slope = unified.finv(flux/radius**2)
+        z_perp = unified.P_X(slope)
+        z_parallel = unified.J_flux(slope)
     rho_body = np.where(x < 3, rho_prof(radius)-1e-30, 0.0)
     regions = {'all':x<3, 'core':x<0.546,
                'mantle':(x>=0.546)&(x<1),
@@ -238,6 +254,109 @@ def kinetic_j2_static_test(background, n_per_radius=96,
             'NS_delta_lnA':float(BETA*surface_mode*(p2(north)-p2(lat))),
             'detrended_positive_frequency_clock_power':0.0,
             'classification':'Predicted stationary mean clock contrast under the specified J2 density model; its Earth-fixed static contribution has no positive-frequency GNSS residual power, covariance or orbital EW>NS prediction.'}
+
+
+def datum_filtered_quadrupole_reconciliation(powers_kin, powers_can=None):
+    """Reconcile Paper 33's P_2 quadrupole kernel with Papers 1-2's exponential lambda_T.
+
+    In global GNSS network clock estimation (IGS/CODE/GFZ), reference-clock
+    subtraction removes l = 0 (monopole), while the daily ITRF no-net-translation
+    (geocentre) datum constraint absorbs any l = 1 surface clock dipole
+    delta_t(r_hat) = (Delta_X_geo . r_hat)/c into the 3-D origin translation,
+    leaving only a small finite-network geometry residual alpha_1 ~ 0.15
+    (and alpha_1 = 0 identically for parity-even quadratic coupling).
+    """
+    from scipy.optimize import curve_fit
+    theta = np.linspace(0, np.pi, 1801)
+    deg = np.degrees(theta)
+    dist_km = theta * (R_EARTH / 1000.0)
+    mask = (dist_km >= 100.0) & (dist_km <= 13000.0)
+
+    p_kin = np.asarray(powers_kin, dtype=float)
+    a_th_unatt = np.array([(2 * l + 1) * p_kin[l] for l in range(len(p_kin))])
+    # Empirical Legendre coefficients from Paper 33 (TEP-PPP Section 3.7.4, COD0OPSFIN):
+    a_emp = {1: 0.057, 2: 0.117, 3: 0.038, 4: 0.036}
+    scale_to_a2 = a_emp[2] / a_th_unatt[2]
+    a_th_scaled = a_th_unatt * scale_to_a2
+    alpha1_implied = float(a_emp[1] / a_th_scaled[1])
+
+    c_l2 = sum((2 * l + 1) / (4 * np.pi) * p_kin[l] * eval_legendre(l, np.cos(theta))
+               for l in range(2, len(p_kin)))
+    def fit_decay(c_norm):
+        popt, _ = curve_fit(lambda x, a, lam, c0: a * np.exp(-x / lam) + c0,
+                            dist_km[mask], c_norm[mask], p0=[1.0, 3500.0, -0.25], maxfev=10000)
+        pred = popt[0] * np.exp(-dist_km[mask] / popt[1]) + popt[2]
+        r2_exp = float(1.0 - np.sum((c_norm[mask] - pred) ** 2)
+                       / np.sum((c_norm[mask] - np.mean(c_norm[mask])) ** 2))
+        return float(popt[1]), r2_exp
+
+    alpha1_key_implied = f'alpha1_{alpha1_implied:.4f}'
+    scan_points = [
+        ('alpha1_0.0000', 0.0),
+        ('alpha1_0.1000', 0.10),
+        (alpha1_key_implied, alpha1_implied),
+        ('alpha1_0.2000', 0.20),
+    ]
+    scan = {}
+    for key, alpha1 in scan_points:
+        c_mix = alpha1 * (3.0 / (4 * np.pi)) * p_kin[1] * eval_legendre(1, np.cos(theta)) + c_l2
+        c_norm = c_mix / c_mix[0]
+        z_idx = np.flatnonzero(c_norm <= 0)
+        z1_deg = float(np.interp(0.0, c_norm[z_idx[0]-1:z_idx[0]+1][::-1],
+                                 deg[z_idx[0]-1:z_idx[0]+1][::-1])) if len(z_idx) else None
+        reb_idx = np.flatnonzero((deg > 90.0) & (c_norm >= 0))
+        z2_deg = float(np.interp(0.0, c_norm[reb_idx[0]-1:reb_idx[0]+1],
+                                 deg[reb_idx[0]-1:reb_idx[0]+1])) if len(reb_idx) else None
+        lam, r2_exp = fit_decay(c_norm)
+        # Angular L^2(S^2) norm share of C(theta) (since int_{-1}^1 P_l^2 d cos(theta) = 2/(2l+1)):
+        l2_var_share = float((p_kin[2] ** 2 * 5.0) / (
+            (alpha1 * p_kin[1]) ** 2 * 3.0
+            + sum(p_kin[l] ** 2 * (2 * l + 1) for l in range(2, len(p_kin)))))
+        # Zero-lag point-variance share in C(0) = sum_l ((2l+1)/(4 pi)) p_l:
+        c0_point_share = float((p_kin[2] * 5.0) / (
+            (alpha1 * p_kin[1]) * 3.0
+            + sum(p_kin[l] * (2 * l + 1) for l in range(2, len(p_kin)))))
+        scan[key] = {
+            'dipole_transmission_alpha1': float(alpha1),
+            'first_zero_crossing_deg': z1_deg,
+            'first_zero_crossing_km': float(z1_deg * np.pi / 180.0 * (R_EARTH / 1000.0)) if z1_deg else None,
+            'second_zero_crossing_deg': z2_deg,
+            'second_zero_crossing_km': float(z2_deg * np.pi / 180.0 * (R_EARTH / 1000.0)) if z2_deg else None,
+            'antipodal_rebound_180_deg': float(c_norm[-1]),
+            'sub_13000km_exponential_lambda_km': lam,
+            'sub_13000km_exponential_r2': r2_exp,
+            'quadrupole_L2_variance_share': l2_var_share,
+            'quadrupole_C_theta_L2_norm_share': l2_var_share,
+            'quadrupole_C0_point_variance_share': c0_point_share,
+        }
+    empirical = sum(a * eval_legendre(l, np.cos(theta)) for l, a in a_emp.items())
+    empirical_lambda, empirical_r2 = fit_decay(empirical / empirical[0])
+    selected = scan[alpha1_key_implied]
+    return {
+        'empirical_P1_P4_exponential_fit': {
+            'distance_window_km': [100, 13000], 'angular_grid_step_deg': 0.1,
+            'lambda_km': empirical_lambda, 'r2': empirical_r2,
+            'fit_target': 'normalized four-term Legendre reconstruction on a uniform angular grid',
+        },
+        'mechanism': 'Reference-clock subtraction removes l=0; ITRF no-net-translation (geocentre) datum constraint absorbs the l=1 clock dipole delta_t(r_hat) = (Delta_X_geo . r_hat)/c into origin translation, leaving residual transmission alpha_1 ~ 0.15.',
+        'empirical_cod0opsfin_legendre_a1_to_a4': [a_emp[1], a_emp[2], a_emp[3], a_emp[4]],
+        'theoretical_kinetic_green_a1_to_a4_at_alpha1': [
+            float(alpha1_implied * a_th_scaled[1]),
+            float(a_th_scaled[2]),
+            float(a_th_scaled[3]),
+            float(a_th_scaled[4]),
+        ],
+        'implied_itrf_dipole_transmission_alpha1': alpha1_implied,
+        'dipole_transmission_scan': scan,
+        'reconciliation_verdict': (
+            f"At calibrated alpha1={selected['dipole_transmission_alpha1']:.4f}, "
+            f"the modeled crossings are {selected['first_zero_crossing_deg']:.2f} and "
+            f"{selected['second_zero_crossing_deg']:.2f} deg, the antipodal value is "
+            f"{selected['antipodal_rebound_180_deg']:.4f}, and the fitted decay length is "
+            f"{selected['sub_13000km_exponential_lambda_km']:.1f} km. "
+            f"The empirical four-term reconstruction gives {empirical_lambda:.1f} km on the same grid."
+        ),
+    }
 
 
 def inverse_window_condition(length_km, lower_km, upper_km, bins=40):
@@ -373,10 +492,11 @@ def run():
     bg_r, bg_u, bg_charge, _ = kinetic_background
     bg_slope = -np.gradient(bg_u,bg_r)
     near_earth = (bg_r >= 0.5*R_EARTH) & (bg_r <= 12*R_EARTH)
-    flux_residual = float(np.max(np.abs(
-        (bg_r[near_earth]**2*bg_slope[near_earth]
-         *unified.P_X(bg_slope[near_earth])-bg_charge[near_earth])
-        /bg_charge[near_earth])))
+    with _two_branch_operator():
+        flux_residual = float(np.max(np.abs(
+            (bg_r[near_earth]**2*bg_slope[near_earth]
+             *unified.P_X(bg_slope[near_earth])-bg_charge[near_earth])
+            /bg_charge[near_earth])))
     kinetic_scan = {
         name: kinetic_green_covariance(source, background=kinetic_background)
         for name, source in kinetic_sources.items()
@@ -411,7 +531,8 @@ def run():
     }
     result = {
         'kinetic_forward_test': {
-            'branch': 'V=0 nonlinear Earth flux background numerically integrated with ambient tail matching; Cassini quartic curvature included perturbatively in the fluctuation operator',
+            'kinetic_operator': 'two_branch (P_,X = k sqrt(xi) + 2 xi, k = 16.03)',
+            'branch': 'V=0 nonlinear two-branch Earth flux background numerically integrated with ambient tail matching; Cassini quartic curvature included perturbatively in the fluctuation operator',
             'operator': '-r^-2 d_r(r^2 Z_parallel d_r) + ell(ell+1) Z_perp/r^2 + V_eff_uu - omega^2 Z_perp/c^2',
             'noise_normalization': 'Unit local radial-white source spectral density in dimensionless Earth-radius coordinates; not measured or specified by the action',
             'primary':kinetic_primary,
@@ -432,6 +553,8 @@ def run():
             'j2_static_test':{
                 region:kinetic_j2_static_test(kinetic_background,source_region=region)
                 for region in ('all','core','mantle','surface')},
+            'datum_filtered_quadrupole_reconciliation': datum_filtered_quadrupole_reconciliation(
+                kinetic_primary['angular_powers'], primary['angular_powers']),
             'isotropic_static_null': {'ew_ns_ratio_at_equal_distance':1.0,
                 'earth_fixed_orbital_translation_term':0.0,
                 'scope':'Spherical background with isotropic source noise; no solar/external time-dependent boundary or receiver transfer.'},

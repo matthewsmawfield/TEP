@@ -3,41 +3,56 @@
             <table style="border-collapse: collapse; width: 100%; font-size: 14px; table-layout: fixed;">
                 <thead>
                     <tr style="background-color: rgba(28, 46, 74, 0.04); border: 1px solid var(--gray-light);">
-                        <th style="padding: 8px; border: 1px solid var(--gray-light); text-align: left; width: 15%;">Symbol</th>
-                        <th style="padding: 8px; border: 1px solid var(--gray-light); text-align: left; width: 70%;">Description</th>
+                        <th style="padding: 8px; border: 1px solid var(--gray-light); text-align: left; width: 18%;">Symbol</th>
+                        <th style="padding: 8px; border: 1px solid var(--gray-light); text-align: left; width: 67%;">Description</th>
                         <th style="padding: 8px; border: 1px solid var(--gray-light); text-align: left; width: 15%;">Section</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$g_{\mu\nu}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Gravitational metric tensor</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Gravitational metric tensor (with static spatial 3-metric $\gamma_{ij}$ and lapse $N_{\rm GR}$)</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, A5</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\tilde{g}_{\mu\nu}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Matter/causal metric tensor</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Causal matter metric tensor governing clocks, rulers, and non-gravitational fields</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, A5</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\phi$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">The scalar time field</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\phi$, $u$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Scalar time field $\phi$ and its dimensionless reduced-Planck-normalized counterpart $u \equiv \phi/M_{\rm Pl}$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\theta$, $U_\mu$, $\Pi_{\mu\nu}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Non-propagating cosmic time function $\theta$, unit timelike temporal foliation flow $U_\mu \equiv -\nabla_\mu\theta/\sqrt{-(\nabla\theta)^2}$ ($g^{\mu\nu}U_\mu U_\nu=-1$; in unitary gauge $\theta=t$), and orthogonal spatial projector $\Pi_{\mu\nu}=g_{\mu\nu}+U_\mu U_\nu$. The temporal rate field is $\phi$, not a second source of foliation.</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 8, A5</td>
+                    </tr>
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$A(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Conformal coupling factor, $\exp(\beta_A \phi/M_{\text{Pl}})$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Universal conformal coupling factor, $\exp(\beta_A \phi/M_{\text{Pl}})$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
                     </tr>
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$A_{\rm loc}$, $A_{\rm sp}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Stationary baryon-sourced lapse factor $A_{\rm loc}(u_{\rm grav})=\exp(\beta_A u_{\rm grav})$ and secular matter-frame spatial ruler factor $A_{\rm sp}(u_{\rm drift})=\exp(\beta_A u_{\rm drift})$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 7, 8, A5</td>
+                    </tr>
                     <tr style="border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$N_{\rm TEP}$, $F_{\rm TT}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Composite matter ADM lapse $N_{\rm TEP}(\mathbf{x})=A_{\rm loc}(u_{\rm grav}(\mathbf{x}))N_{\rm GR}(\mathbf{x})$ and shared tensor coefficient $F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}$ on canonical $\sigma=1$. The matter ADM lapse is $N_{\rm TEP}$; the propagation operator uses $N_{\rm GR}$.</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 7, 8, A5</td>
+                    </tr>
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$B(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Disformal coupling function</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Disformal coupling function governing directional light-cone tilts</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 4, B</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\sigma_B$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Dimensionless field-width parameter of the strong-field disformal suppression envelope, $B(\phi)=B_0\,\varphi^2(1+\varphi^2)^{-1}\exp(-\varphi^4/2\sigma_B^4)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$B_0$, $\sigma_B$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Dimensionless normalization $B_0$ and field-width parameter $\sigma_B$ of the strong-field disformal suppression envelope</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2, 10</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">TEP</td>
@@ -46,122 +61,152 @@
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\tau$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Proper time defined by $\tilde{g}_{\mu\nu}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Physical proper time measured by matter clocks along $\tilde{g}_{\mu\nu}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 5</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Box_{\rm TEP}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Shared principal wave operator $-(N_{\rm GR}F_{\rm TT}c)^{-2}\partial_t^2 + \gamma^{kl}\partial_k\partial_l$, $F_{\rm TT}=A_{\rm loc}^2/A_{\rm sp}$, for electromagnetic and transverse-traceless gravitational waves at $B=0$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 8, A5</td>
+                    </tr>
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$H_{\rm resid}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">residual synchronization holonomy, $H_{\rm resid}(C) \equiv \oint_C (\tilde{\sigma} - \sigma_{\rm GR})$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Residual synchronization holonomy, $H_{\rm resid}(C) \equiv \oint_C (\tilde{\sigma} - \sigma_{\rm GR})$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">3, 6</td>
                     </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Delta\sigma$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">GR-subtracted synchronization connection, $\Delta\sigma \equiv \tilde{\sigma}-\sigma_{\rm GR}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">GR-subtracted synchronization connection one-form, $\Delta\sigma \equiv \tilde{\sigma}-\sigma_{\rm GR}$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">3, 6, 7, A3</td>
                     </tr>
-                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$u^\mu$, $u_\mu$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">four-velocity field of the physical clock-network congruence (upper index contravariant, lower index covariant)</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Four-velocity field of the physical clock-network congruence (upper index contravariant, lower index covariant)</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">3, 7, A3</td>
                     </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$P_\mu{}^\nu$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">spatial projector into the local rest space of the clock-network congruence, $P_\mu{}^\nu=\delta_\mu{}^\nu+u_\mu u^\nu$ in $(-+++)$ signature</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Spatial projector into the local rest space of the clock-network congruence, $P_\mu{}^\nu=\delta_\mu{}^\nu+u_\mu u^\nu$ in $(-+++)$ signature</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7, A3</td>
                     </tr>
-                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$q_\mu$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">scalar-gradient one-form, $q_\mu \equiv \partial_\mu\phi$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Scalar-gradient one-form, $q_\mu \equiv \partial_\mu\phi$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">A4, B</td>
                     </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$c_g$, $c_\gamma$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Speed of gravity, speed of light (photons)</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">5</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Coordinate/effective speeds of gravitational waves and photons (identically equal at $B=0$)</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 8, A5, B</td>
+                    </tr>
+                    <tr style="border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\mathcal P(\xi_{\rm grav})$, $X_{\rm grav}$, $\xi_{\rm grav}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Two-branch chronometric gradient functional $P_{,X}(\xi_{\rm grav})=k\sqrt{\xi_{\rm grav}}+2\xi_{\rm grav}$, local temporal-well invariant $X_{\rm grav}=-\frac{1}{2}M_{\rm Pl}^2 g^{\mu\nu}\partial_\mu u_{\rm grav}\partial_\nu u_{\rm grav}$, and dimensionless ratio $\xi_{\rm grav}=|X_{\rm grav}|/\Lambda_T^4$ ($\Lambda_T=\sqrt{M_{\rm Pl}H_{\rm drift}/c}$)</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2, 7, 8</td>
+                    </tr>
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$g_t$, $k$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Cosmic temporal-shear threshold $g_t=cH_0/(2|\beta_A|)\simeq 3.40\times10^{-10}\,{\rm m\,s^{-2}}$ and dimensionless square-root kinetic coefficient $k=4\sqrt{2}\,g_t/a_0\simeq 16.03$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2, 7</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$V(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Scalar self-interaction potential; master form $V_{\rm matter}(u) e^{-(u/u_s)^4} + V_0 e^{-(u_s/u)^4}$ in the dimensionless field $u = \phi/M_{\rm Pl}$ — remains shallow across the matter domain, with a Planck-scale floor at depth</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Scalar potential; global master form $V_{\rm matter}(u)e^{-(u/u_s)^4} + V_0 e^{-(u_s/u)^4}$ with cosmological branch $V_{\rm matter}(u)=V_0-\frac{\bar\rho}{2}e^{-u}$ ($V_0\sim\rho_\Lambda$) and local dense-body excursion truncation $\frac{\lambda}{4}M_{\rm Pl}^4(\delta u)^4$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2, 8</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\alpha(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Conformal coupling strength, $d(\ln A)/d\phi$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">4</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\alpha(\varphi)$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Dimensionless conformal coupling slope, $d(\ln A)/d\varphi = M_{\rm Pl}\,d(\ln A)/d\phi$ (equal to $\beta_A$ for exponential coupling)</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2.2, 7</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\beta_A$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Dimensionless conformal coupling parameter</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Universal dimensionless conformal coupling parameter ($\beta_A = -1$)</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2</td>
                     </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$M$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Suppression scale for disformal/EFT operators</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Effective-field-theory mass scale suppressing higher-derivative/disformal operators</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">4</td>
                     </tr>
-                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">PPN</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Parametrized Post-Newtonian formalism</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
                     </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\gamma_{\rm PPN}$, $\beta_{\rm PPN}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Eddington PPN parameters</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Eddington PPN spatial-curvature and nonlinearity parameters</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
+                    </tr>
+                    <tr style="border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\alpha_1^{\rm eff}$, $\alpha_2^{\rm eff}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Orbit-averaged preferred-frame PPN parameters on canonical $\sigma=1$ ($\alpha_1^{\rm eff}=-16\beta_A^2 S_\Sigma$; $\alpha_2^{\rm eff}\equiv 0$ at $B=0$; quantitative controls in R20)</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$H_0$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Hubble constant today</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Present-epoch Hubble drift parameter</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">1, 8</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$S_8$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Cosmological parameter for structure growth</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">1, 8</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Cosmological structure-growth amplitude parameter, $\sigma_8\sqrt{\Omega_m/0.3}$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">1, 8, 14</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$r_s$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Sound horizon at recombination</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">8</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Xi(z)$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Standard-siren gravitational-to-electromagnetic luminosity-distance ratio, $d_L^{\rm GW}/d_L^{\rm EM}=1/(1+z)$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">8, 10, 14</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$r_s$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Acoustic sound horizon at recombination</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">8</td>
+                    </tr>
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Xi_{AB}$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">One-way time asymmetry between A and B</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">One-way link timing asymmetry observable between stations A and B</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">9, 10</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$k^\mu$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Four-wavevector of a null signal</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">3.2</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">3.2, B</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\ln A(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">conformal factor controlling matter-frame proper time</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Logarithm of the conformal factor controlling matter-frame clock-rate rescaling</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 7</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Sigma_\mu$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Shear vector, $\Sigma_\mu \equiv \nabla_\mu \ln A(\phi)$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Shear one-form, $\Sigma_\mu \equiv \nabla_\mu \ln A(\phi)$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 7</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\mathcal{S}_\Sigma(\mathcal{E})$, $S_A(\rho)$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Environmental Temporal Shear suppression operator ($\mathcal{S}_\Sigma = P_{,X}^{-1}$) and interior clock-amplitude saturation response</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">2, 7</td>
+                    </tr>
+                    <tr style="border: 1px solid var(--gray-light);">
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$C_A$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">covariance of conformal-factor fluctuations, $C_A(x,x') = \langle \delta\ln A(x) \, \delta\ln A(x') \rangle$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
-                    </tr>
-                    <tr style="border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\lambda_T$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Topology correlation length measured in clock/covariance data</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Two-point covariance of conformal-factor fluctuations, $C_A(x,x') = \langle \delta\ln A(x) \, \delta\ln A(x') \rangle$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
                     </tr>
                     <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\rho_T$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Topology saturation scale; not a binary ambient-density switch</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\lambda_T$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Topology correlation length measured in GNSS clock-covariance data ($\simeq 4{,}200\,{\rm km}$)</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
                     </tr>
                     <tr style="border: 1px solid var(--gray-light);">
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\kappa_X$</td>
-                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Observable response coefficient for channel X, not a microscopic coupling</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\rho_T$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Temporal Topology saturation density scale ($\simeq 20\,{\rm g\,cm^{-3}}$); not a binary ambient-density switch</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
+                    </tr>
+                    <tr style="background-color: var(--gray-light); border: 1px solid var(--gray-light);">
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">$\Gamma_X$, $\kappa_X$</td>
+                        <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">Channel-specific geometric projector $\Gamma_X$ and observable response coefficient $\kappa_X = |\beta_A|\,S_X\,\Gamma_X$</td>
                         <td style="padding: 8px; border: 1px solid var(--gray-light); word-wrap: break-word;">7</td>
                     </tr>
                 </tbody>

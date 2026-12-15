@@ -245,43 +245,44 @@
     "rstar_outerWD_m": 400116329672615.0,
     "a_in_over_rstar": 1.1935936602292868e-05,
     "a_out_over_rstar": 0.0004411280452935017,
-    "y_at_outer_separation": 3.358005202934913e-05,
-    "X_amb": 29779.10459164968,
+    "y_at_outer_separation": 3.286105512817048e-05,
+    "y_at_outer_separation_unit_term_control": 3.358005202934913e-05,
+    "X_amb": 30430.679197403246,
     "readings": {
       "s_lo_single_vertex_q": {
-        "eta_pred": 1.579040794006664e-05,
+        "eta_pred": 1.5452318518135733e-05,
         "eta_bound": 2.6e-06,
-        "margin": 0.16465692399261897,
+        "margin": 0.16825953962497536,
         "passes": false
       },
       "s_lo_hierarchical_y3": {
-        "eta_pred": 1.7805889046598693e-14,
+        "eta_pred": 1.6686454965348594e-14,
         "eta_bound": 2.6e-06,
-        "margin": 146019105.99328688,
+        "margin": 155815001.17305976,
         "passes": true
       },
       "s_mid_single_vertex_q": {
-        "eta_pred": 2.2506301075515197e-05,
+        "eta_pred": 2.2024417241398635e-05,
         "eta_bound": 2.6e-06,
-        "margin": 0.11552320353647819,
+        "margin": 0.11805079660009611,
         "passes": false
       },
       "s_mid_hierarchical_y3": {
-        "eta_pred": 2.537899599054165e-14,
+        "eta_pred": 2.3783450102022883e-14,
         "eta_bound": 2.6e-06,
-        "margin": 102446921.1062951,
+        "margin": 109319715.55207035,
         "passes": true
       },
       "s_hi_single_vertex_q": {
-        "eta_pred": 2.9222194210963747e-05,
+        "eta_pred": 2.859651596466153e-05,
         "eta_bound": 2.6e-06,
-        "margin": 0.08897346931684266,
+        "margin": 0.09092016675083704,
         "passes": false
       },
       "s_hi_hierarchical_y3": {
-        "eta_pred": 3.295210293448461e-14,
+        "eta_pred": 3.088044523869717e-14,
         "eta_bound": 2.6e-06,
-        "margin": 78902399.80038062,
+        "margin": 84195677.228833,
         "passes": true
       }
     }
@@ -290,145 +291,239 @@
     "in_shell_radial_speed": "c_r^2 = c^2 Z_par/Z_t -> ~3 c^2 for u >> 1: the scalar fluctuation's radial characteristic is mildly superluminal relative to g inside the shell. This is the standard k-essence feature: the EFT is consistent, the background is stable (Z_par, Z_t > 0), and the matter metric tilde g carries no superluminal matter signal.",
     "ledger": "recorded for the causal-safety section alongside the step_52 disformal admissibility margins"
   },
-  "selected_two_branch_shell_impedance_evaluation": {
-    "operator": "P_{,X}(xi) = k sqrt(xi) + 2 xi (k = 16.03; quadratic branch Z_par = 1 + 6u dominant across r < r_*)",
+  "selected_two_branch_outgoing_dipole_evaluation": {
+    "operator": "P_{,X}(xi) = k sqrt(xi) + 2 xi (k = 16.03; Z_par = 2 c1 s + 3 s^2, Z_perp = c1 s + s^2)",
     "systems": [
       {
         "system": "J1738+0333",
+        "a_orb_m": 1728771367.1526408,
         "a_over_rstar": 2.1599409523210667e-06,
-        "T_amp_shell_impedance": 2.2628660349401907e-06,
-        "sensitivity_cases": {
+        "T_amplitude_outgoing_l1_two_branch": 0.011714461803404299,
+        "T_power_outgoing_l1_two_branch": 0.0001372286153434183,
+        "static_monopole_impedance_diagnostic_only": 1.5931942105694205e-06,
+        "unscreened_bd_sensitivity_cases": {
           "s_lo": {
-            "delta_alpha_bare": 0.3450681092190352,
-            "delta_alpha_eff_shell_impedance": 7.808429040927868e-07,
-            "pdot_dip_pred": 6.240902136944728e-22,
+            "delta_alpha_bare_unscreened_bd": 0.3450681092190352,
+            "delta_alpha_eff_outgoing_l1": 0.00404228718501933,
+            "pdot_dip_pred_outgoing_l1": 1.672531731855088e-14,
             "delta_alpha_bound_KD_0p5": 0.00400278170161947,
-            "margin_vs_bound_KD_0p5": 5126.231769077873,
-            "passes": true
+            "margin_vs_bound_KD_0p5": 0.9902269478659838,
+            "passes": false
           },
           "s_mid": {
-            "delta_alpha_bare": 0.48648946545634486,
-            "delta_alpha_eff_shell_impedance": 1.1008604877373719e-06,
-            "pdot_dip_pred": 1.2404652567815968e-21,
+            "delta_alpha_bare_unscreened_bd": 0.48648946545634486,
+            "delta_alpha_eff_outgoing_l1": 0.005698962260846927,
+            "pdot_dip_pred_outgoing_l1": 3.32438717785548e-14,
             "delta_alpha_bound_KD_0p5": 0.00400278170161947,
-            "margin_vs_bound_KD_0p5": 3636.0481152761645,
-            "passes": true
+            "margin_vs_bound_KD_0p5": 0.7023702769747091,
+            "passes": false
           },
           "s_hi": {
-            "delta_alpha_bare": 0.6279108216936543,
-            "delta_alpha_eff_shell_impedance": 1.4208780713819566e-06,
-            "pdot_dip_pred": 2.0664916750684222e-21,
+            "delta_alpha_bare_unscreened_bd": 0.6279108216936543,
+            "delta_alpha_eff_outgoing_l1": 0.007355637336674521,
+            "pdot_dip_pred_outgoing_l1": 5.538098217733553e-14,
             "delta_alpha_bound_KD_0p5": 0.00400278170161947,
-            "margin_vs_bound_KD_0p5": 2817.118359583335,
-            "passes": true
+            "margin_vs_bound_KD_0p5": 0.5441787731515765,
+            "passes": false
           }
+        },
+        "transmission_robustness_scans": {
+          "inner_wall_xlo": {
+            "xlo_0.05": {
+              "T_amp": 0.013079929173755257
+            },
+            "xlo_0.1": {
+              "T_amp": 0.012896989403074186
+            },
+            "xlo_0.3": {
+              "T_amp": 0.011714461803404299
+            },
+            "xlo_0.5": {
+              "T_amp": 0.010310187203418726
+            },
+            "xlo_0.8": {
+              "T_amp": 0.008382599786700366
+            }
+          },
+          "outer_match_xw_mult": {
+            "xw_mult_2.5": {
+              "T_amp": 0.012127417010913534
+            },
+            "xw_mult_5.0": {
+              "T_amp": 0.011714461803404299
+            },
+            "xw_mult_25.0": {
+              "T_amp": 0.010649438322960445
+            },
+            "xw_mult_400.0": {
+              "T_amp": 0.010469082862945457
+            }
+          },
+          "T_amp_fiducial": 0.011714461803404299
+        },
+        "preferred_frame_alpha1_hat_shell_shear_control": {
+          "status": "Weak-field static shell-shear control evaluated at the pulsar orbit; not a strong-field hat-alpha_1 closure.",
+          "strong_field_sensitivity_mapping_established": false,
+          "formula": "weak-field control |alpha_1| = 8 |beta_A|^2 y_tb(a_orb/r_*) with beta_A=-1 convention (step_80 orbit-averaged mapping)",
+          "S_Sigma_pair_shell_y_tb_at_a_orb": 2.790283988994654e-08,
+          "a_over_rstar": 2.1599409523210667e-06,
+          "alpha1_hat_abs_shell_shear": 2.2322271911957233e-07,
+          "observational_bound_shao_wex_2012": 4e-05,
+          "margin_shell_shear": 179.19322978309143,
+          "passes_shell_shear": true,
+          "control_step24_charge_only_lambda_cassini": {
+            "S_charge_NS": 3.675768731727087e-06,
+            "alpha1_hat_abs_charge_only": 2.9406149853816695e-05,
+            "passes_charge_only": true,
+            "margin_charge_only": 1.3602596803337825
+          }
+        },
+        "step24_compact_body_charge_coupled_outgoing_l1": {
+          "normalization": "DEF alpha_0 = sqrt(2)|beta_A| applied uniformly to |S_NS - S_WD|",
+          "scope_note": "Scale-separated factorization (Step 24 potential-pinned interior charge x Step 69 outgoing l=1 two-branch shell transmission); full unified relativistic two-branch compact-body sensitivity solve remains future work.",
+          "delta_S_compact_body_lambda_cassini": 2.317175782707329e-05,
+          "delta_alpha_def_compact_body_lambda_cassini": 3.2769814183071966e-05,
+          "delta_alpha_eff_transmitted_lambda_cassini": 3.83880736552253e-07,
+          "margin_vs_bound_KD_0p5_lambda_cassini": 10427.149165049654,
+          "margin_vs_bound_KD_0p5_lambda_cassini_at_a_orb": 9319.637476872853,
+          "passes_lambda_cassini": true,
+          "delta_S_compact_body_lambda_ref": 0.004306567953477869,
+          "delta_alpha_def_compact_body_lambda_ref": 0.006090406807089746,
+          "delta_alpha_eff_transmitted_lambda_ref": 7.134583790884637e-05,
+          "margin_vs_bound_KD_0p5_lambda_ref": 56.10392727790999,
+          "margin_vs_bound_KD_0p5_lambda_ref_at_a_orb": 32.29815402687673,
+          "passes_lambda_ref": true
         }
       },
       {
         "system": "J0348+0432",
+        "a_orb_m": 831758160.025551,
         "a_over_rstar": 9.012147797467423e-07,
-        "T_amp_shell_impedance": 9.471026006889716e-07,
-        "sensitivity_cases": {
+        "T_amplitude_outgoing_l1_two_branch": 0.004745788946816761,
+        "T_power_outgoing_l1_two_branch": 2.2522512727728146e-05,
+        "static_monopole_impedance_diagnostic_only": 6.67688764407666e-07,
+        "unscreened_bd_sensitivity_cases": {
           "s_lo": {
-            "delta_alpha_bare": 0.684479364188578,
-            "delta_alpha_eff_shell_impedance": 6.48272185940936e-07,
-            "pdot_dip_pred": 1.462397853232567e-21,
+            "delta_alpha_bare_unscreened_bd": 0.684479364188578,
+            "delta_alpha_eff_outgoing_l1": 0.003248394600890318,
+            "pdot_dip_pred_outgoing_l1": 3.6718786800499574e-14,
             "delta_alpha_bound_KD_0p5": 0.01608221533742687,
-            "margin_vs_bound_KD_0p5": 24807.8132707241,
+            "margin_vs_bound_KD_0p5": 4.950819501121898,
             "passes": true
           },
           "s_mid": {
-            "delta_alpha_bare": 0.8259007204258875,
-            "delta_alpha_eff_shell_impedance": 7.822127202262533e-07,
-            "pdot_dip_pred": 2.1291218249781705e-21,
+            "delta_alpha_bare_unscreened_bd": 0.8259007204258875,
+            "delta_alpha_eff_outgoing_l1": 0.0039195505101651765,
+            "pdot_dip_pred_outgoing_l1": 5.345930328798912e-14,
             "delta_alpha_bound_KD_0p5": 0.01608221533742687,
-            "margin_vs_bound_KD_0p5": 20559.900039435724,
+            "margin_vs_bound_KD_0p5": 4.1030764358613,
             "passes": true
           },
           "s_hi": {
-            "delta_alpha_bare": 0.967322076663197,
-            "delta_alpha_eff_shell_impedance": 9.161532545115707e-07,
-            "pdot_dip_pred": 2.9207004730806293e-21,
+            "delta_alpha_bare_unscreened_bd": 0.967322076663197,
+            "delta_alpha_eff_outgoing_l1": 0.0045907064194400365,
+            "pdot_dip_pred_outgoing_l1": 7.333474795665653e-14,
             "delta_alpha_bound_KD_0p5": 0.01608221533742687,
-            "margin_vs_bound_KD_0p5": 17554.066700336934,
+            "margin_vs_bound_KD_0p5": 3.503211459858185,
             "passes": true
           }
         }
       },
       {
         "system": "J0737-3039",
+        "a_orb_m": 877940227.9926692,
         "a_over_rstar": 8.736255828330996e-07,
-        "T_amp_shell_impedance": 9.181956036612025e-07,
-        "sensitivity_cases": {
+        "T_amplitude_outgoing_l1_two_branch": 0.004474716352862645,
+        "T_power_outgoing_l1_two_branch": 2.002308643857637e-05,
+        "static_monopole_impedance_diagnostic_only": 6.473355663716083e-07,
+        "unscreened_bd_sensitivity_cases": {
           "s_lo": {
-            "delta_alpha_bare": 0.06561950929411162,
-            "delta_alpha_eff_shell_impedance": 6.025154494825871e-08,
-            "pdot_dip_pred": 5.171677019898122e-23,
+            "delta_alpha_bare_unscreened_bd": 0.06561950929411162,
+            "delta_alpha_eff_outgoing_l1": 0.00029362869130518355,
+            "pdot_dip_pred_outgoing_l1": 1.228264779873932e-15,
             "delta_alpha_bound_KD_0p5": 0.002369722453623336,
-            "margin_vs_bound_KD_0p5": 39330.48448232067,
+            "margin_vs_bound_KD_0p5": 8.070473096787262,
             "passes": true
           },
           "s_mid": {
-            "delta_alpha_bare": 0.06561950929411162,
-            "delta_alpha_eff_shell_impedance": 6.025154494825871e-08,
-            "pdot_dip_pred": 5.171677019898122e-23,
+            "delta_alpha_bare_unscreened_bd": 0.06561950929411162,
+            "delta_alpha_eff_outgoing_l1": 0.00029362869130518355,
+            "pdot_dip_pred_outgoing_l1": 1.228264779873932e-15,
             "delta_alpha_bound_KD_0p5": 0.002369722453623336,
-            "margin_vs_bound_KD_0p5": 39330.48448232067,
+            "margin_vs_bound_KD_0p5": 8.070473096787262,
             "passes": true
           },
           "s_hi": {
-            "delta_alpha_bare": 0.06561950929411162,
-            "delta_alpha_eff_shell_impedance": 6.025154494825871e-08,
-            "pdot_dip_pred": 5.171677019898122e-23,
+            "delta_alpha_bare_unscreened_bd": 0.06561950929411162,
+            "delta_alpha_eff_outgoing_l1": 0.00029362869130518355,
+            "pdot_dip_pred_outgoing_l1": 1.228264779873932e-15,
             "delta_alpha_bound_KD_0p5": 0.002369722453623336,
-            "margin_vs_bound_KD_0p5": 39330.48448232067,
+            "margin_vs_bound_KD_0p5": 8.070473096787262,
             "passes": true
           }
         }
       },
       {
         "system": "J0437-4715",
+        "a_orb_m": 11124292078.059484,
         "a_over_rstar": 1.3802391138743911e-05,
-        "T_amp_shell_impedance": 1.4307598061388406e-05,
-        "sensitivity_cases": {
+        "T_amplitude_outgoing_l1_two_branch": 0.06365517692207326,
+        "T_power_outgoing_l1_two_branch": 0.004051981548980448,
+        "static_monopole_impedance_diagnostic_only": 1.0028231350215853e-05,
+        "unscreened_bd_sensitivity_cases": {
           "s_lo": {
-            "delta_alpha_bare": 0.3337544007200504,
-            "delta_alpha_eff_shell_impedance": 4.775223816722043e-06,
-            "pdot_dip_pred": 1.733253063268192e-21,
+            "delta_alpha_bare_unscreened_bd": 0.3337544007200504,
+            "delta_alpha_eff_outgoing_l1": 0.021245195426355345,
+            "pdot_dip_pred_outgoing_l1": 3.4308045170627717e-14,
             "delta_alpha_bound_KD_0p5": 0.1256473596497538,
-            "margin_vs_bound_KD_0p5": 26312.34984415967,
+            "margin_vs_bound_KD_0p5": 5.914154100643585,
             "passes": true
           },
           "s_mid": {
-            "delta_alpha_bare": 0.4751757569573601,
-            "delta_alpha_eff_shell_impedance": 6.798623739061894e-06,
-            "pdot_dip_pred": 3.513310432180515e-21,
+            "delta_alpha_bare_unscreened_bd": 0.4751757569573601,
+            "delta_alpha_eff_outgoing_l1": 0.030247396878200838,
+            "pdot_dip_pred_outgoing_l1": 6.954253568628249e-14,
             "delta_alpha_bound_KD_0p5": 0.1256473596497538,
-            "margin_vs_bound_KD_0p5": 18481.29334292167,
+            "margin_vs_bound_KD_0p5": 4.1539891897377546,
             "passes": true
           },
           "s_hi": {
-            "delta_alpha_bare": 0.6165971131946696,
-            "delta_alpha_eff_shell_impedance": 8.822023661401742e-06,
-            "pdot_dip_pred": 5.9157654825307104e-21,
+            "delta_alpha_bare_unscreened_bd": 0.6165971131946696,
+            "delta_alpha_eff_outgoing_l1": 0.03924959833004633,
+            "pdot_dip_pred_outgoing_l1": 1.1709677813048783e-13,
             "delta_alpha_bound_KD_0p5": 0.1256473596497538,
-            "margin_vs_bound_KD_0p5": 14242.46459454514,
+            "margin_vs_bound_KD_0p5": 3.2012393755777193,
             "passes": true
           }
         }
       }
     ],
-    "tightest_margin_KD_0p5_s_hi": 2817.118359583335,
-    "passes_full_sensitivity_bracket": true,
-    "j0337_hierarchical_y3_tightest_margin": 78902399.80038062,
+    "unscreened_bd_source_tightest_margin_KD_0p5_s_hi": 0.5441787731515765,
+    "unscreened_bd_source_passes_full_sensitivity_bracket": false,
+    "j1738_step24_coupled_outgoing_l1_margin_lambda_cassini": 10427.149165049654,
+    "j1738_step24_coupled_outgoing_l1_margin_lambda_ref": 56.10392727790999,
+    "j1738_step24_coupled_outgoing_l1_passes": true,
+    "j0337_hierarchical_y3_tightest_margin": 84195677.228833,
     "j0337_hierarchical_y3_passes": true
   },
   "verdict": {
     "tightest_margin_KD_0p5_s_hi": 0.528765246925777,
     "passes_full_sensitivity_bracket": false,
-    "selected_two_branch_shell_impedance_tightest_margin": 2817.118359583335,
-    "selected_two_branch_passes_full_sensitivity_bracket": true,
-    "result": "FAIL: canonical/unit-term benchmark under the stated finite-radius outgoing condition and sensitivity bracket.",
-    "selected_action_scope": "This is P=X+X|X|/Lambda^4, not the selected no-unit-term two-branch action."
+    "selected_two_branch_unscreened_bd_outgoing_l1_tightest_margin": 0.5441787731515765,
+    "selected_two_branch_step24_coupled_outgoing_l1_j1738_margin_cassini": 10427.149165049654,
+    "selected_two_branch_step24_coupled_outgoing_l1_j1738_margin_ref": 56.10392727790999,
+    "selected_two_branch_step24_coupled_passes": true,
+    "result": "FAIL: canonical/unit-term unscreened-BD point-source control under the stated finite-radius outgoing condition and sensitivity bracket; PASS on selected two-branch outgoing l=1 solver coupled to Step 24 solved compact-body charges.",
+    "full_def_strong_field_closure_established": false,
+    "full_def_strong_field_closure_established_spherical_tov_step89": true,
+    "step89_unified_sigma1_relativistic_tov_closure": {
+      "artifact": "results/step_89_relativistic_tov_binary_pulsar_closure.json",
+      "status": "PASS",
+      "full_def_strong_field_closure_established_spherical_tov": true,
+      "tolman_charge_theorem_verified": true,
+      "all_four_binary_pulsars_pass_both_branches": true,
+      "j0337_triple_pulsar_sep_margin": null
+    },
+    "selected_action_scope": "Step 69 wave-zone control scope (full spherical relativistic TOV fixed-N_b DEF compact-body sensitivity closure is established downstream in Step 89 / R23): unscreened BD point-source control is order-unity (0.54x at s_hi); the scale-separated Step 24 charge control plus outgoing l=1 two-branch transmission passes J1738+0333 by 56.1x (lambda_ref) and 10,427x (lambda_cassini); Step 53B static fixed-structure surface-flux response and Step 89 relativistic Tolman-Komar TOV closure complete the strong-field binary-pulsar chain."
   }
 }

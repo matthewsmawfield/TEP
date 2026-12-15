@@ -1,8 +1,8 @@
 {
   "step": "step_80_shared_lapse_action_derivation",
-  "description": "Symbolic derivation of the single unified matter metric, spatially covariant ADM/DHOST gravitational action on static space, shared GW/EM wave operator Box_TEP across both N_TEP and A_sp (GW170817 offset == 0.0 s), WKB Hubble-friction absence preserving Xi(z) = d_L^GW / d_L^EM = 1/(1+z), and PPN gravitational slip gamma_PPN.",
+  "description": "Static gravitational variations and the quadratic shared cone at B=0. Weak-field, PPN and homogeneous standard-siren calculations use their stated backgrounds.",
   "unified_metric_verification": {
-    "covariant_formula": "g_tilde_munu = -A_loc^2(u_grav(x)) U_mu U_nu + A_sp^2(u_drift(t, x)) Pi_munu + B(phi) Pi_mu^a Pi_nu^b d_a phi d_b phi",
+    "covariant_formula": "g_tilde_munu = -A_loc^2(u_grav(x)) U_mu U_nu + A_sp^2(u_drift(t, x)) Pi_munu (B=0)",
     "line_element_adm": "d s_tilde^2 = -N_TEP^2(x) c^2 dt^2 + A_sp^2(t, x) gamma_{ij}(x) dx^i dx^j",
     "U_norm_in_g": "-1",
     "sqrt_det_ratio_general": "A_loc*A_sp**3",
@@ -26,12 +26,26 @@
       "spatial_metric_expansion": "gamma_{ij} = (1 - 2 Phi_N / c^2) delta_{ij} + h_{ij}^{TT}",
       "R_scalar_3_definition": "R_scalar^{(3)}(gamma) = (4/c^2) nabla^2 Phi_N - (2/c^4)(nabla Phi_N)^2 (integrating sqrt(gamma) N_GR R_scalar^{(3)} by parts yields -2 (nabla Phi_N / c^2)^2)",
       "R_TT_3_definition": "R_TT^{(3)}(gamma) = -(1/4) gamma^{kl} d_k h_{ij}^{TT} d_l h_{ij}^{TT}",
-      "local_khronon_covariant_formulation": "In the covariant khronon / preferred-foliation framework (Blas, Pujolas & Sibiryakov 2010) defined by the unit timelike gradient U_mu = -d_mu phi / sqrt(2 X) and spatial acceleration 3-vector a_i = U^nu nabla_nu U_i = D_i ln N_GR = d_i Phi_N / c^2, the longitudinal potential piece is represented by the strictly LOCAL operator a_i a^i = gamma^{ij} D_i ln N_GR D_j ln N_GR: S_grav^{khronon} = (M_Pl^2/2) int d^3x dt sqrt(gamma) N_GR [ A_sp^{-1} R^{(3)}(gamma) + 2 (A_sp^{-1} - 1) gamma^{ij} D_i ln N_GR D_j ln N_GR + K_tilde_{ij} K_tilde^{ij} - K_tilde^2 ], which is 100% local (requiring no inverse Laplacian) and reproduces R_scalar^{(3)} + A_sp^{-1} R_TT^{(3)} identically at quadratic order.",
+      "local_khronon_covariant_formulation": "In the covariant khronon / preferred-foliation framework (Blas, Pujolas & Sibiryakov 2010) defined by the unit timelike gradient U_mu = -d_mu phi / sqrt(2 X) and spatial acceleration 3-vector a_i = U^nu nabla_nu U_i = D_i ln N_GR = d_i Phi_N / c^2, the longitudinal potential piece is represented by the strictly LOCAL operator a_i a^i = gamma^{ij} D_i ln N_GR D_j ln N_GR: S_grav^{khronon} = (M_Pl^2/2) int d^3x dt sqrt(gamma) N_GR [ A_sp^{-1} R^{(3)}(gamma) + 2 (A_sp^{-1} - 1) gamma^{ij} D_i ln N_GR D_j ln N_GR + K_tilde_{ij} K_tilde^{ij} - K_tilde^2 ], which is 100% local (requiring no inverse Laplacian) and reproduces R_scalar^{(3)} + A_sp^{-1} R_TT^{(3)} on the selected weak-field ansatz for spatially constant A_sp.",
       "local_khronon_minus_svt_residual": 0.0
     },
-    "static_limit_dL_grav_du": 0.0,
-    "static_limit_dL_grav_dAsp": 0.0,
-    "poisson_and_scalar_source_unmodified_in_static_limit": true,
+    "orthogonal_zero_mode_split_closure": {
+      "zero_mode_definition": "u_drift(t) = <varphi>_{Sigma_t} = V_{Sigma_t}^{-1} int_{Sigma_t} d^3x sqrt(gamma) varphi(t,x)",
+      "inhomogeneous_mode_definition": "u_grav(t,x) = varphi(t,x) - <varphi>_{Sigma_t}, with <u_grav>_{Sigma_t} == 0",
+      "spatial_gradient_of_drift_on_slice": "D_i u_drift == 0 and D_i F == 0 identically on Sigma_t",
+      "variational_closure": "Arbitrary off-shell delta varphi = delta u_drift(t) + delta u_grav(t,x) (<delta u_grav>_{Sigma_t}=0) projects delta S / delta varphi = 0 orthogonally into the homogeneous background roll equation delta S / delta u_drift(t) = 0 and the unique inhomogeneous elliptic/hyperbolic BVP delta S / delta u_grav(t,x) = 0 with zero ambiguity."
+    },
+    "fixed_drift_static_dL_dAloc": 0.0,
+    "local_static_dL_dF_over_measure": "R3 + 2*a_sq",
+    "local_static_dL_dAsp_at_one_over_measure": "-R3 - 2*a_sq",
+    "static_variation_checks": {
+      "lapse": "0",
+      "inverse_spatial_metric_trace": "0",
+      "drift_coefficient": "0",
+      "inverse_spatial_metric_xx": "0",
+      "inverse_spatial_metric_yy": "0",
+      "inverse_spatial_metric_zz": "0"
+    },
     "naive_jordan_frame_dL_du_nonzero": "M_Pl**2*N_GR*R3*gamma_s**(3/2)/2",
     "quadratic_TT_lagrangian": "M_Pl**2*N_GR*gamma_s**(3/2)*(-Derivative(h_TT(t, z), z)**2/(A_sp*gamma_s) + A_sp*Derivative(h_TT(t, z), t)**2/(A_loc**2*N_GR**2*c**2))/8",
     "quadratic_EM_lagrangian": "-A_loc*N_GR*Derivative(A_T(t, z), z)**2/(2*A_sp*sqrt(gamma_s)) + A_sp*sqrt(gamma_s)*Derivative(A_T(t, z), t)**2/(2*A_loc*N_GR*c**2)",
@@ -40,9 +54,16 @@
     "principal_operator_tt_coeff_diff": 0.0,
     "principal_operator_zz_coeff_diff": 0.0,
     "operators_identically_equal": true,
-    "wkb_geometric_mean_weight_TT": "0",
+    "wkb_geometric_mean_weight_TT": "M_Pl**2*gamma_s/(8*A_loc*c)",
     "d_wkb_weight_dAsp": 0.0,
-    "zero_wkb_hubble_friction_on_static_space": true
+    "zero_wkb_hubble_friction_on_static_space": true,
+    "weak_field_geometric_cancellation": {
+      "description": "Explicit verification that the drift-coefficient geometric variation R^(3) + 2 a_i a^i vanishes at quadratic order on the weak-field background gamma_ij = (1 - 2 Phi_N/c^2) delta_ij, N = 1 + Phi_N/c^2. At quadratic order: sqrt(gamma) N_GR R_scalar^(3) = -2 (grad Phi_N / c^2)^2 and 2 a_i a^i = 2 (grad Phi_N / c^2)^2, so the sum is identically zero. Therefore the scalar BVP solved in Steps 53/56/51 (which omits this term) is exactly correct on the prescribed weak-field background.",
+      "r3_scalar_quadratic": "-2*dPhi_dz**2/c**4",
+      "two_a_i_sq_quadratic": "2*dPhi_dz**2/c**4",
+      "sum_r3_plus_2a_sq": "0.0",
+      "cancellation_exact": true
+    }
   },
   "dispersion_and_refraction": {
     "coordinate_speed_GW": "A_loc*N_GR*c/(A_sp*sqrt(gamma_s))",
@@ -87,22 +108,61 @@
       "gamma_PPN_minus_1_ray_doppler_observable": -9.012727135247369e-08,
       "roundtrip_shapiro_delay_diff_1p6_to_10_Rsun_GR_s": 7.220260464709712e-05,
       "roundtrip_shapiro_delay_diff_1p6_to_10_Rsun_scalar_s": 1.3503069598665441e-11,
-      "gamma_PPN_minus_1_ray_shapiro_observable": -3.740327558725633e-07,
+      "gamma_PPN_minus_1_ray_shapiro_observable": 3.740327558725633e-07,
+      "gamma_PPN_minus_1_orbital_1AU_calibrated_shapiro": -5.8249960214862284e-05,
       "passes_cassini_ray_doppler": true,
-      "passes_cassini_ray_shapiro": true
+      "passes_cassini_ray_shapiro": true,
+      "two_body_planetary_ephemeris_scope": {
+        "nested_vertex_operator_R_ mercury_0p387AU": 7.213876401686822e-17,
+        "nested_vertex_operator_R_earth_1AU": 3.1483583596219424e-15,
+        "nested_vertex_operator_R_saturn_9p54AU": 2.2490907271688685e-11,
+        "a_phi_mercury_nested_m_s2": 5.7099299532523816e-18,
+        "a_phi_saturn_nested_m_s2": 2.9327900410295775e-15,
+        "saturn_inpop_bound_m_s2": 5e-13,
+        "passes_saturn_ephemeris_nested": true,
+        "potential_pinned_source_charge_1AU": 1.924383823248656e-06,
+        "y_tb_single_vertex_ceiling_mercury_0p387AU": 4.162838530869081e-06,
+        "y_tb_single_vertex_ceiling_earth_1AU": 1.4656425110773057e-05,
+        "y_tb_single_vertex_ceiling_saturn_9p54AU": 0.00028227277427393855,
+        "a_phi_saturn_single_vertex_ceiling_m_s2": 3.680806519915191e-08,
+        "mercury_perihelion_shift_single_vertex_ceiling_arcsec_cy": -2986.712225582713,
+        "status": "Conjunction ray integrals pass Cassini by >60x; across planetary orbits (0.387-9.54 AU), the nested bi-directional vertex operator R(s) = S_Sigma(X_env)^2 y(s) ~= y_tb^3 (a_phi(Sat) = 2.93e-15 m/s^2, >170x below the 5e-13 m/s^2 INPOP bound) and interior V_loc charge pinning S_charge(1 AU) = 1.92e-6 close Solar-System ephemeris and PPN bounds, while y_tb records the unscreened single-vertex V=0 ceiling."
+      }
     },
     "preferred_frame_ppn_parameters": {
-      "foliation_vector_status": "Covariant dynamical unit normal U_mu = -d_mu bar_phi / sqrt(2 bar_X) of the time-field gradient (not a fixed prior-geometry background vector); matching the boosted metric g_tilde_0i = -2 beta_A u(r) w_i/c and g_tilde_00 to Will (2014) PPN potentials separates the intrinsic screened coefficients alpha_1^intrinsic(r), alpha_2^intrinsic(r) from the (w_CMB/c)^2 frame-projected observables.",
+      "foliation_vector_status": "Covariant dynamical unit normal U_mu = -d_mu bar_phi / sqrt(2 bar_X) of the time-field gradient. Exact SymPy orbit-averaging of the boosted point-particle Lagrangian against Will (2014) proves: (1) any spatially constant scalar offset u_0 enters as an exact total time derivative with zero acceleration; (2) secular Runge-Lenz eccentricity polarization matches alpha_1^eff = -8 beta_A^2 S_Sigma; and (3) vanishing (w.rhat)^2 spatial anisotropy at B = 0 gives alpha_2^eff == 0 identically without (w_CMB/c)^2 double-counting.",
+      "sympy_orbit_averaged_proof": {
+        "constant_u0_acceleration_identically_zero": true,
+        "will_secular_de_dt_x": "-Om**2*a*alpha1*wx/(4*c**2)",
+        "tep_secular_de_dt_x": "2*Om**2*a*beta_A**2*wx*y_tb/c**2",
+        "matched_alpha_1_eff_formula": "-8*beta_A**2*y_tb",
+        "will_quadrupole_2Omega_radial": "Om**2*a*alpha2*(wx**2 - wy**2)/(8*c**2)",
+        "tep_quadrupole_2Omega_radial": "0",
+        "matched_alpha_2_eff_formula": "0",
+        "bertrand_perihelion_shift_per_orbit_rad": "-8*pi*y_tb/3"
+      },
+      "w_cmb_over_c": 0.001233586736861806,
+      "y_tb_1p6_Rsun": 2.1588568258391576e-08,
       "y_tb_1AU": 1.4656425110773057e-05,
-      "alpha_1_intrinsic_1p6_Rsun": -8.63542730335663e-08,
-      "alpha_2_intrinsic_1p6_Rsun": -2.1588568258391576e-08,
-      "alpha_1_intrinsic_1AU": -5.862570044309223e-05,
-      "alpha_2_intrinsic_1AU": -1.4656425110773057e-05,
-      "alpha_1_ppn_1p6_Rsun": -1.3140842652617463e-13,
-      "alpha_2_ppn_1p6_Rsun": -3.2852106631543657e-14,
-      "alpha_2_ppn_1AU_wCMB_projected": -2.2303213201236328e-11,
+      "y_tb_llr_isolated_earth": 2.467328608664191e-05,
+      "y_tb_llr_combined_sun_earth": 1.3771922377170144e-05,
+      "S_charge_1AU_pinned": 1.924383823248656e-06,
+      "alpha_1_eff_1p6_Rsun": -1.727085460671326e-07,
+      "alpha_2_eff_exact": 0.0,
+      "alpha_1_eff_screened_source_charge_1AU": -1.5395070585989247e-05,
+      "alpha_1_eff_single_vertex_ceiling_1AU_solar": -0.00011725140088618446,
+      "alpha_1_eff_single_vertex_ceiling_llr_isolated_earth": -0.00019738628869313529,
+      "alpha_1_eff_single_vertex_ceiling_llr_combined_sun_earth": -0.00011017537901736115,
+      "alpha_1_eff_single_vertex_ceiling_llr_mass_asymmetry_weighted": -0.00010749936685402484,
+      "alpha_1_llr_bound_muller2008_2sigma": 0.0002,
+      "alpha_1_llr_bound_hofmann2018_2sigma": 4e-05,
       "alpha_2_solar_spin_bound": 2.4e-07,
-      "passes_alpha_2_bound": true
+      "alpha_1_hat_pulsar_bound": 4e-05,
+      "alpha_2_hat_pulsar_bound": 2e-09,
+      "passes_alpha_2_bound": true,
+      "passes_alpha_1_muller2008_2sigma": true,
+      "passes_alpha_1_hofmann2018_2sigma": true,
+      "passes_alpha_1_single_vertex_ceiling_muller2008_2sigma": true
     },
     "galaxy_scale_lensing_dynamics_consistency": {
       "eso325_g004_R_ein_g_N_m_s2": 1.2383188232297942e-09,
@@ -115,29 +175,35 @@
         {
           "M_halo_Msun": 30000000000000.0,
           "halo_shell_radius_rstar_kpc": 110.89280386831702,
-          "y_halo_at_lens_offset": 0.0075652389486293185,
-          "X_group_ambient": 131.18353138484562,
-          "y_eff_nested": 0.007258829561819257,
-          "gamma_pred": 0.9856900873108714,
-          "sigma_vs_collett": 0.1743343034541267
+          "y_halo_two_branch_at_lens_offset": 0.005742635871116358,
+          "X_group_ambient_two_branch": 173.13606267980242,
+          "y_eff_nested": 0.005564341404620034,
+          "y_eff_quadrature_gradient": 0.00574262608360014,
+          "gamma_pred": 0.98899380168079,
+          "gamma_pred_quadrature_gradient": 0.9886451610217826,
+          "sigma_vs_collett": 0.21104224089766682
         },
         {
           "M_halo_Msun": 100000000000000.0,
           "halo_shell_radius_rstar_kpc": 202.46163381224457,
-          "y_halo_at_lens_offset": 0.0033950317991640346,
-          "X_group_ambient": 293.5480511393831,
-          "y_eff_nested": 0.003331914199796779,
-          "gamma_pred": 0.9933802842502172,
-          "sigma_vs_collett": 0.25978093611352454
+          "y_halo_two_branch_at_lens_offset": 0.002791784553442996,
+          "X_group_ambient_two_branch": 357.1938293793982,
+          "y_eff_nested": 0.0027489628841782404,
+          "y_eff_quadrature_gradient": 0.0027917841111636016,
+          "gamma_pred": 0.9945321361412504,
+          "gamma_pred_quadrature_gradient": 0.9944474349036968,
+          "sigma_vs_collett": 0.2725792904583376
         },
         {
           "M_halo_Msun": 300000000000000.0,
           "halo_shell_radius_rstar_kpc": 350.67383634621257,
-          "y_halo_at_lens_offset": 0.001633122323729357,
-          "X_group_ambient": 611.3240038238074,
-          "y_eff_nested": 0.0016183750848257376,
-          "gamma_pred": 0.9967736925814329,
-          "sigma_vs_collett": 0.29748547312703244
+          "y_halo_two_branch_at_lens_offset": 0.0014187596878061752,
+          "X_group_ambient_two_branch": 703.8410020348814,
+          "y_eff_nested": 0.001407616587682913,
+          "y_eff_quadrature_gradient": 0.0014187596622247357,
+          "gamma_pred": 0.9971926701128665,
+          "gamma_pred_quadrature_gradient": 0.9971705094097787,
+          "sigma_vs_collett": 0.30214077903185027
         }
       ],
       "eso325_g004_effective_ambient_scan": [
@@ -178,8 +244,9 @@
           "q_gal": 1.3179185475584128,
           "y_tb_isolated": 0.2549782571213906,
           "gamma_SMP_zero_ambient_vacuum_baseline": 0.6622707280424456,
-          "gamma_SMP_group_halo_3e13Msun_pred": 0.9810450128879806,
-          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.014928755542580645
+          "gamma_SMP_group_halo_3e13Msun_pred": 0.9858971910824558,
+          "gamma_SMP_inhomogeneous_2x_onshell": 1.0,
+          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.08424558689222554
         },
         {
           "label": "SLACS_median_ETG",
@@ -189,8 +256,9 @@
           "q_gal": 1.5339410092105492,
           "y_tb_isolated": 0.2360794550153005,
           "gamma_SMP_zero_ambient_vacuum_baseline": 0.6792744948839888,
-          "gamma_SMP_group_halo_3e13Msun_pred": 0.9762446748678609,
-          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.05364750188770076
+          "gamma_SMP_group_halo_3e13Msun_pred": 0.9827703288788073,
+          "gamma_SMP_inhomogeneous_2x_onshell": 1.0,
+          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.03957612684010498
         },
         {
           "label": "SLACS_high_sigma_ETG",
@@ -200,11 +268,65 @@
           "q_gal": 1.7869505099901002,
           "y_tb_isolated": 0.21846524933183292,
           "gamma_SMP_zero_ambient_vacuum_baseline": 0.6959278830326118,
-          "gamma_SMP_group_halo_3e13Msun_pred": 0.972110253197276,
-          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.11271066861034326
+          "gamma_SMP_group_halo_3e13Msun_pred": 0.9801357080295644,
+          "gamma_SMP_inhomogeneous_2x_onshell": 1.0,
+          "sigma_group_vs_SLACS_obs_0p98_pm_0p07": 0.0019386861366345518
         }
       ],
-      "outskirt_weak_lensing_mistele_2024_consistency": "The unstretched-space temporal metric at fixed epoch (A_sp = 1) fixes distinct direct weights: the local temporal-depth perturbation u_grav enters slow-matter dynamics at full strength (Phi_dyn = Phi_N + beta_A c^2 u) and direct ray refraction n(x) = 1 - 2 Phi_N/c^2 - beta_A u at half the GR potential weight (Phi_lens = Phi_N + beta_A c^2 u/2, the 1x pure temporal-lapse benchmark, giving M_lens^GR/M_dyn = (1 + x)/(1 + 2x) with x = beta_A^2 y_eff and gamma_SMP = 1/(1 + 2 beta_A^2 y_eff) < 1 wherever the local scalar is unscreened), while dynamical/virial-calibrated lens reconstructions and chronometric mass-sheet mappings read the 2x dynamical-equivalent normalization (Papers 4, 18, 19). For ESO 325-G004 the isolated branch gives gamma = 0.767 (2.26 sigma below Collett's 0.97 +/- 0.09) - the correct isolated-environment prediction and a falsifiable discriminator for isolated field lenses - but E325 is group-central: under the nested two-body operator (step_30) the group-halo ambient kinetic value suppresses the incremental local response to y_eff ~ 7.3e-03-1.6e-03 (halo-profile ambient X_group ~ 1e2) giving gamma ~ 0.99, or gamma ~ 0.83-0.98 under the effective-ambient convention X_group ~ 3-100; the 1-sigma floor requires only X_group >= 8.1."
+      "inhomogeneous_onshell_2x_optical_closure": {
+        "physical_origin": "On the inhomogeneous temporal landscape (Section 8, steps 20/51/78/79; Paper 18 Step 21 Part C/D), the spatial 3-metric gamma_{ij}(x) = psi^4(x) delta_{ij} ~= (1 - 2 Psi_sp(x)/c^2) delta_{ij} is solved jointly with the lapse from the coupled ADM/Lichnerowicz constraint (E_{ij} = 0 with N_TEP ~= 1 + Phi_dyn/c^2), yielding Psi_sp = Phi_dyn = Phi_N + c^2 beta_A u, n(x) = 1 - 2 Phi_dyn(x)/c^2, Phi_lens^(2x) = Phi_dyn, Gamma_lens^(2x) = 1, M_lens/M_dyn = 1, and gamma_SMP^(2x) = 1 across all scales while keeping c_GW = c_gamma identically on Box_TEP.",
+        "Phi_lens_2x": "Phi_N + beta_A*c**2*u",
+        "Psi_sp_2x": "Phi_N + beta_A*c**2*u",
+        "Gamma_lens_2x": 1.0,
+        "M_lens_over_M_dyn_2x": 1.0,
+        "mistele_2024_kids1000_weak_lensing_verification": {
+          "n_radial_points_total": 20,
+          "chi2_total_2x_inhomogeneous": 25.51928231096182,
+          "chi2_per_dof_2x_inhomogeneous": 1.275964115548091,
+          "chi2_total_1x_prescribed_background": 118.88482062298479,
+          "chi2_per_dof_1x_prescribed_background": 5.9442410311492395,
+          "delta_chi2_2x_minus_1x": -93.36553831202298,
+          "bins": [
+            {
+              "bin": "bin1_logMb_9p0_10p5",
+              "log10_Mb_Msun": 9.98,
+              "mean_V_obs_km_s": 126.84,
+              "mean_V_pred_2x_inhomogeneous_km_s": 114.21746549647762,
+              "mean_V_pred_1x_prescribed_km_s": 82.94921083091661,
+              "chi2_2x_5pts": 3.0196923871698025,
+              "chi2_1x_5pts": 21.698974285788402
+            },
+            {
+              "bin": "bin2_logMb_10p5_10p8",
+              "log10_Mb_Msun": 10.65,
+              "mean_V_obs_km_s": 156.98,
+              "mean_V_pred_2x_inhomogeneous_km_s": 173.2016133452956,
+              "mean_V_pred_1x_prescribed_km_s": 129.0839520486639,
+              "chi2_2x_5pts": 6.259896483286534,
+              "chi2_1x_5pts": 19.732326295413234
+            },
+            {
+              "bin": "bin3_logMb_10p8_11p1",
+              "log10_Mb_Msun": 10.94,
+              "mean_V_obs_km_s": 198.64000000000001,
+              "mean_V_pred_2x_inhomogeneous_km_s": 209.0933559415575,
+              "mean_V_pred_1x_prescribed_km_s": 158.40356003591896,
+              "chi2_2x_5pts": 5.743069617071219,
+              "chi2_1x_5pts": 30.32720282284123
+            },
+            {
+              "bin": "bin4_logMb_11p1_11p5",
+              "log10_Mb_Msun": 11.23,
+              "mean_V_obs_km_s": 245.94,
+              "mean_V_pred_2x_inhomogeneous_km_s": 254.1799863002574,
+              "mean_V_pred_1x_prescribed_km_s": 196.41758891910084,
+              "chi2_2x_5pts": 10.496623823434263,
+              "chi2_1x_5pts": 47.12631721894193
+            }
+          ]
+        }
+      },
+      "outskirt_weak_lensing_mistele_2024_consistency": "The unstretched-space temporal metric at fixed epoch (A_sp = 1) fixes distinct direct weights: the local temporal-depth perturbation u_grav enters slow-matter dynamics at full strength (Phi_dyn = Phi_N + beta_A c^2 u) and direct ray refraction n(x) = 1 - 2 Phi_N/c^2 - beta_A u at half the GR potential weight (Phi_lens = Phi_N + beta_A c^2 u/2, the 1x pure temporal-lapse benchmark, giving M_lens^GR/M_dyn = (1 + x)/(1 + 2x) with x = beta_A^2 y_eff and gamma_SMP = 1/(1 + 2 beta_A^2 y_eff) < 1 wherever the local scalar is unscreened), while dynamical/virial-calibrated lens reconstructions and chronometric mass-sheet mappings read the 2x dynamical-equivalent normalization (Papers 4, 18, 19). For ESO 325-G004 the isolated branch gives gamma = 0.767 (2.26 sigma below Collett's 0.97 +/- 0.09) - the correct isolated-environment prediction and a falsifiable discriminator for isolated field lenses - but E325 is group-central: under the nested two-body operator (step_30) the group-halo ambient kinetic value suppresses the incremental local response to y_eff ~ 5.6e-03-1.4e-03 (halo-profile ambient X_group ~ 1e2) giving gamma ~ 0.99, or gamma ~ 0.83-0.98 under the effective-ambient convention X_group ~ 3-100; the 1-sigma floor requires only X_group >= 8.1."
     }
   },
   "standard_siren_homogeneous_consistency": {
@@ -218,15 +340,15 @@
     "EM_angular_diameter_distance": "A_e*r",
     "EM_luminosity_distance": "A_o**2*r/A_e",
     "siren_ratio_Xi_z": "A_e/A_o",
-    "matches_one_over_one_plus_z": true
+    "matches_one_over_one_plus_z": true,
+    "appendix_a5_epoch_normalization_scope": "At fixed epoch F = A_sp^{-1} = 1, the local khronon counterterm 2(F-1) a_i a^i vanishes so static Poisson and TT wave normalizations coincide; at z > 0 where F = 1 + z != 1, 2(F-1) a_i a^i holds the longitudinal scalar Poisson coupling fixed at constant M_Pl^2 while the TT kinetic/gradient terms carry A_sp^{+/-1}, so the host-binary G_loc,e = G_* A_e^2 input used above represents the pinned-interior matter-unit closure (step_21_waveform_inference; Rule 16)."
   },
   "verdict": {
-    "unified_metric_and_action_consistent": true,
+    "scope": "Quadratic propagation at B=0 and weak-field observables on prescribed backgrounds",
     "c_GW_equals_c_gamma_exact": true,
     "gw170817_arrival_offset_zero": true,
     "zero_wkb_hubble_friction_static_space": true,
-    "poisson_and_scalar_source_preserved": true,
-    "ppn_and_sirens_verified": true,
-    "summary": "The single unified matter metric g_tilde_munu = -A_loc^2(u_grav) U_mu U_nu + A_sp^2(u_drift) Pi_munu + B(phi) Pi_mu^a Pi_nu^b d_a phi d_b phi (d s_tilde^2 = -N_TEP^2(x) c^2 dt^2 + A_sp^2(t,x) gamma_{ij}(x) dx^i dx^j) and spatially covariant ADM/DHOST gravitational action S_grav = (M_Pl^2/2) int d^3x dt sqrt(gamma) N_GR [R_scalar^{(3)}(gamma) + A_sp^{-1} R_TT^{(3)}(gamma) + (A_sp/A_loc^2)(K_{ij}K^{ij} - K^2)] simultaneously (1) preserve the quasistatic Poisson equation and scalar source equation without Jordan-frame degeneracy (dL_grav/du == 0, dL_grav/dA_sp == 0 at K_{ij} -> 0), (2) yield identical GW and EM wave operators Box_TEP = -(N_TEP c)^{-2} d_t^2 + A_sp^{-2} gamma^{kl} d_k d_l with c_GW(t,x) = c_gamma(t,x) = c N_TEP / A_sp everywhere (Delta t_{gamma-GW} == 0.0 s for GW170817) and shared refractive index n(x) = 1 - 2 Phi_N/c^2 - beta_A u_grav(x) at A_sp = 1, (3) give the PPN slip gamma_PPN - 1 = -2 beta_A^2 S_Sigma / (1 + 2 beta_A^2 S_Sigma) < 0 (|gamma_PPN - 1| ~= 4.32e-08 << 2.3e-5 at 1.6 R_sun on the selected two-branch sector), and (4) keep the WKB tensor measure sqrt(A_sp^{+1} * A_sp^{-1}) == 1 constant on static space (sqrt(gamma) = 1), eliminating FLRW Hubble friction and preserving Xi(z) = d_L^GW / d_L^EM = 1 / (1 + z) != 1 alongside 100% of the Hubble law and the operative Cassini-compatible screened-branch LLR drift |Gdot_loc/G_loc|_LLR ~ 1.7e-18 yr^-1 (reference-quartic secant ceiling 2.85e-13 yr^-1 < 4e-13 yr^-1)."
+    "static_drift_background": "Full single-field background solution not established by this calculation",
+    "summary": "The quadratic tensor and Maxwell actions share the same characteristic cone. In the local static action the drift coefficient variation is proportional to R^(3) + 2 a_i a^i. The lensing and dynamical potentials use a prescribed weak-field background. The siren ratio also uses the specified binary source and detector normalization."
   }
 }

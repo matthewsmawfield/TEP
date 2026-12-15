@@ -31,3 +31,7 @@ argos*
 tep-rules.md
 # Editor workspace state
 *.code-workspace
+
+# Cleanup / hygiene rules
+.pytest_cache/
+.venv*/

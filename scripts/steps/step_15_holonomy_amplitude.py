@@ -3,11 +3,16 @@
 
 The connection is f(x) S(r_E) grad u, where
 f = -B(u) M_Pl^2 u_dot / (A^2 N^2 c), u_dot=-H0 W(u).
-W(u) alone cannot generate a curl. In this reduced ansatz the independent
-Earth-radius screening S(r_E), in the presence of the Sun, supplies the
-non-exactness. Its derivation from a single solved scalar configuration remains
-open. B M_Pl^2 = B0 * envelope(u) * (c/H0)^2 is a dimensionless benchmark
-normalization, NOT a direct import of the dimensionful strong-field B0.
+For an isolated single-center or purely separable profile u(t,x) = u_drift(t) + u_grav(r),
+d_x u_dot = 0 and W(u) alone cannot generate a curl (du ^ du == 0). In the two-center
+Earth+Sun geometry (u = u_E + u_S), the iso-surfaces of the local gradient invariant
+X = (1/2)|grad u_E + grad u_S|^2 and of the Earth-radius screening S(r_E) are
+non-collinear with the two-center equipotential surfaces of u (grad S x grad u != 0),
+supplying the non-exactness. Setting S=1 restores exactness to machine precision
+(exact_connection_control: H_resid ~ 1e-24 s). Its derivation from a single solved
+scalar configuration remains open. B M_Pl^2 = B0 * envelope(u) * (c/H0)^2 is a
+dimensionless benchmark normalization, NOT a direct import of the dimensionful
+strong-field B0.
 
 Repairs: physical solar-radius cutoff instead of one AU; analytic gradient;
 negative Newtonian potential in the lapse; visible satellite at the angular

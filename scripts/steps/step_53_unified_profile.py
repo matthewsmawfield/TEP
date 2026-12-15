@@ -427,7 +427,7 @@ def retention_radius(u_eq_in, rho_in_m2):
     return float(brentq(f, lo, hi, rtol=1e-10))
 
 
-def diagnostics(r, u, R_m, rho_prof, rho_amb, M_kg):
+def diagnostics(r, u, R_m, rho_prof, rho_amb, M_kg, lam_m2=LAM_M2):
     """Read the two screening branches off the solved profile.
 
     density branch: interior u vs the matter-coupled equilibrium u_eq.
@@ -436,6 +436,10 @@ def diagnostics(r, u, R_m, rho_prof, rho_amb, M_kg):
                     (charge dressing), and the surface scalar-to-
                     Newtonian acceleration ratio versus the canonical
                     cubic response y(g_N/g_t) of the S_Sigma operator.
+
+    lam_m2 must match the lambda branch used in the solve; using the
+    reference LAMBDA here while solving on another branch mis-reports
+    u_eq and the Compton/retention diagnostics (issues.md #139 red team).
     """
     rho = rho_prof(r)
     drf = np.diff(r)
@@ -446,13 +450,13 @@ def diagnostics(r, u, R_m, rho_prof, rho_amb, M_kg):
     inner = r < 0.35 * R_m
     rho_in = float(np.median(rho[inside]))
     u_int = float(np.median(u[inner]))
-    u_eq_in = u_eq(rho_in)
-    u_amb = u_eq(rho_amb)
+    u_eq_in = u_eq(rho_in, lam_m2)
+    u_amb = u_eq(rho_amb, lam_m2)
 
     # interior Compton length at the would-be equilibrium vs R:
     # the CHAMELEON-style retention criterion (not the binding one for
     # this equation — see tail_len below)
-    m2_eq = 3.0 * LAM_M2 * u_eq_in ** 2 + rho_to_m2(rho_in)
+    m2_eq = 3.0 * lam_m2 * u_eq_in ** 2 + rho_to_m2(rho_in)
     lam_c = m2_eq ** -0.5
 
     # flux leaving the body (last interior face) vs bare charge
@@ -496,7 +500,7 @@ def diagnostics(r, u, R_m, rho_prof, rho_amb, M_kg):
         "retention_ratio_tailLen_over_R": retention_ratio,
         "R_c_over_R": float(R_c / R_m),
         "saturated": bool(retention_ratio < 1.0),
-        "S_A_from_solve": u_int / u_eq(RHO_T),
+        "S_A_from_solve": u_int / u_eq(RHO_T, lam_m2),
         "S_A_canonical": min(1.0, (rho_in / RHO_T) ** (1.0 / 3.0)),
         "g_N_surface": g_N,
         "g_N_over_g_t": g_N / G_T,

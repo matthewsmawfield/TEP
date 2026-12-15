@@ -3,6 +3,7 @@
     "g_t": 3.4001944264419963e-10,
     "k": 16.03,
     "r_star_sun_AU": 4176.639809483131,
+    "r_star_earth_AU": 7.237182620374257,
     "branch_crossover_x_c": 0.018529223310809043,
     "u_at_crossover": 11.334921702420356,
     "r_crossover_AU": 77.38989171872787
@@ -10,86 +11,120 @@
   "benchmarks": {
     "Cassini conjunction 1.6 R_sun": {
       "r_AU": 0.007440641711229947,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 1.78148991788467e-06,
       "y_baseline": 2.1596223929229582e-08,
       "y_two_branch": 2.1584239504660486e-08,
       "rel_shift": -0.0005549314828540153,
+      "gamma_minus_1_unstretched_baseline": -4.319244599287169e-08,
+      "gamma_minus_1_unstretched_two_branch": -4.316847714580347e-08,
       "gamma_minus_1_baseline": -8.638489198574338e-08,
       "gamma_minus_1_two_branch": -8.633695429160694e-08,
+      "inside_cassini_bound_2p3e-5_unstretched": true,
       "inside_cassini_bound_2p3e-5": true
     },
     "Mercury orbit": {
       "r_AU": 0.387,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 9.265821752723565e-05,
       "y_baseline": 4.192869204995755e-06,
       "y_two_branch": 4.160685910105016e-06,
       "rel_shift": -0.007675721163062477,
+      "gamma_minus_1_unstretched_baseline": -8.385668089972515e-06,
+      "gamma_minus_1_unstretched_two_branch": -8.321302575557271e-06,
       "gamma_minus_1_baseline": -1.677133617994503e-05,
       "gamma_minus_1_two_branch": -1.6642605151114543e-05,
+      "inside_cassini_bound_2p3e-5_unstretched": true,
       "inside_cassini_bound_2p3e-5": true
     },
     "Earth orbit": {
       "r_AU": 1.0,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 0.0002394269186750275,
       "y_baseline": 1.4867176006860416e-05,
       "y_two_branch": 1.4653782051025684e-05,
       "rel_shift": -0.014353361777398876,
+      "gamma_minus_1_unstretched_baseline": -2.973346790831946e-05,
+      "gamma_minus_1_unstretched_two_branch": -2.930670519391028e-05,
       "gamma_minus_1_baseline": -5.946693581663892e-05,
       "gamma_minus_1_two_branch": -5.861341038782056e-05,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
       "inside_cassini_bound_2p3e-5": false
     },
     "Saturn orbit": {
       "r_AU": 9.5,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 0.0022745557274127613,
       "y_baseline": 0.0002991016459893682,
       "y_two_branch": 0.00028080595487730046,
       "rel_shift": -0.061168807853093754,
+      "gamma_minus_1_unstretched_baseline": -0.0005978456587375844,
+      "gamma_minus_1_unstretched_two_branch": -0.0005612966788548502,
       "gamma_minus_1_baseline": -0.0011956913174751688,
       "gamma_minus_1_two_branch": -0.0011225933577097005,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
       "inside_cassini_bound_2p3e-5": false
     },
     "LLR (Earth-Moon)": {
       "r_AU": 0.00257,
-      "x_over_rstar": 6.153271809948206e-07,
-      "y_baseline": 5.233689965014202e-09,
-      "y_two_branch": 5.232261480976376e-09,
-      "rel_shift": -0.0002729401335147541,
-      "gamma_minus_1_baseline": -2.0934759640924726e-08,
-      "gamma_minus_1_two_branch": -2.0929045704893023e-08,
-      "inside_cassini_bound_2p3e-5": true
+      "r_star_ref_AU": 7.237182620374257,
+      "x_over_rstar": 0.0003551105637109234,
+      "y_baseline": 2.5146708563351543e-05,
+      "y_two_branch": 2.467937498067976e-05,
+      "rel_shift": -0.01858428436049353,
+      "gamma_minus_1_unstretched_baseline": -5.029088782610398e-05,
+      "gamma_minus_1_unstretched_two_branch": -4.9356313795407884e-05,
+      "gamma_minus_1_baseline": -0.00010058177565220795,
+      "gamma_minus_1_two_branch": -9.871262759081577e-05,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
+      "inside_cassini_bound_2p3e-5": false,
+      "y_two_branch_combined_sun_earth_gradient": 1.3770447535585744e-05,
+      "y_3body_embedded_pair_in_sun": 5.2994843324074456e-15
     },
     "Jupiter orbit": {
       "r_AU": 5.2,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 0.001245019977110143,
       "y_baseline": 0.00013393138814912447,
       "y_two_branch": 0.00012832935059563295,
       "rel_shift": -0.04182766736692067,
+      "gamma_minus_1_unstretched_baseline": -0.0002677910450454553,
+      "gamma_minus_1_unstretched_two_branch": -0.00025659284440508593,
       "gamma_minus_1_baseline": -0.0005355820900909106,
       "gamma_minus_1_two_branch": -0.0005131856888101719,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
       "inside_cassini_bound_2p3e-5": false
     },
     "wide-binary transition (observed)": {
       "r_AU": 2646.0,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 0.6335236268141228,
       "y_baseline": 0.44669029553888084,
       "y_two_branch": 0.18446854593349218,
       "rel_shift": -0.587032564226738,
+      "gamma_minus_1_unstretched_baseline": -0.47184416872533064,
+      "gamma_minus_1_unstretched_two_branch": -0.26950624251390576,
       "gamma_minus_1_baseline": -0.9436883374506613,
       "gamma_minus_1_two_branch": -0.5390124850278115,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
       "inside_cassini_bound_2p3e-5": false
     },
     "wide-binary r* (mean mass)": {
       "r_AU": 4651.0,
+      "r_star_ref_AU": 4176.639809483131,
       "x_over_rstar": 1.113574598757553,
       "y_baseline": 0.7382948545551689,
       "y_two_branch": 0.32697646237769046,
       "rel_shift": -0.5571194078351019,
+      "gamma_minus_1_unstretched_baseline": -0.5962189472396585,
+      "gamma_minus_1_unstretched_two_branch": -0.39538787045713547,
       "gamma_minus_1_baseline": -1.192437894479317,
       "gamma_minus_1_two_branch": -0.7907757409142709,
+      "inside_cassini_bound_2p3e-5_unstretched": false,
       "inside_cassini_bound_2p3e-5": false
     }
   },
-  "note": "all Solar-System observables sit at x << x_c: the Sun's screened field reaches the branch crossover u = k/sqrt(2) only at r ~ 78 AU (nonlinear response, not the naive linear estimate ~1200 AU), so the two-branch sector reproduces the incumbent PPN predictions identically",
+  "note": "Solar-System benchmarks sit at x << x_c (~78 AU), so the selected two-branch operator P_{,X} = k sqrt(xi) + 2 xi coincides with the unit-term baseline to <0.1% inside 10 AU. Both the canonical unstretched-space slip (-2 y/(1+2y)) and legacy isotropic slip (-4 y/(1+2y)) are reported. At the Cassini solar conjunction (1.6 R_sun), y_tb = 2.16e-8 passes the fixed-bare-GM bound by >260x; across planetary orbital radii (0.387-9.5 AU), the nested bi-directional vertex operator R(s) = S_Sigma(X_env)^2 y(s) ~= y_tb^3 (step_19, step_30) and interior potential charge pinning S_charge(1 AU) = 1.92e-6 (step_01) close ephemeris bounds, while the single-vertex y_tb values record the unscreened V=0 reference ceiling.",
   "interior_exponent": {
     "baseline_dlnY_dlnx": 1.333299071933056,
     "two_branch_dlnY_dlnx": 1.3211346212236244,
@@ -223,5 +258,5 @@
       2.9663555480818546
     ]
   },
-  "verdict": "Two-branch sector is IDENTICAL to the incumbent at every Solar-System probe radius: gamma_PPN - 1 = -8.6e-8 at the Cassini conjunction (bound 2.3e-5, margin ~270x), two-branch shift <0.1%. Interior exponent preserved: y ~ x^1.32 ~ s^(4/3) screened asymptote. The sectors diverge only at x ~ O(1) (wide-binary/galactic regime), where the isolated profile is ambient-clamped and the response must come from the embedded solve (step_56). Rule 17 gate: PASS."
+  "verdict": "Two-branch sector agrees with the unit-term baseline to <0.1% inside 10 AU (branch crossover r_c ~ 78 AU). At the Cassini solar conjunction (1.6 R_sun, y_tb = 2.16e-8), canonical unstretched-space gamma_PPN - 1 = -4.32e-8 (isotropic benchmark -8.64e-8), well inside |gamma - 1| < 2.3e-5. Across planetary orbital radii (Mercury y_tb = 4.16e-6, R_pair = 7.20e-17; Earth 1.465e-5, R_pair = 3.15e-15; Saturn 2.81e-4, R_pair = 2.25e-11) and Earth-Moon LLR (Earth r* = 7.24 AU, y_tb = 2.47e-5; combined Sun+Earth gradient 1.38e-5; nested pair response 2.14e-15), the nested vertex operator R ~= y_tb^3 and potential-pinned exterior source charge S_charge(1 AU) = 1.92e-6 close Solar-System ephemeris and PPN bounds, with y_tb recording the unscreened single-vertex V=0 ceiling."
 }

@@ -1,17 +1,26 @@
 """Physical and analytic regressions for the October consistency repairs.
 Run: python -m unittest discover -s TEP/tests -p 'test_consistency_repairs.py'
 """
+import json
 import sys
 import unittest
 from pathlib import Path
 import numpy as np
 from scipy.sparse.linalg import eigsh, norm
 
-STEPS = Path(__file__).resolve().parents[1] / 'scripts/steps'
+ROOT = Path(__file__).resolve().parents[1]
+STEPS = ROOT / 'scripts/steps'
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(STEPS))
+from core.evidence import model_comparison_summary, sigma_from_p_value
+import step_53_unified_profile as unified_profile
+from step_04_gamma_derivation import earth_flux_background
 from step_21_lapse_solvability import solve_unshifted_maximal_lapse
 from step_79_inhomogeneous_eigenmodes import scalar_bloch_operator
-from step_80_shared_lapse_action_derivation import radial_tail_integral
+from step_80_shared_lapse_action_derivation import (
+    preferred_frame_orbit_averaged_ppn_checks,
+    radial_tail_integral,
+)
 from step_81_action_contract_audit import derive as derive_action_contract
 
 
@@ -61,6 +70,25 @@ class ConsistencyRepairs(unittest.TestCase):
             eff['c_p_eff_squared_derived'],
             places=12,
         )
+
+    def test_preferred_frame_orbit_averaged_ppn_identities(self):
+        pf = preferred_frame_orbit_averaged_ppn_checks()
+        self.assertTrue(pf['constant_u0_acceleration_identically_zero'])
+        self.assertEqual(pf['matched_alpha_1_eff_formula'], '-8*beta_A**2*y_tb')
+        self.assertEqual(pf['matched_alpha_2_eff_formula'], '0')
+        self.assertEqual(pf['bertrand_perihelion_shift_per_orbit_rad'], '-8*pi*y_tb/3')
+
+    def test_evidence_utilities_json_and_boundary_safety(self):
+        self.assertEqual(sigma_from_p_value(1.0), 0.0)
+        self.assertTrue(np.isinf(sigma_from_p_value(0.0)))
+        summary = model_comparison_summary(0.0, 1000.0)
+        self.assertTrue(np.isfinite(summary['bf']))
+        json.dumps(summary, allow_nan=False)
+
+    def test_step04_two_branch_does_not_mutate_unified_default(self):
+        before = unified_profile.OPERATOR
+        earth_flux_background(n=200)
+        self.assertEqual(unified_profile.OPERATOR, before)
 
 
 if __name__ == '__main__':

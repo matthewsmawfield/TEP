@@ -12,7 +12,7 @@ The three walls, all expressed in the single deformation combination
 
     D(r) = B(u) (du/dl R_H)^2 = B0 * shape(u) * (du/dl R_H)^2,
 
-the same functional whose peak step_50 caps at 1e-15 via GW170817:
+the same functional whose peak step_53 caps at 1e-15 via GW170817:
 
   1. Signature.  For spacelike grad phi the matter metric stays
      Lorentzian iff 1 + D > 0 pointwise; D -> -1 is the degeneracy.
@@ -46,7 +46,7 @@ from pathlib import Path
 
 import numpy as np
 
-# --- constants (same bookkeeping as step_50 / core.constants) ---
+# --- constants (same bookkeeping as step_53 / core.constants) ---
 C = 2.99792458e8                      # m/s
 G = 6.67430e-11                       # m^3 kg^-1 s^-2
 MSUN = 1.98847e30                     # kg
@@ -64,7 +64,7 @@ G_CM3_TO_GEV4 = 1000.0 * 5.60958885e26 * HBAR_C_GEV_M ** 3
 
 GW_CEILING = 1.0e-15                  # |delta c / c| path bound
 RESONATOR_CEILING = 1.0e-18           # pointwise terrestrial bound
-B0_GW = 77.7                          # GW bound transferred (step_50)
+B0_GW = 77.7                          # GW bound transferred (step_53)
 B0_BENCH = 1.0                        # canonical benchmark
 B0_LENS = 52.0                        # LENS step_62 Refsdal requirement
 
@@ -106,7 +106,7 @@ def shape(u):
 
 
 def profile(radius_m, mass_kg):
-    """u(r), g(r), du/dl(r) on a geomspace grid; same solve as step_50."""
+    """u(r), g(r), du/dl(r) on a geomspace grid; same solve as step_53."""
     r = np.geomspace(1e-3 * radius_m, 50.0 * radius_m, 6000)
     g = g_uniform(r, mass_kg, radius_m)
     y = y_of_g(g)
@@ -400,7 +400,7 @@ def main():
         "total_field_convention_note": (
             "the environment ledgers evaluate B(u) on the local "
             "halo/profile field with u_amb = 0 (Rule 4 convention, "
-            "consistent with step_50's galactic-profile bound "
+            "consistent with step_53's galactic-profile bound "
             "B0 <~ 78). Under the total-field reading "
             "u = u_bar(z) + u_halo the multimessenger path picks up "
             "the cosmic-drift term (du_bar/dx)*R_H = 1, which "

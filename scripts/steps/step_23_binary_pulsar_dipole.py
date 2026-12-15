@@ -87,11 +87,12 @@ def run():
         "conclusion": r"The TEP action supports propagating scalar waves for this binary. Because the NS and WD have vastly different binding potentials, the nonlinear field profiles yield different effective scalar charges (thin-shell suppression). This sources scalar dipole radiation. However, calculating the precise P_b_dot requires the absolute dimensional normalization of the field \phi to evaluate the thin-shell factor. This is a recognized action-closure issue."
     }
     
-    outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+    outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "results")
     os.makedirs(outdir, exist_ok=True)
-    with open(os.path.join(outdir, "step_23_binary_pulsar_dipole.json"), "w") as f:
+    out_path = os.path.join(outdir, "step_23_binary_pulsar_dipole.json")
+    with open(out_path, "w") as f:
         json.dump(output, f, indent=2)
-    print("\n[SUCCESS] Wrote JSON output to scripts/results/step_23_binary_pulsar_dipole.json")
+    print(f"\n[SUCCESS] Wrote JSON output to {out_path}")
 
 if __name__ == "__main__":
     run()

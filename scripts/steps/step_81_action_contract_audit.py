@@ -64,6 +64,18 @@ def derive():
     flux_val = float(flux_lhs.subs({k: k_value, q_s: q_s_val, y_s: y_s_val}))
     ksp_shell_val = float(ksp_shell_identity.subs({y_s: y_s_val}))
     cp_eff_sq_val = float(ksp_shell_val / kt_val)
+    ksp_rms_val = float(spherical_rms_on_shell.subs({q_s: q_s_val, y_s: y_s_val}))
+    cp_rms_sq_val = float(ksp_rms_val / kt_val)
+
+    # Two-invariant drift-anchored chronometric functional:
+    # L_time = Lambda_T^4 [ Phi(xi_drift) + P_grav(xi_grav) ] - V(varphi),
+    # with u_drift = bar_u(theta), u_grav = varphi - bar_u(theta),
+    # Lambda_T^4 = M_Pl^2 (H_drift / c)^2,
+    # xi_drift = -(1/2) M_Pl^2 g^{mu nu} d_mu u_drift d_nu u_drift / Lambda_T^4,
+    # xi_grav  = (1/2) M_Pl^2 |g^{mu nu} d_mu u_grav d_nu u_grav| / Lambda_T^4.
+    xi_d, xi_g, eps_reg = sp.symbols('xi_d xi_g eps_reg', nonnegative=True)
+    p_grav_x = eps_reg + k * sp.sqrt(xi_g) + 2 * xi_g
+    outskirt_limit_on_rolling_cosmos = sp.simplify(p_grav_x.subs({xi_d: 1, xi_g: 0}))
 
     return {
         'status': 'identities_verified_with_stated_scope',
@@ -125,6 +137,22 @@ def derive():
             ),
         },
         'effective_acoustic_prescription': dict(effective),
+        'two_invariant_chronometric_closure': {
+            'functional': 'L_time = Lambda_T^4 * [Phi(xi_drift) + P_grav(xi_grav)] - V(varphi)',
+            'scale_identity': 'Lambda_T^4 = M_Pl^2 * (H_drift / c)^2 (zero external meV cutoff parameter)',
+            'xi_drift_definition': '-(1/2) M_Pl^2 g^{mu nu} nabla_mu u_drift nabla_nu u_drift / Lambda_T^4 (= 1 on background roll)',
+            'xi_grav_definition': '(1/2) M_Pl^2 |g^{mu nu} nabla_mu u_grav nabla_nu u_grav| / Lambda_T^4 (full 4-gradient of u_grav = varphi - u_drift)',
+            'outskirt_stiffness_at_xi_drift_1_xi_grav_0': str(outskirt_limit_on_rolling_cosmos),
+            'galaxy_outskirt_rolling_cosmos_closed': bool(outskirt_limit_on_rolling_cosmos == eps_reg),
+            'retains_local_time_derivative_for_waves_steps_69_85': True,
+            'K_t_drift_rolling_background': kt_val,
+            'K_sp_spherical_frobenius_rms_sound_horizon': ksp_rms_val,
+            'c_p_eff_squared_frobenius_rms': cp_rms_sq_val,
+            'relative_agreement_with_bbn_step20': abs(cp_rms_sq_val - cp_eff_sq_val) / cp_eff_sq_val,
+            'sound_horizon_frobenius_rms_closure_verified': bool(
+                abs(cp_rms_sq_val - cp_eff_sq_val) / cp_eff_sq_val < 1e-3
+            ),
+        },
         'mapping_status': (
             'Native shell flux identity verified: K_perp=1/y_s, '
             'K_parallel=dJ/dp=2/y_s+(q_s*y_s)^2 on shell. '

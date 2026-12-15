@@ -1,0 +1,240 @@
+{
+  "step": "step_90_two_zone_secular_drift_closure",
+  "status": "PASS",
+  "scope": "Static spherical Earth, matched ambient density control, fixed material profile, B=0",
+  "galactic_floor": 2.8e-07,
+  "samples": [
+    "log_lapse_ratio_0.05R_to_Moon",
+    "log_lapse_ratio_0.35R_to_Moon",
+    "log_lapse_ratio_0.65R_to_Moon",
+    "log_lapse_ratio_surface_to_Moon",
+    "log_frozen_radial_round_trip_per_proper_length"
+  ],
+  "rows": [
+    {
+      "quartic": "step_85_reference",
+      "outer_radius_over_earth": 100,
+      "radial_points": 4000,
+      "balance_residual": 5.418672145163305e-11,
+      "zero_to_galactic_floor_change": [
+        1.314598350050061e-22,
+        1.2909477163544653e-22,
+        1.258187360312727e-22,
+        1.2130233301062236e-22,
+        8.213168368811969e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694718980471454e-16,
+        4.61035430765704e-16,
+        4.493400263163583e-16,
+        4.3321157558666275e-16,
+        2.9331742794834897e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.675128026618755e-22,
+        8.501077996618156e-22,
+        8.288662702568266e-22,
+        7.9933646528275845e-22,
+        5.407899906540302e-22
+      ]
+    },
+    {
+      "quartic": "step_85_reference",
+      "outer_radius_over_earth": 100,
+      "radial_points": 8000,
+      "balance_residual": 5.0343504824053144e-11,
+      "zero_to_galactic_floor_change": [
+        1.31487125450807e-22,
+        1.2912855539257353e-22,
+        1.2585479091894583e-22,
+        1.2133926313946983e-22,
+        8.21588730611171e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694705868026474e-16,
+        4.61034128152429e-16,
+        4.493387338847137e-16,
+        4.332102924241338e-16,
+        2.9331658698717457e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.353597886589146e-22,
+        8.171637060823378e-22,
+        7.959191395628637e-22,
+        7.66337989604627e-22,
+        5.179701132802556e-22
+      ]
+    },
+    {
+      "quartic": "step_85_reference",
+      "outer_radius_over_earth": 200,
+      "radial_points": 4000,
+      "balance_residual": 0.0,
+      "zero_to_galactic_floor_change": [
+        1.3145061992634177e-22,
+        1.2908521813545385e-22,
+        1.258100483061235e-22,
+        1.2129393913616036e-22,
+        8.212526423389584e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694720626421844e-16,
+        4.610355988998689e-16,
+        4.493401862206332e-16,
+        4.332117421755477e-16,
+        2.9331751499895264e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.746895337724529e-22,
+        8.573201971460703e-22,
+        8.3573897437453175e-22,
+        8.060548682074024e-22,
+        5.460224015003674e-22
+      ]
+    },
+    {
+      "quartic": "step_85_reference",
+      "outer_radius_over_earth": 500,
+      "radial_points": 4000,
+      "balance_residual": 3.6426981981981615e-12,
+      "zero_to_galactic_floor_change": [
+        1.3146334622489525e-22,
+        1.291019281815787e-22,
+        1.2582652524385086e-22,
+        1.213103620369157e-22,
+        8.213468914956097e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694721165519526e-16,
+        4.610356483997074e-16,
+        4.493402433093136e-16,
+        4.332117896351947e-16,
+        2.9331763983550064e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.666180569016512e-22,
+        8.484616934716523e-22,
+        8.26568890364074e-22,
+        7.968717482704859e-22,
+        5.394862353055908e-22
+      ]
+    },
+    {
+      "quartic": "cassini_relative_excursion",
+      "outer_radius_over_earth": 100,
+      "radial_points": 4000,
+      "balance_residual": 0.0,
+      "zero_to_galactic_floor_change": [
+        1.3144601021764211e-22,
+        1.2908386543621663e-22,
+        1.258092085636899e-22,
+        1.2129327846515223e-22,
+        8.212492670003602e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694719149932582e-16,
+        4.610354447414596e-16,
+        4.493400403362901e-16,
+        4.3321158930327756e-16,
+        2.9331743641662287e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.50800458979645e-22,
+        8.36564438425755e-22,
+        8.1523589766292005e-22,
+        7.859729051685203e-22,
+        5.325537306008892e-22
+      ]
+    },
+    {
+      "quartic": "cassini_relative_excursion",
+      "outer_radius_over_earth": 100,
+      "radial_points": 8000,
+      "balance_residual": 1.812812138157128e-11,
+      "zero_to_galactic_floor_change": [
+        1.3150875049480183e-22,
+        1.2914770814649139e-22,
+        1.2587521886651698e-22,
+        1.2136003818583928e-22,
+        8.216069089246557e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694705549335543e-16,
+        4.610340922660617e-16,
+        4.493386980832476e-16,
+        4.332102565607421e-16,
+        2.933165618941994e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.640706376842276e-22,
+        8.497203802105003e-22,
+        8.283734589885737e-22,
+        7.988460107364599e-22,
+        5.411998877107637e-22
+      ]
+    },
+    {
+      "quartic": "cassini_relative_excursion",
+      "outer_radius_over_earth": 200,
+      "radial_points": 4000,
+      "balance_residual": 2.48761049659609e-12,
+      "zero_to_galactic_floor_change": [
+        1.314280115672286e-22,
+        1.2906886465445817e-22,
+        1.257946114814997e-22,
+        1.212788154893159e-22,
+        8.21174765990395e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694720784591414e-16,
+        4.610356137546128e-16,
+        4.493402010187763e-16,
+        4.3321175697388803e-16,
+        2.933175249599979e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.601667524187538e-22,
+        8.440261849813887e-22,
+        8.225183854386036e-22,
+        7.928284417007756e-22,
+        5.371055122582017e-22
+      ]
+    },
+    {
+      "quartic": "cassini_relative_excursion",
+      "outer_radius_over_earth": 500,
+      "radial_points": 4000,
+      "balance_residual": 0.0,
+      "zero_to_galactic_floor_change": [
+        1.3145956896166583e-22,
+        1.2909915750486433e-22,
+        1.2582450753487053e-22,
+        1.2130855850367114e-22,
+        8.213369124051586e-23
+      ],
+      "galactic_floor_derivative_per_unit_baseline": [
+        4.694721229023815e-16,
+        4.610356509722814e-16,
+        4.493402454069933e-16,
+        4.3321179159797923e-16,
+        2.933176411523067e-16
+      ],
+      "secant_step_refinement_abs_difference": [
+        8.603336162217306e-22,
+        8.457637497327512e-22,
+        8.243673373497832e-22,
+        7.948112041430034e-22,
+        5.3811229598849e-22
+      ]
+    }
+  ],
+  "max_derivative_spread_across_mesh_boundary_and_quartic": 1.5679688272479368e-21,
+  "maximum_abs_lapse_ratio_derivative": 4.694721229023815e-16,
+  "maximum_abs_path_factor_derivative": 2.933176411523067e-16,
+  "order_unity_lapse_driver_supported": false,
+  "nested_secular_status": "OPEN",
+  "provenance": {
+    "script_sha256": "48517dbef3fb25450007ec61124f009bcae4dd2427d1f2a11f564ba5b6d51e9c",
+    "radial_solver_sha256": "2e7743a95598e852ee936e822ec5868aeb198c298447f9382953cdf0937800d1"
+  }
+}

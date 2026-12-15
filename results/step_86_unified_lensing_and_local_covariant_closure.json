@@ -1,0 +1,70 @@
+{
+  "step": "step_86_unified_lensing_and_local_covariant_closure",
+  "status": "PASS",
+  "unified_lensing_and_shared_cone": {
+    "Phi_dyn": "Phi_N + beta_A*c**2*u",
+    "Psi_sp_general_sigma": "Phi_N + beta_A*c**2*sigma*u",
+    "refractive_index_O1_general_sigma": "-2*Phi_N/c**2 - beta_A*sigma*u - beta_A*u",
+    "M_lens_over_M_dyn_general_sigma": "(beta_A**2*sigma*y_eff + beta_A**2*y_eff + 1)/(2*beta_A**2*y_eff + 1)",
+    "M_lens_over_M_dyn_sigma0": "(beta_A**2*y_eff + 1)/(2*beta_A**2*y_eff + 1)",
+    "M_lens_over_M_dyn_sigma1": "1",
+    "gamma_PPN_minus_1_general_sigma": "2*beta_A**2*y_eff*(sigma - 1)/(2*beta_A**2*y_eff + 1)",
+    "gamma_PPN_minus_1_sigma0": "-2*beta_A**2*y_eff/(2*beta_A**2*y_eff + 1)",
+    "gamma_PPN_minus_1_sigma1_linear": "0",
+    "beta_PPN_exact_unity_at_sigma1_O2": true,
+    "radial_lightcone_area_ratio_general_sigma": "A_loc**(1 - sigma)",
+    "radial_lightcone_area_preserved_at_sigma1": true,
+    "F_TT_general_sigma": "A_loc**(sigma + 1)/A_sp",
+    "F_TT_sigma1": "A_loc**2/A_sp",
+    "W_EM_kin_equals_W_TT_kin": true,
+    "W_EM_grad_equals_W_TT_grad": true,
+    "W_kin_shared": "A_sp/(A_loc*A_loc**sigma*N_GR)",
+    "W_grad_shared": "A_loc**(sigma + 1)*N_GR/A_sp",
+    "c_GW_sq_equals_c_EM_sq_identically": true,
+    "c_wave_sq_sigma1": "A_loc**4*N_GR**2*c**2/A_sp**2",
+    "WKB_tensor_measure_identically_one": true
+  },
+  "preferred_frame_ppn_general_sigma": {
+    "alpha1_eff_general_sigma": "-8*beta_A**2*y_tb*(sigma + 1)",
+    "alpha2_eff_general_sigma": "0",
+    "alpha1_eff_sigma1": "-16*beta_A**2*y_tb",
+    "constant_u0_zero_acceleration": true,
+    "quantitative_checks_sigma1": {
+      "LLR_canonical_potential_charge_control": {
+        "S_charge_1AU": 1.92e-06,
+        "abs_alpha1_eff": 3.072e-05,
+        "bound_Will_LLR": 0.0001,
+        "margin": 3.255208333333334,
+        "passes": true
+      },
+      "LLR_nested_two_body_vertex": {
+        "R_nested_1AU": 3.15e-15,
+        "abs_alpha1_eff": 5.04e-14,
+        "bound_Will_LLR": 0.0001,
+        "margin": 1984126984.1269844,
+        "passes": true
+      },
+      "J1738_shell_shear_control": {
+        "y_tb_a_orb": 2.790283988994654e-08,
+        "abs_alpha1_shell_shear": 4.4644543823914466e-07,
+        "bound_Shao_Wex_2012": 4e-05,
+        "margin": 89.59661489154571,
+        "passes": true
+      }
+    }
+  },
+  "local_covariant_cuscuton_khronon_completion": {
+    "cuscuton_Lagrangian": "-N sqrt(gamma) mu_kh^2 sqrt(-g^{mu nu} d_mu theta d_nu theta)",
+    "pi_theta_unitary_gauge": "-sqrt(gxx)*mu_kh**2",
+    "d2L_dtheta_dot2_unitary_gauge": "0",
+    "d2L_dtheta_dot2_with_shift_unitary_gauge": "0",
+    "extra_propagating_scalar_DOF_on_SVT_cuscuton_branch": 0,
+    "du_drift_dx_unitary_gauge": "0",
+    "strictly_local_covariant_action": true,
+    "eliminates_nonlocal_slice_average": true,
+    "non_perturbative_khronon_caveat": "On the quadratic SVT propagation branch (no a_i a^i term), theta is a purely elliptic cuscuton foliation constraint carrying zero extra propagating DOF. In the nonlinear local khronon completion with 2(F-1) a_i a^i, the a_i a^i operator activates a finite-speed khronon mode whenever F != 1 (standard Horava/khronon behaviour), which remains suppressed when |F-1| << 1 on local slices (F = 1 at t_0)."
+  },
+  "provenance": {
+    "script_sha256": "8b17c01af44e64082a3ba680ab44ffb76dc7e2301da112831ba3d99c4aafe0a0"
+  }
+}

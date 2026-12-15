@@ -88,7 +88,7 @@ def main():
     drift_gw = float(drift_over_H0(np.array(z_gw)))
 
     # B0_GW = 77.7 is the GW170817 *upper bound* transferred through the
-    # peak shape functional (step_50), not a required amplitude: the
+    # peak shape functional (step_53), not a required amplitude: the
     # allowed window is B0 < min(77.7, cap).  B0_LENS is the amplitude
     # required by the Refsdal residual under the LENS step_062/063
     # deprojection scan: 8.84 at g_scale=1.0, 51.5 on the deprojected

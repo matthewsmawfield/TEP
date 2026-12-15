@@ -1,0 +1,178 @@
+{
+  "step": "step_88_microscopic_disformal_eft_closure",
+  "status": "PASS",
+  "single_scale_eft_identification": {
+    "Lambda_dis_reference_meV": 1.906804261817327,
+    "H0_drift_anchor_km_s_Mpc": 70.0,
+    "k_two_branch": 16.029941793234737,
+    "form": "B_eff(u_grav, xi_grav) = (B_0 / Lambda_T^4) * [u_grav^2 / (1 + u_grav^2)] * exp(-u_grav^4 / 2) / (1 + k * sqrt(xi_grav) + 2 * xi_grav)",
+    "sign_constraint": "B_0 >= 0 uniquely (B_0 < 0 excluded by superluminal longitudinal photons in step_13)",
+    "canonical_benchmark_B0": 1.0,
+    "canonical_B0_eq_1_passes_all_bounds": true,
+    "tightest_bound_channel": "Pointwise Solar-circle GW170817 cone tilt (B_0 <= 2.76) and ray-integrated Cassini Shapiro/Doppler (B_0 <= 18.1 Shapiro, <= 498 Doppler)",
+    "admissible_window_B0_at_Lambda_X": [
+      0.0,
+      2.76163369773199
+    ],
+    "admissible_window_B0_path_integrated": [
+      0.0,
+      18.068749466575724
+    ],
+    "undressed_Z_eq_1_control_cassini_doppler_max_B0": 1.8488777834152102e-05
+  },
+  "bounds_on_B0_for_B_of_u_grav": {
+    "GW170817_40Mpc_two_halo_path_integrated": {
+      "Z_gal": 2.873116935786844,
+      "halo_path_fraction_100kpc_over_40Mpc": 0.0025,
+      "path_avg_dc_over_c_per_B0": 1.1546716368141038e-17,
+      "B0_upper_bound": 86.60470805008566,
+      "pointwise_halo_peak_undressed_B0_upper_bound": 0.07535779954807838
+    },
+    "GW170817_solar_circle_u2p8e7": {
+      "Z_gal": 2.873116935786844,
+      "dc_over_c_per_B0": 3.6210450387437574e-16,
+      "B0_upper_bound": 2.76163369773199,
+      "undressed_dc_over_c_per_B0": 1.0403685826061618e-15
+    },
+    "Cassini_conjunction_1p6Rsun": {
+      "q_conj": 314722737425.4284,
+      "y_tb_conj": 2.1600978284561548e-08,
+      "xi_conj": 23108570.726986513,
+      "Z_fluctuation_stiffness_conj": 46294200.58792843,
+      "ray_integrated_dgamma_doppler_per_B0_dressed": 4.615579651755582e-08,
+      "ray_integrated_dgamma_shapiro_per_B0_dressed": 1.2729159836183624e-06,
+      "B0_upper_bound_doppler_dressed": 498.31227571279635,
+      "B0_upper_bound_shapiro_dressed": 18.068749466575724,
+      "margin_at_canonical_B0_eq_1_doppler": 498.31227571279635,
+      "undressed_control_dgamma_doppler_per_B0": 1.243997856770979,
+      "undressed_control_dgamma_shapiro_per_B0": 0.23351360142557437,
+      "undressed_control_B0_upper_bound_doppler": 1.8488777834152102e-05
+    },
+    "IGM_cosmological_lapse_safety_for_B_of_u_grav": {
+      "u_grav_IGM": 0.0,
+      "Upsilon_lapse_IGM": 0.0,
+      "lapse_safe_all_z": true
+    },
+    "diagnostic_if_B_used_u_total_instead_of_u_grav": {
+      "Z_drift": 19.029941793234737,
+      "max_Upsilon_per_B0_z_le_28_dressed": 0.1250572336994858,
+      "u_at_max": 1.1174587293646823,
+      "max_Upsilon_per_B0_z_le_1p7_dressed": 0.11775362003291394,
+      "B0_upper_bound_if_u_total_dressed": 7.9963387196218765
+    },
+    "strong_field_envelope_damping": {
+      "u=1.0": 0.3032653298563167,
+      "u=2.0": 0.0002683701023220095,
+      "u=3.0": 2.319081398239483e-18,
+      "u=5.0": 2.5665290534050736e-109,
+      "u=10.0": 2.642762589644828e-109
+    }
+  },
+  "satellite_triangle_holonomy_at_canonical_B0_eq_1": {
+    "step_15_schematic_connection_benchmark_B0_eq_1_s": -4.3300560635264217e-13,
+    "reference_geometry": {
+      "ground_separation_deg": 60.0,
+      "ground_surface_arc_km": 6671.695598673524,
+      "slant_leg_AS_km": 4276.700847262589,
+      "slant_leg_SB_km": 4276.700847262589,
+      "one_loop_light_time_s": 0.050785458029096585,
+      "six_link_light_time_s": 0.10157091605819317
+    },
+    "direct_two_branch_Z_dressed_earth_sun_B0_eq_1_s": -1.2715741023177383e-20,
+    "direct_two_branch_Z_dressed_earth_sun_algebraic_proxy_B0_eq_1_s": 3.659966034301564e-20,
+    "direction_reversed_abs_H_gauss_flux_s": 2.5431482046354766e-20,
+    "direction_reversed_abs_H_gauss_flux_as": 0.025431482046354762,
+    "direction_reversed_fraction_gauss_flux": 2.5038153669682638e-19,
+    "path_contributions_gauss_flux_s": {
+      "A->S": -2.1492984838787266e-19,
+      "S->B": 1.765785373968229e-19,
+      "B->A": 2.5635569967872377e-20
+    },
+    "path_contributions_algebraic_proxy_s": {
+      "A->S": 6.384401731591034e-19,
+      "S->B": -5.276088845992549e-19,
+      "B->A": -7.423162821683289e-20
+    },
+    "meo_20000km_gauss_flux_cases": {
+      "1000km_ground_arc": {
+        "ground_separation_deg": 8.993216059187306,
+        "ground_surface_arc_km": 1000.0,
+        "slant_leg_AS_km": 20025.840185365683,
+        "slant_leg_SB_km": 20025.840185365683,
+        "one_loop_light_time_s": 0.1369336661922675,
+        "six_link_light_time_s": 0.273867332384535,
+        "single_orientation_H_gauss_flux_s": -5.657927703529477e-21,
+        "single_orientation_H_algebraic_proxy_s": 1.610252532331708e-20,
+        "direction_reversed_abs_H_gauss_flux_s": 1.1315855407058953e-20,
+        "direction_reversed_abs_H_gauss_flux_as": 0.011315855407058952,
+        "direction_reversed_fraction_gauss_flux": 4.1318748419291024e-20,
+        "path_contributions_gauss_flux_s": {
+          "A->S": -3.749224320945319e-18,
+          "S->B": 3.742906164560315e-18,
+          "B->A": 6.602286814745169e-22
+        }
+      },
+      "2000km_ground_arc": {
+        "ground_separation_deg": 17.986432118374612,
+        "ground_surface_arc_km": 2000.0,
+        "slant_leg_AS_km": 20103.003095896795,
+        "slant_leg_SB_km": 20103.003095896795,
+        "one_loop_light_time_s": 0.14078408267293233,
+        "six_link_light_time_s": 0.28156816534586465,
+        "single_orientation_H_gauss_flux_s": -2.2309244003818677e-20,
+        "single_orientation_H_algebraic_proxy_s": 6.350920554051661e-20,
+        "direction_reversed_abs_H_gauss_flux_s": 4.4618488007637354e-20,
+        "direction_reversed_abs_H_gauss_flux_as": 0.044618488007637354,
+        "direction_reversed_fraction_gauss_flux": 1.584642495107008e-19,
+        "path_contributions_gauss_flux_s": {
+          "A->S": -3.746921084628476e-18,
+          "S->B": 3.721996611177029e-18,
+          "B->A": 2.6152294476285202e-21
+        }
+      },
+      "3000km_ground_arc": {
+        "ground_separation_deg": 26.979648177561916,
+        "ground_surface_arc_km": 3000.0,
+        "slant_leg_AS_km": 20230.430373339543,
+        "slant_leg_SB_km": 20230.430373339543,
+        "one_loop_light_time_s": 0.14496982691498891,
+        "six_link_light_time_s": 0.28993965382997783,
+        "single_orientation_H_gauss_flux_s": -4.901731959344328e-20,
+        "single_orientation_H_algebraic_proxy_s": 1.3960119655578966e-19,
+        "direction_reversed_abs_H_gauss_flux_s": 9.803463918688656e-20,
+        "direction_reversed_abs_H_gauss_flux_as": 0.09803463918688655,
+        "direction_reversed_fraction_gauss_flux": 3.381208396019352e-19,
+        "path_contributions_gauss_flux_s": {
+          "A->S": -3.743017383844857e-18,
+          "S->B": 3.688210129225646e-18,
+          "B->A": 5.7899350257677774e-21
+        }
+      }
+    },
+    "gradient_consistency_diagnostics": {
+      "earth_at_1p01_rearth": {
+        "radius_m": 6434710.0,
+        "u": 1.4821568338135338e-16,
+        "finite_difference_du_dr": 7.65891292501281e-24,
+        "analytic_profile_du_dr": 7.658912924903708e-24,
+        "analytic_over_finite_difference": 0.9999999999857548,
+        "canonical_gauss_flux_du_dr": -2.303377827149217e-23,
+        "proxy_over_gauss_flux": -0.3325078862329715
+      },
+      "sun_at_1au": {
+        "radius_m": 149597870700.0,
+        "u": 2.8934501210124843e-13,
+        "finite_difference_du_dr": 6.262042664441983e-25,
+        "analytic_profile_du_dr": 6.262042664594025e-25,
+        "analytic_over_finite_difference": 1.00000000002428,
+        "canonical_gauss_flux_du_dr": -1.934151941784613e-24,
+        "proxy_over_gauss_flux": -0.32376167193276917
+      }
+    },
+    "undressed_cassini_ceiling_scaled_step_15_s": 8.005744456796322e-18,
+    "interpretation": "The direct loop integral uses the Gauss-law radial gradient du_i/dr = -2 y_i g_N,i/c^2. Differentiating the local algebraic depth proxy instead gives the opposite sign and is archived only as a nonphysical diagnostic. The absolute scalar depth remains boundary-dependent; the local depth proxy is used for the envelope normalization. The Z(xi)^-1 normalization remains a specific kinetically dressed EFT benchmark: canonical fluctuation normalization motivates the benchmark but does not by itself derive the classical metric-level matching. At Lambda_dis = Lambda_T = 1.91 meV, the natural order-unity Wilson coefficient B_0 = +1 clears ray-integrated Cassini Doppler at 1.6 R_sun by 498x (delta_gamma = +4.62e-8 vs 2.3e-5), Cassini Shapiro by 18.1x (+1.27e-6), Solar-circle pointwise GW170817 (3.62e-16 < 1e-15, B_0 <= 2.76), and 40 Mpc two-halo path-integrated GW170817 (B_0 <= 86.6)."
+  },
+  "provenance": {
+    "script_sha256": "5d79d6e40baf6ecb1c748d06eff0fcd0b35ca43f1104d9ec967eb974b0b4162e"
+  }
+}

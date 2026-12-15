@@ -7,12 +7,12 @@
     
     <div class="theorem">
         <h3>Theorem 1 (Conformal null-cone invariance)</h3>
-        <p>For $\tilde{g}_{\mu\nu} = A(\phi)^2 g_{\mu\nu}$, null vectors of $g_{\mu\nu}$ are null for $\tilde{g}_{\mu\nu}$. Maxwell's action is conformally invariant in 4D, so photon trajectories are null with respect to both metrics. Gravitational and electromagnetic waves share null cones when $B = 0$ at late times.</p>
+        <p>For $\tilde{g}_{\mu\nu} = A(\phi)^2 g_{\mu\nu}$, null vectors of $g_{\mu\nu}$ are null for $\tilde{g}_{\mu\nu}$. Maxwell's action is conformally invariant in 4D, so photon trajectories are null with respect to both metrics. For unequal lapse and ruler factors at $B=0$, equality of the tensor and photon cones follows separately from Appendix A5.</p>
     </div>
     
     <div class="theorem">
         <h3>Theorem 2 (Exact direct conformal propagation null)</h3>
-        <p>In the purely conformal limit $B = 0$, the multiplicative conformal factor $A^2(\phi)$ preserves the null cone exactly. A static conformal rescaling therefore produces no direct direction-odd same-path photon-propagation delay:</p>
+        <p>In the isotropic subclass $B=0$, $A_{\rm loc}=A_{\rm sp}=A$, the multiplicative conformal factor $A^2(\phi)$ preserves the null cone exactly. A static conformal rescaling therefore produces no direct direction-odd same-path photon-propagation delay:</p>
         <div class="equation">$$\Delta t_{\rm prop}^{(A)} = 0.$$</div>
         <p>The conformal clock connection is exact, $\omega^{(A)} = d\ln A$, and hence $\oint_C d\ln A = 0$ in a smooth simply connected region. Observable conformal effects remain possible through clock-rate differences, accumulated proper-time histories, and open-path redshift comparisons. Scalar-induced backreaction on $g_{\mu\nu}$, time-dependent geometry, the disformal sector, or another non-exact transport structure are separate channels and are not excluded by this theorem.</p>
         
@@ -21,6 +21,8 @@
         </div>
     </div>
     
+    <p>For unequal factors, observers at rest on a static zero-shift background measure no direction-odd residual from the lapse alone. The optical length element is even in $dx^i$ and $\tilde g_{0i}=g_{0i}=0$ in the adapted frame. Reciprocal deflection and delays between distinct paths remain possible (Section 12).</p>
+
     <h2>Synchronization one-form and holonomy</h2>
     <p>Decompose $\tilde{g}_{\mu\nu}$ in 3+1 form:</p>
     <div class="equation">
@@ -42,11 +44,7 @@
     <div class="equation">
         $$H_{\rm resid}(C) = \oint_C (\tilde{\sigma} - \sigma_{\rm GR}) = \iint_\Sigma (d\tilde{\sigma} - d\sigma_{\rm GR}), \qquad C = \partial\Sigma.$$
     </div>
-    <p>In GR with stationary spacetimes, the raw holonomy reproduces the Sagnac/gravito-magnetic effect; these known contributions are subtracted using geodesy and ephemerides. The residual holonomy beyond GR is therefore</p>
-    <div class="equation">
-        $$H_{\rm resid}(C) = \iint_\Sigma \left(d\tilde{\sigma}-d\sigma_{\rm GR}\right), \qquad C=\partial\Sigma ,$$
-    </div>
-    <p>where $\sigma_{\rm GR}$ includes the standard Sagnac, gravitomagnetic/Lense&ndash;Thirring, Shapiro, gravitational-redshift, station-motion, clock-scale, and reference-frame contributions. This residual vanishes in SR/GR with $B=0$ and stationary $A$; it becomes non-zero only where the transport produces a residual circulation, requiring the drift rate's gradient to be misaligned with the field gradient — the disformal-curvature condition $d(\delta\tilde\sigma) = -(B/A^2)\,d(\dot\phi/N^2)\wedge d\phi$ of §7. The Temporal Topology is thereby expressed as a measurable geometric consequence. Because $\tilde\sigma_i=\tilde g_{0i}/\tilde g_{00}$ is a ratio, the conformal factor cancels from it identically, so a time-dependent $A$ cannot generate synchronization holonomy; the residual is generically nonzero only with disformal corrections ($B \neq 0$) or other non-exact transport. Path-dependent accumulated proper time under a time-dependent $A$ is a distinct observable, the clock anholonomy of Section 10B. Configurations in which $C$ does not bound a smooth surface — non-simply-connected transport, or a connection that is locally closed but not globally exact — are not described by this Stokes expression and are treated as a separate topological case in Appendix A3.</p>
+    <p>In GR with stationary spacetimes, the raw holonomy reproduces the Sagnac and gravitomagnetic effects; these known contributions, together with Shapiro, gravitational-redshift, station-motion, clock-scale, and reference-frame terms collected in $\sigma_{\rm GR}$, are subtracted using precision geodesy and ephemerides. On the equal-factor conformal branch ($B=0$, $A_{\rm loc}=A_{\rm sp}=A$) — and on zero-shift slices comoving with the cosmic foliation $U^\mu$ in the resolved metric at $B=0$ — the conformal factor cancels identically from the ratio $\tilde\sigma_i=\tilde g_{0i}/\tilde g_{00}$ even when $A$ is time-dependent, so $H_{\rm resid}(C)$ vanishes identically; it becomes nonzero where non-exact transport produces a residual circulation, requiring the drift rate's gradient to be misaligned with the field gradient — the disformal-curvature condition $d(\delta\tilde\sigma) = -(B/A^2)\,d(\dot\phi/N^2)\wedge d\phi$ of §7 (or spatial variation of an environmental disformal gate $G(X_{\rm local})$). Path-dependent accumulated proper time under a time-dependent $A$ is a distinct observable, the portable-clock anholonomy of Section 10B. Configurations in which $C$ does not bound a smooth surface — non-simply-connected transport, or a connection that is locally closed but not globally exact — are not described by the Stokes surface integral and are treated as a separate topological case in Appendix A3.</p>
     
     <h2>Gauge and protocol invariance</h2>
     <p>$\tilde{\sigma}$ and $\sigma_{\rm GR}$ are synchronization-connection representatives for the same physical clock network and the same loop, evaluated in the matter-frame model and the corresponding GR reference model respectively. A synchronization re-gauging $t\to t+\chi(x^i)$ shifts both representatives by the same exact one-form. Therefore the GR-subtracted connection</p>
@@ -55,17 +53,17 @@
     <div class="equation">$$H_{\rm resid}(C)=\oint_C\Delta\sigma$$</div>
     <p>are invariant under admissible synchronization changes. This addresses the critique that holonomy is conventional: the observable is the residual loop class of $\Delta\sigma$, not the exact part of any raw one-way synchronization convention.</p>
     
-    <h2>Disformal corrections to σ̃</h2>
-    <p>For small $B$ and modest $\partial\phi$,</p>
+    <h2>Disformal corrections to $\tilde{\sigma}$</h2>
+    <p>For small $B$, small background shift $N_i$, and modest $\partial\phi$, with unit slice normal $n^\mu$ ($g_{\mu\nu}n^\mu n^\nu = -1$, $n\cdot\partial\phi \simeq N^{-1}\partial_0\phi$),</p>
     <div class="equation">
-        $$\tilde{N} \approx A N \left[1 - \frac{B}{2A^2 N^2} (n \cdot \partial\phi)^2\right], \quad \tilde{N}_i \approx A \left[N_i + \frac{B}{A^2} (\partial_i\phi)(n \cdot \partial\phi)\right],$$
+        $$\tilde{N} \approx A N \left[1 - \frac{B}{2A^2} (n \cdot \partial\phi)^2\right], \qquad \tilde{N}_i \approx A^2 N_i + B N (\partial_i\phi)(n \cdot \partial\phi),$$
     </div>
-    <p>with $n^\mu$ the unit normal to slices. Then $\delta\tilde{\sigma}$ denotes the leading disformal correction to the chosen synchronization representative. Its covariant clock-congruence form is derived in Appendix A3; in a hypersurface-orthogonal $3+1$ slicing it reduces, up to lapse/shift convention and overall sign, to the expression proportional to</p>
+    <p>so that $-\tilde{N}_i/\tilde{N}^2 \approx -N_i/N^2 - (B/A^2 N)(\partial_i\phi)(n\cdot\partial\phi)$. Here $\delta\tilde{\sigma}$ denotes the leading disformal correction to the chosen synchronization representative. Its covariant clock-congruence form is derived in Appendix A3; in a hypersurface-orthogonal $3+1$ slicing it reduces, up to lapse/shift convention and overall sign, to</p>
     <div class="equation">
-        $$-\frac{B}{A^2N}(\partial_i\phi)(n\cdot\partial\phi)\,dx^i .$$
+        $$\delta\tilde{\sigma} \simeq -\frac{B}{A^2N}(\partial_i\phi)(n\cdot\partial\phi)\,dx^i .$$
     </div>
     <p>At leading order beyond the GR-subtracted reference model,</p>
     <div class="equation">
         $$d(\Delta\sigma) = d(\tilde\sigma-\sigma_{\rm GR}) \supset d(\delta\tilde\sigma),$$
     </div>
-    <p>where the $\Delta$ indicates the residual beyond GR. Time dependence and a spatial gradient permit, but do not guarantee, non-vanishing curl: on a fixed spatial slice the leading representative is $\delta\tilde\sigma=-C\,d_3\phi$, with $C=(B/A^2)(u\cdot\nabla\phi)$ in the local clock frame (or the corresponding lapse-weighted expression in the stated slicing), hence $d_3(\delta\tilde\sigma)=-d_3C\wedge d_3\phi$. A spatially uniform drift or any $C=C(\phi)$ gives zero circulation. In particular $B/A^2$ depends on $\phi$ alone in the stated action and contributes no separate wedge term; the spatial variation of the drift/lapse relative to $\nabla\phi$ is the operative condition. This is distinct from $d[P_{,X}d\phi]$, the curl of the scalar kinetic flux: neither that flux nor a phenomenological $S_\Sigma d\phi$ is the photon synchronization connection.</p>
+    <p>where $\Delta$ indicates the residual beyond GR. Time dependence and a spatial gradient permit, but do not guarantee, non-vanishing curl: on a fixed spatial slice the leading representative is $\delta\tilde\sigma=-C\,d_3\phi$, with $C=(B_{\rm eff}/A^2)(u\cdot\nabla\phi)$ in the local clock frame (or the corresponding lapse-weighted expression in the stated slicing), hence $d_3(\delta\tilde\sigma)=-d_3C\wedge d_3\phi$. A spatially uniform drift with $C=C(\phi)$ — including any isolated single-center or purely separable profile $\phi(t,\mathbf x)=u_{\rm drift}(t)+u_{\rm grav}(r)$ where $d_3\dot\phi=0$ — gives $d_3C\wedge d_3\phi\equiv 0$ and zero circulation (confirmed to machine precision in the $S=1$ control of <code>step_15_holonomy_amplitude.py</code>). For a pure field function $B(\phi)/A^2(\phi)$, $d_3(B/A^2)\wedge d_3\phi = 0$ and the spatial variation of $(u\cdot\nabla\phi)$ (or $N$) relative to $\nabla\phi$ is the sole source of curl; when $B_{\rm eff}=B(\phi)G(X_{\rm local})$ or the local screening factor $S(\mathcal E)$ enters in a multi-body potential such as the two-center Earth–Sun system ($\phi=\phi_\oplus+\phi_\odot$), the iso-gradient surfaces of $X_{\rm local}=-\tfrac12(\nabla\phi)^2$ are non-collinear with the equipotential surfaces of $\phi$ ($\nabla X_{\rm local}\nparallel\nabla\phi$), supplying a non-exact wedge term $d_3C\wedge d_3\phi\neq 0$. Either contribution remains distinct from $d[P_{,X}d\phi]$, the curl of the scalar kinetic flux, which is not the photon synchronization connection.</p>

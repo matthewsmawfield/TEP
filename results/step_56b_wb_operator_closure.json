@@ -1,0 +1,389 @@
+{
+  "step": "56b_wb_operator_closure",
+  "schema_version": "1.0-paper0-native-operator-split-closure",
+  "elapsed_sec": 2.923304319381714,
+  "operator_split_theorem": {
+    "comparable_mass_field_wide_binaries": "Solved directly by the embedded nonlinear elliptic PDE div[P_,X grad phi] = rho on the uniform solar-circle scalar-shear background u_0 = 0.162910. By Gauss's divergence theorem, compact stars have zero flux renormalization (q_star = 1), and the linearized anisotropic Green's function <y_rad>_Omega = S_Sigma(X_bg) * arctan(sqrt(Delta))/sqrt(Delta) proves that y_emb ALREADY contains exactly one ambient inverse-stiffness factor S_Sigma = 1/P_,X(u_0). Hence the action-derived operator is pure_propagator_deprojected (q^2 = 1); multiplying by S_Sigma^2 double/triple-counts the ambient medium stiffness.",
+    "hierarchical_solar_system_pairs": "Algebraic nested-vertex projection R_hier(s) = S_Sigma(X_dom)^2 y(s) ~ y^3 ~ s^4 applies strictly to unresolved hierarchical sub-pairs buried deep inside a dominant body's pre-existing nonlinear shell (e.g. Earth-Moon in the solar shell), NOT to comparable-mass field wide binaries.",
+    "ambient_semantics_correction": "The embedded boundary condition u_0 = 0.162910 is the scalar-shear gradient variable solving u_0(P_,X + 2 beta^2) = g_obs,sun/g_t (g_N = 1.038e-10, g_shear = 1.108e-10 m/s^2), NOT the naive total circular acceleration ratio a_sun/g_t ~ 0.63 (legacy 0.57).",
+    "empirical_selection_caveat_ref": "Comparison to observed alpha_sat=0.366 +/- 0.012, R_s=2646 +/- 609 AU uses the baseline Paper 13 sample; selection-consistent observational reanalysis is tracked separately under Issue #40 and will be evaluated once against this pre-registered pure_propagator_deprojected (q^2=1) operator."
+  },
+  "inputs": {
+    "g_t_m_s2": 3.400464162104563e-10,
+    "k_two_branch": 16.03,
+    "R_sun_kpc": 8.2,
+    "v_c_kms": 233.0,
+    "g_obs_sun_m_s2": 2.145593498447096e-10,
+    "step_56_sha256": "13df9c299edd6704651c0153a6f8ea2795fe220aa16fc91480b284d6d79f1159"
+  },
+  "sectors": {
+    "two_branch": {
+      "ambient": {
+        "u0": 0.16291036984356919,
+        "xi_env": 0.013269894301284248,
+        "two_xi_env": 0.026539788602568497,
+        "P_X_env": 1.8731160752917677,
+        "S_Sigma_env": 0.5338697442144551,
+        "g_N_m_s2": 1.0376517498727691e-10,
+        "g_shear_m_s2": 1.1079417485765139e-10,
+        "g_obs_m_s2": 2.145593498449283e-10,
+        "baryonic_share_of_vc2": 0.483619917110946,
+        "vc_baryonic_kms": 162.0346928285302,
+        "naive_total_accel_ratio_a_sun_over_gt": 0.6309707722722119
+      },
+      "linearized_green_function_theorem": {
+        "u0": 0.16291036984356919,
+        "P_X": 1.8731160752917677,
+        "S_Sigma_single_factor": 0.5338697442144551,
+        "Delta_anisotropy": 1.014168790152759,
+        "K_perp": 1.8731160752917677,
+        "K_parallel": 3.772771939186104,
+        "angular_factor_rad": 0.7833851824922632,
+        "y_rad_orient_mean_analytic": 0.41822564699853876,
+        "y_mag_orient_mean_analytic": 0.43095262813178636,
+        "pde_y_far": 0.42000402801790176,
+        "pde_over_analytic_rad_ratio": 1.0042522045984645,
+        "pde_over_analytic_mag_ratio": 0.9745944231472781
+      },
+      "gauss_flux_conservation_check": {
+        "shells": [
+          {
+            "box_half_extent_rstar": 1.0,
+            "flux_integrated": 12.764955649874556,
+            "source_enclosed": 12.765195363420542,
+            "q_eff_over_q0": 0.9999812213178756,
+            "rel_error": 1.877868212439767e-05
+          },
+          {
+            "box_half_extent_rstar": 2.0,
+            "flux_integrated": 12.765196650919494,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 1.000000100851524,
+            "rel_error": 1.0085152393549724e-07
+          },
+          {
+            "box_half_extent_rstar": 4.0,
+            "flux_integrated": 12.765195263905188,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.9999999921955836,
+            "rel_error": 7.804416422325807e-09
+          },
+          {
+            "box_half_extent_rstar": 6.0,
+            "flux_integrated": 12.765195350098187,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.9999999989477716,
+            "rel_error": 1.0522283868226254e-09
+          }
+        ],
+        "max_flux_conservation_rel_error": 1.877868212439767e-05,
+        "q_star_implied": 0.9999953283281886,
+        "passed": true
+      },
+      "readings": {
+        "pure_propagator_deprojected": {
+          "q2": 1.0,
+          "deprojected": true,
+          "alpha": 0.37102654123373563,
+          "Rs_AU": 3676.0040619528727,
+          "alpha_sigma": 0.44307048535636534,
+          "Rs_sigma": 1.691109132871351
+        },
+        "pure_propagator_raw_s": {
+          "q2": 1.0,
+          "deprojected": false,
+          "alpha": 0.39248895689546554,
+          "Rs_AU": 5408.964069994113,
+          "alpha_sigma": 2.2316051238338575,
+          "Rs_sigma": 4.53669206889966
+        },
+        "single_vertex_S_deprojected": {
+          "q2": 0.5338697413642861,
+          "deprojected": true,
+          "alpha": 0.21350585332694744,
+          "Rs_AU": 3828.4055793035777,
+          "alpha_sigma": 12.683653506875984,
+          "Rs_sigma": 1.9413579298347419
+        },
+        "single_vertex_S_raw_s": {
+          "q2": 0.5338697413642861,
+          "deprojected": false,
+          "alpha": 0.22597703584765272,
+          "Rs_AU": 5637.549849879159,
+          "alpha_sigma": 11.64438829681721,
+          "Rs_sigma": 4.912038177085287
+        },
+        "corpus_vertex_S2_deprojected": {
+          "q2": 0.28501690074436975,
+          "deprojected": true,
+          "alpha": 0.11942437133999695,
+          "Rs_AU": 3931.31422223172,
+          "alpha_sigma": 20.523777005788524,
+          "Rs_sigma": 2.110337639076355
+        },
+        "corpus_vertex_S2_raw_s": {
+          "q2": 0.28501690074436975,
+          "deprojected": false,
+          "alpha": 0.1264710181852978,
+          "Rs_AU": 5791.966394730943,
+          "alpha_sigma": 19.936556435346787,
+          "Rs_sigma": 5.165595721997903
+        }
+      },
+      "canonical_wide_binary_reading": "pure_propagator_deprojected"
+    },
+    "baseline": {
+      "ambient": {
+        "u0": 0.20735190531758912,
+        "xi_env": 0.021497406319417222,
+        "two_xi_env": 0.042994812638834444,
+        "P_X_env": 1.0429948126388344,
+        "S_Sigma_env": 0.9587775393340114,
+        "g_N_m_s2": 7.354080524939431e-11,
+        "g_shear_m_s2": 1.4101854459531207e-10,
+        "g_obs_m_s2": 2.1455934984470638e-10,
+        "baryonic_share_of_vc2": 0.34275274092049834,
+        "vc_baryonic_kms": 136.41005663745227,
+        "naive_total_accel_ratio_a_sun_over_gt": 0.6309707722722119
+      },
+      "linearized_green_function_theorem": {
+        "u0": 0.20735190531758912,
+        "P_X": 1.0429948126388344,
+        "S_Sigma_single_factor": 0.9587775393340114,
+        "Delta_anisotropy": 0.08244492133197709,
+        "K_perp": 1.0429948126388344,
+        "K_parallel": 1.1289844379165033,
+        "angular_factor_rad": 0.973802546367022,
+        "y_rad_orient_mean_analytic": 0.933660009202968,
+        "y_mag_orient_mean_analytic": 0.9340477023638687,
+        "pde_y_far": 0.9484230735813363,
+        "pde_over_analytic_rad_ratio": 1.0158120346087982,
+        "pde_over_analytic_mag_ratio": 1.0153904037032442
+      },
+      "gauss_flux_conservation_check": {
+        "shells": [
+          {
+            "box_half_extent_rstar": 1.0,
+            "flux_integrated": 12.7650860324394,
+            "source_enclosed": 12.765195363420542,
+            "q_eff_over_q0": 0.9999914352285234,
+            "rel_error": 8.564771476556686e-06
+          },
+          {
+            "box_half_extent_rstar": 2.0,
+            "flux_integrated": 12.765193992129369,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.999999892567197,
+            "rel_error": 1.0743280303612837e-07
+          },
+          {
+            "box_half_extent_rstar": 4.0,
+            "flux_integrated": 12.765195351890885,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.999999999088208,
+            "rel_error": 9.117920288262883e-10
+          },
+          {
+            "box_half_extent_rstar": 6.0,
+            "flux_integrated": 12.765195362919204,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.9999999999521446,
+            "rel_error": 4.785542019548803e-11
+          }
+        ],
+        "max_flux_conservation_rel_error": 8.564771476556686e-06,
+        "q_star_implied": 0.9999978317090182,
+        "passed": true
+      },
+      "readings": {
+        "pure_propagator_deprojected": {
+          "q2": 1.0,
+          "deprojected": true,
+          "alpha": 0.7189201476603625,
+          "Rs_AU": 3201.7082556401315,
+          "alpha_sigma": 29.43420435424194,
+          "Rs_sigma": 0.9122982850671781
+        },
+        "pure_propagator_raw_s": {
+          "q2": 1.0,
+          "deprojected": false,
+          "alpha": 0.759265247329454,
+          "Rs_AU": 4694.689230324145,
+          "alpha_sigma": 32.7962959933329,
+          "Rs_sigma": 3.3638269791295974
+        },
+        "single_vertex_S_deprojected": {
+          "q2": 0.9587775393340114,
+          "deprojected": true,
+          "alpha": 0.6959598828614226,
+          "Rs_AU": 3215.41994519857,
+          "alpha_sigma": 27.52084895433028,
+          "Rs_sigma": 0.9348133746541053
+        },
+        "single_vertex_S_raw_s": {
+          "q2": 0.9587775393340114,
+          "deprojected": false,
+          "alpha": 0.7349318587796383,
+          "Rs_AU": 4714.871469883562,
+          "alpha_sigma": 30.768513614181586,
+          "Rs_sigma": 3.396966945565422
+        },
+        "corpus_vertex_S2_deprojected": {
+          "q2": 0.9192543699313819,
+          "deprojected": true,
+          "alpha": 0.6735991531548632,
+          "Rs_AU": 3229.017612869974,
+          "alpha_sigma": 25.657454812116995,
+          "Rs_sigma": 0.9571412361835042
+        },
+        "corpus_vertex_S2_raw_s": {
+          "q2": 0.9192543699313819,
+          "deprojected": false,
+          "alpha": 0.7112430734903158,
+          "Rs_AU": 4734.878322867471,
+          "alpha_sigma": 28.79444817340471,
+          "Rs_sigma": 3.4298189209084584
+        }
+      },
+      "canonical_wide_binary_reading": "pure_propagator_deprojected"
+    },
+    "exp_interp": {
+      "ambient": {
+        "u0": 0.21341529746878538,
+        "xi_env": 0.022773044596845076,
+        "two_xi_env": 0.04554608919369015,
+        "P_X_env": 0.9565395721666088,
+        "S_Sigma_env": 1.045435054751526,
+        "g_N_m_s2": 6.941713570719826e-11,
+        "g_shear_m_s2": 1.4514221413749787e-10,
+        "g_obs_m_s2": 2.1455934984469612e-10,
+        "baryonic_share_of_vc2": 0.3235334920498217,
+        "vc_baryonic_kms": 132.5304106606962,
+        "naive_total_accel_ratio_a_sun_over_gt": 0.6309707722722119
+      },
+      "linearized_green_function_theorem": {
+        "u0": 0.21341529746878538,
+        "P_X": 0.9565395721666088,
+        "S_Sigma_single_factor": 1.045435054751526,
+        "Delta_anisotropy": 0.32032444702144075,
+        "K_perp": 0.9565395721666088,
+        "K_parallel": 1.2629425816750033,
+        "angular_factor_rad": 0.9099796661214138,
+        "y_rad_orient_mean_analytic": 0.9513246420744157,
+        "y_mag_orient_mean_analytic": 0.9560902039141302,
+        "pde_y_far": 0.9662599706513718,
+        "pde_over_analytic_rad_ratio": 1.0156995077352236,
+        "pde_over_analytic_mag_ratio": 1.0106368276712885
+      },
+      "gauss_flux_conservation_check": {
+        "shells": [
+          {
+            "box_half_extent_rstar": 1.0,
+            "flux_integrated": 12.765082904235834,
+            "source_enclosed": 12.765195363420542,
+            "q_eff_over_q0": 0.9999911901712817,
+            "rel_error": 8.80982871832589e-06
+          },
+          {
+            "box_half_extent_rstar": 2.0,
+            "flux_integrated": 12.765186007235332,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 0.9999992670464893,
+            "rel_error": 7.329535106511187e-07
+          },
+          {
+            "box_half_extent_rstar": 4.0,
+            "flux_integrated": 12.765195401580884,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 1.0000000029808236,
+            "rel_error": 2.9808236543179188e-09
+          },
+          {
+            "box_half_extent_rstar": 6.0,
+            "flux_integrated": 12.765195364235835,
+            "source_enclosed": 12.765195363530088,
+            "q_eff_over_q0": 1.0000000000552869,
+            "rel_error": 5.5286781925016485e-11
+          }
+        ],
+        "max_flux_conservation_rel_error": 8.80982871832589e-06,
+        "q_star_implied": 0.9999976150634704,
+        "passed": true
+      },
+      "readings": {
+        "pure_propagator_deprojected": {
+          "q2": 1.0,
+          "deprojected": true,
+          "alpha": 0.7312473528960546,
+          "Rs_AU": 3263.2644165974166,
+          "alpha_sigma": 30.461471457216277,
+          "Rs_sigma": 1.0133757250627202
+        },
+        "pure_propagator_raw_s": {
+          "q2": 1.0,
+          "deprojected": false,
+          "alpha": 0.773042671178,
+          "Rs_AU": 4794.961899454876,
+          "alpha_sigma": 33.944414647378395,
+          "Rs_sigma": 3.5284783241718496
+        },
+        "single_vertex_S_deprojected": {
+          "q2": 1.0454350438221816,
+          "deprojected": true,
+          "alpha": 0.756491421064288,
+          "Rs_AU": 3248.165389668417,
+          "alpha_sigma": 32.56514380456906,
+          "Rs_sigma": 0.9885825773960542
+        },
+        "single_vertex_S_raw_s": {
+          "q2": 1.0454350438221816,
+          "deprojected": false,
+          "alpha": 0.7998228053615606,
+          "Rs_AU": 4772.591116251303,
+          "alpha_sigma": 36.176092496008444,
+          "Rs_sigma": 3.4917446900116307
+        },
+        "corpus_vertex_S2_deprojected": {
+          "q2": 1.0929344308514866,
+          "deprojected": true,
+          "alpha": 0.7824324283794734,
+          "Rs_AU": 3232.956519010626,
+          "alpha_sigma": 34.726894414167845,
+          "Rs_sigma": 0.9636090623586304
+        },
+        "corpus_vertex_S2_raw_s": {
+          "q2": 1.0929344308514866,
+          "deprojected": false,
+          "alpha": 0.8273546494283693,
+          "Rs_AU": 4750.049049479822,
+          "alpha_sigma": 38.470412834909176,
+          "Rs_sigma": 3.454729802045324
+        }
+      },
+      "canonical_wide_binary_reading": "pure_propagator_deprojected"
+    }
+  },
+  "sibling_tep_wb_step_020_crosscheck": {
+    "present": true,
+    "path": "../TEP-WB/results/outputs/020_scalar_shear_ambient.json",
+    "sha256": "eb56451fe9358d879671a7d678fd2f14d4c569ca67825eef62a02e492ad68433",
+    "profile_csv_sha256": "e846d730386e71a53a58e0b81d8a02c66ab8e759f16e6799b01adedb75fd4aef",
+    "max_alpha_diff": 6.496113272302928e-09,
+    "max_Rs_diff_AU": 0.0004695659658864315,
+    "reading_diffs": {
+      "pure_propagator_deprojected": {
+        "alpha_abs_diff": 6.723754886195366e-10,
+        "Rs_abs_diff_AU": 1.6524291368114064e-05
+      },
+      "single_vertex_S_deprojected": {
+        "alpha_abs_diff": 3.727206321357812e-10,
+        "Rs_abs_diff_AU": 1.6237540876318235e-05
+      },
+      "corpus_vertex_S2_deprojected": {
+        "alpha_abs_diff": 6.496113272302928e-09,
+        "Rs_abs_diff_AU": 0.0004695659658864315
+      }
+    },
+    "exact_reproduction": true
+  }
+}

@@ -175,7 +175,7 @@ def run():
     print(json.dumps(res_A, indent=2))
     
     # Save output
-    outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results")
+    outdir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "results")
     os.makedirs(outdir, exist_ok=True)
     with open(os.path.join(outdir, "step_25_macroscopic_shear_bvp.json"), "w") as f:
         json.dump(out, f, indent=2)

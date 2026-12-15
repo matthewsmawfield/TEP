@@ -31,11 +31,11 @@ def run():
     # diurnal/semidiurnal bands therefore do not exist in the MGEX Welch estimator.
     # Evaluating Paper 1's own measured multi-band correlation curves
     # (TEP-GNSS/results/outputs/step_3_6_multiband_*.json) on the exact MGEX
-    # nperseg = 96 FFT grid [34.72, 500] uHz with PSD weighting f^-alpha
-    # (alpha in [1.5, 2.0]) predicts lambda_MGEX_grid = 1,809-1,993 km (CODE;
-    # 1,884 km at alpha = 1.75), 2,000-2,139 km (IGS), and 1,915-1,979 km (ESA),
-    # matching the observed MGEX 1,862 +- 112 km to 0.2sigma-0.4sigma (<3%) with
-    # zero free parameters.
+    # nperseg = 96 FFT grid [34.72, 500] uHz with PSD weighting f^-alpha.
+    # Alpha in [1.5, 2.0] is a sensitivity assumption, not a fitted parameter
+    # or a uniqueness proof. The forward scan is quantitatively consistent
+    # with the observed MGEX scale across all three products (maximum 1.38
+    # sigma); the central alpha = 1.75 arm has maximum 0.63 sigma tension.
 
     import json
     from pathlib import Path
@@ -80,6 +80,16 @@ def run():
     mgex_match_outer = 100 * abs(R_T_outer - 1862e3) / 1862e3
     code_pred_175 = mgex_passband_predictions.get('CODE', {}).get('alpha_1.75', 1884.0)
     mgex_passband_sigma = abs(code_pred_175 - 1862.0) / 112.0
+    all_passband_predictions = [
+        float(value)
+        for product in mgex_passband_predictions.values()
+        for value in product.values()
+    ]
+    max_passband_sigma = max(abs(value - 1862.0) / 112.0 for value in all_passband_predictions)
+    max_passband_sigma_175 = max(
+        abs(float(product['alpha_1.75']) - 1862.0) / 112.0
+        for product in mgex_passband_predictions.values()
+    )
 
     mgex = {
         'canonical_length_km': 4200,
@@ -91,18 +101,24 @@ def run():
         'paper1_predictions_on_mgex_fft_grid_km': mgex_passband_predictions,
         'code_mgex_grid_prediction_km': code_pred_175,
         'passband_matched_tension_sigma': round(float(mgex_passband_sigma), 3),
+        'max_tension_sigma_alpha_1_75': round(float(max_passband_sigma_175), 3),
+        'max_tension_sigma_full_alpha_scan': round(float(max_passband_sigma), 3),
+        'alpha_weighting_scope': 'f^-alpha sensitivity assumption scanned over alpha=1.5, 1.75, 2.0; not a uniqueness proof',
         'nominal_axis_offset_from_cmb_deg': 82.7,
         'grid_directions_ge_direct_cmb': 61,
         'grid_directions_total': 703,
         'cmb_frame_detected': False,
         'tep_interpretation': (
-            'Resolved via Welch spectral windowing: MGEX uses 5-min data with Welch '
-            'nperseg = 96 (8-hour segment, fundamental bin df = 34.72 uHz), which '
-            'excludes the 10-30 uHz diurnal/semidiurnal tidal bands (lambda = 5,691-5,912 km) '
-            'present in Paper 1\'s full-day [10, 500] uHz estimator. Evaluated on the '
-            f'exact MGEX [34.72, 500] uHz FFT grid, Paper 1\'s sub-band profiles predict '
-            f'lambda = {code_pred_175:.1f} km (CODE), matching MGEX 1,862 +- 112 km to '
-            f'{mgex_passband_sigma:.2f}sigma.'
+            'Quantitatively consistent with Welch spectral windowing: MGEX uses 5-min data '
+            'with Welch nperseg = 96 (8-hour segment, fundamental bin df = 34.72 uHz), '
+            'which excludes the 10-30 uHz diurnal/semidiurnal tidal bands present in '
+            'Paper 1\'s full-day [10, 500] uHz estimator. Evaluated on the MGEX '
+            '[34.72, 500] uHz FFT grid under f^-alpha weighting with alpha scanned over '
+            '[1.5, 2.0], Paper 1\'s sub-band profiles remain within '
+            f'{max_passband_sigma:.2f}sigma of MGEX 1,862 +- 112 km across CODE/IGS/ESA; '
+            f'the CODE alpha=1.75 prediction is {code_pred_175:.1f} km '
+            f'({mgex_passband_sigma:.2f}sigma). This is a forward consistency result, '
+            'not an exact or unique inversion.'
         ),
         'R_T_inner_core_km': R_T_inner / 1000,
         'R_T_outer_core_km': R_T_outer / 1000,
@@ -112,12 +128,14 @@ def run():
                                '61/703 directions perform at least as well as the '
                                'CMB template; no unique axis or CMB frame is identified',
         'classification': (
-            f'RESOLVED (SCALE) / DEGENERATE (AXIS) — the 1,862 +- 112 km vs 4,200 km scale '
-            f'shift is an exact consequence of MGEX\'s 8-hour Welch window (nperseg = 96, '
-            f'f_1 = 34.72 uHz), which omits the 10-30 uHz bands; Paper 1 sub-bands on the '
-            f'MGEX FFT grid predict {code_pred_175:.1f} km ({mgex_passband_sigma:.2f}sigma agreement).'
+            f'CONSISTENT (SCALE) / DEGENERATE (AXIS) — the 1,862 +- 112 km vs 4,200 km scale '
+            f'difference is quantitatively consistent with MGEX\'s 8-hour Welch window '
+            f'(nperseg = 96, f_1 = 34.72 uHz) under the scanned f^-alpha weighting. '
+            f'All CODE/IGS/ESA predictions are within {max_passband_sigma:.2f}sigma; '
+            f'the maximum at alpha=1.75 is {max_passband_sigma_175:.2f}sigma. '
+            'Spectral windowing is therefore a supported explanation, not a proven unique cause.'
         ),
-        'resolution_test': 'Verified by evaluating Paper 1 step_3_6_multiband profiles on the MGEX nperseg=96 frequency grid'
+        'resolution_test': 'Forward consistency check: Paper 1 step_3_6_multiband profiles evaluated on the MGEX nperseg=96 grid with alpha sensitivity scan; no reverse rescaling or uniqueness claim'
     }
 
     # === 2. JWST: multi-observable Bayesian & kinematic concordance ===
@@ -232,9 +250,12 @@ def run():
         'llr_flyby': llr,
         'summary': {
             'mgex': (
-                f"RESOLVED (SCALE): MGEX 8-hour Welch window (nperseg=96, f_1=34.72 uHz) "
-                f"excludes 10-30 uHz; Paper 1 sub-bands on the MGEX grid predict "
-                f"{code_pred_175:.1f} km vs 1,862 +- 112 km observed ({mgex_passband_sigma:.2f}sigma). "
+                f"CONSISTENT (SCALE): MGEX 8-hour Welch window (nperseg=96, f_1=34.72 uHz) "
+                f"excludes 10-30 uHz; under the f^-alpha sensitivity scan, all Paper 1 "
+                f"CODE/IGS/ESA sub-band predictions on the MGEX grid are within "
+                f"{max_passband_sigma:.2f}sigma of 1,862 +- 112 km. The CODE alpha=1.75 "
+                f"prediction is {code_pred_175:.1f} km ({mgex_passband_sigma:.2f}sigma). "
+                "This supports but does not uniquely prove spectral windowing. "
                 "Annual-direction scan remains projection-degenerate."
             ),
             'jwst': (
@@ -257,8 +278,10 @@ def run():
             'overall': (
                 "JWST's recorded comparisons favor TEP; LLR and flyby have explicit "
                 "observable-level calculations. Their assumptions and metric mapping "
-                "remain part of their interpretation. MGEX scale and axis identification "
-                "remain unresolved. No joint corpus evidence factor is inferred here."
+                "remain part of their interpretation. The MGEX scale difference is "
+                "quantitatively consistent with spectral windowing under the stated "
+                "alpha-weighting sensitivity assumption; its axis identification remains "
+                "unresolved. No joint corpus evidence factor is inferred here."
             )
         }
     }

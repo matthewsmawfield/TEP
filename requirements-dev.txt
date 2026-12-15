@@ -1,0 +1,6 @@
+# Development, regression-test, and manuscript PDF build dependencies for Paper 0 (TEP)
+-r requirements.txt
+pytest==9.0.1
+playwright==1.62.0
+pypdf==6.5.0
+Pillow==12.0.0
