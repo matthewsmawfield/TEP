@@ -37,7 +37,7 @@
     "appendix_e_local_artifacts_present": true
   },
   "hamiltonian_max_residuals": {
-    "24": 1.353751774308548e-10,
+    "24": 1.3537627507713423e-10,
     "32": 1.2363987199510984e-10
   },
   "status": "PASS",
@@ -57,10 +57,10 @@
     "scripts/steps/step_85_ambient_clock_transfer.py": "efccfcc2b8a7c66433827aed08e5e032ee0d7270125826fa5120f4ce4bd5ec6b",
     "scripts/steps/step_86_unified_lensing_and_local_covariant_closure.py": "8b17c01af44e64082a3ba680ab44ffb76dc7e2301da112831ba3d99c4aafe0a0",
     "scripts/steps/step_87_coupled_horizon_and_secular_pinning.py": "49d555dacb2b8e6f3ce6921309450e26158a4a90516dd98927290217f64c4489",
-    "scripts/steps/step_88_microscopic_disformal_eft_closure.py": "5d79d6e40baf6ecb1c748d06eff0fcd0b35ca43f1104d9ec967eb974b0b4162e",
-    "scripts/steps/step_89_relativistic_tov_binary_pulsar_closure.py": "facf0576b73fe17dd912a9aa4c746d73e31e3554bfae81893f09d418a3147c86",
+    "scripts/steps/step_88_microscopic_disformal_eft_closure.py": "094b527b4082280cc2d7a6dcc590e8d7568a4545fe6351abe2a8ee0926fd557f",
+    "scripts/steps/step_89_relativistic_tov_binary_pulsar_closure.py": "a3bd3fec9404556fff12e7c7dd20dc8116441521edf91788cf0e8b2779699925",
     "scripts/steps/step_90_two_zone_secular_drift_closure.py": "48517dbef3fb25450007ec61124f009bcae4dd2427d1f2a11f564ba5b6d51e9c",
-    "scripts/steps/step_83_consistency_validation.py": "615567bedb9c2650a77af3934f969479d913d72345b4dc7da55884640aeccfb3",
+    "scripts/steps/step_83_consistency_validation.py": "a9dbb646212515aff8252b895086ef15fa55eb15b667904bec9d2c7dcd070512",
     "results/step_21_waveform_inference.json": "aac0dd25ef6e739072a6672b29025cb499cb0e60fa2a0c9bfd8f63075c4622c8",
     "results/step_70_siren_invariant.json": "92de283a3610b9b6ad940527834b1fd7254b4b5530d0e4797cfb3c71c9b8a9c9",
     "results/step_21_lapse_solvability.json": "314d57d303c9d805f68ff4dcd73664aa840907153114710ae1d5fd2edab4612b",
@@ -75,8 +75,8 @@
     "results/step_85_ambient_clock_transfer.json": "cd1eb0e1d8c19a6ead2f1bcaf5e71b1bc3c328768128455fa1bc8b204971fb6b",
     "results/step_86_unified_lensing_and_local_covariant_closure.json": "9d8067f7925952c5d0d8676b040910e78b393170886de638f4ab8edf22c66f1f",
     "results/step_87_coupled_horizon_and_secular_pinning.json": "80cc482817af0f43366cd4ee8733400f9f2147bdeb61ee38c35070d5eab84089",
-    "results/step_88_microscopic_disformal_eft_closure.json": "44b7b1fcf129bc6626f1bc8ed6a707a20e8c89413fb43a8464c7ec32bf08c14d",
-    "results/step_89_relativistic_tov_binary_pulsar_closure.json": "731a7e69999393aa14a995a005a1903c398fda1574945fee870fbf08568bab65",
+    "results/step_88_microscopic_disformal_eft_closure.json": "dd45e7a7c00903e7bee27b794ab3370051fe49824067db8a762375b5dfc7313c",
+    "results/step_89_relativistic_tov_binary_pulsar_closure.json": "89eeb352d4b2846ed53151817e7556e5663fd1d78a69759c4ce60a2eaf73a09d",
     "results/step_90_two_zone_secular_drift_closure.json": "c527596e91eb7249c36a100aec838e7dc723e38ff6bfb878739b5ef82773a5b9"
   },
   "limitations": [

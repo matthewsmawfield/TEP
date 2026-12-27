@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-12-27T13:59:23.048371+00:00",
+  "paper": "TEP (Paper 0, Jakarta)",
+  "all_passed": true,
+  "audits": {
+    "audit_1_disformal_sherman_morrison_inverse": {
+      "metric_signature": "(-,+,+,+)",
+      "sherman_morrison_denominator": "A**4 + A**2*B*(-d0_phi**2 + d1_phi**2 + d2_phi**2 + d3_phi**2)",
+      "exact_identity_verified": true,
+      "verified": true
+    },
+    "audit_2_causal_area_reciprocity_ppn": {
+      "sigma": 1,
+      "neg_g00_expansion": "2*u**2 - 2*u + 1",
+      "g_rr_expansion": "2*u**2 + 2*u + 1",
+      "gamma_PPN": 1,
+      "beta_PPN": 1,
+      "legacy_isotropic_pure_scalar_gamma": -1,
+      "verified": true
+    },
+    "audit_3_screening_transfer_bracket": {
+      "transfer_function": "(sqrt(4*a_eff/g + 1) - 1)/(sqrt(4*a_eff/g + 1) + 1)",
+      "screened_limit_g_oo": 0,
+      "unscreened_limit_g_0": 1,
+      "derivative_d_eps_dg": "-4*a_eff/(sqrt(g)*sqrt(4*a_eff + g)*(sqrt(g) + sqrt(4*a_eff + g))**2)",
+      "strictly_decreasing_for_all_positive_g": true,
+      "verified": true
+    },
+    "audit_4_synchronization_holonomy_curl": {
+      "conformal_curl_vanishes": 0,
+      "disformal_curl_formula": "B_eff*alpha*(Derivative(g(x, y), x)*Derivative(phi(x, y), y) - Derivative(g(x, y), y)*Derivative(phi(x, y), x))",
+      "non_exact_loop_integral": "2*pi",
+      "verified": true
+    }
+  }
+}

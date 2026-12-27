@@ -69,7 +69,7 @@ PIPELINE_MANIFEST: list[dict[str, Any]] = [
     {"id": "step_53_bl", "stage": 3, "script": "step_53_unified_profile.py", "args": ["--operator", "baseline"], "outputs": ["results/step_53_unified_profile_baseline.json"], "records": []},
     {"id": "step_54", "stage": 3, "script": "step_54_master_sector_admissibility.py", "args": [], "outputs": ["results/step_54_master_sector_admissibility.json"], "records": ["R11"]},
     {"id": "step_56", "stage": 3, "script": "step_56_embedded_two_branch.py", "args": [], "outputs": ["results/step_56_embedded_two_branch.json"], "records": ["R11"]},
-    {"id": "step_56b", "stage": 3, "script": "step_56b_wb_operator_closure.py", "args": [], "outputs": ["results/step_56b_wb_operator_closure.json"], "records": []},
+    {"id": "step_56b", "stage": 3, "script": "step_56b_wb_operator_closure.py", "args": [], "outputs": ["results/step_56b_wb_operator_closure.json"], "records": ["R11"]},
     {"id": "step_57", "stage": 3, "script": "step_57_ppn_two_branch.py", "args": [], "outputs": ["results/step_57_ppn_two_branch.json"], "records": ["R19"]},
     {"id": "step_58", "stage": 3, "script": "step_58_well_family.py", "args": [], "outputs": ["results/step_58_well_family.json"], "records": ["R11"]},
     {"id": "step_59", "stage": 3, "script": "step_59_two_center.py", "args": [], "outputs": ["results/step_59_two_center.json"], "records": ["R11"]},
@@ -98,16 +98,17 @@ PIPELINE_MANIFEST: list[dict[str, Any]] = [
     {"id": "step_05", "stage": 4, "script": "step_05_gamma_all_channels.py", "args": [], "outputs": ["results/step_05_gamma_all_channels.json"], "records": ["R12"]},
     {"id": "step_81", "stage": 4, "script": "step_81_action_contract_audit.py", "args": [], "outputs": ["results/step_81_action_contract_audit.json"], "records": ["R19"]},
     {"id": "step_82", "stage": 4, "script": "step_82_stability_lower_bound.py", "args": [], "outputs": ["results/step_82_stability_lower_bound.json"], "records": ["R18"]},
-    {"id": "step_85", "stage": 4, "script": "step_85_ambient_clock_transfer.py", "args": [], "outputs": ["results/step_85_ambient_clock_transfer.json"], "records": []},
-    {"id": "step_86", "stage": 4, "script": "step_86_unified_lensing_and_local_covariant_closure.py", "args": [], "outputs": ["results/step_86_unified_lensing_and_local_covariant_closure.json"], "records": []},
-    {"id": "step_87", "stage": 4, "script": "step_87_coupled_horizon_and_secular_pinning.py", "args": [], "outputs": ["results/step_87_coupled_horizon_and_secular_pinning.json"], "records": []},
-    {"id": "step_88", "stage": 4, "script": "step_88_microscopic_disformal_eft_closure.py", "args": [], "outputs": ["results/step_88_microscopic_disformal_eft_closure.json"], "records": []},
-    {"id": "step_89", "stage": 4, "script": "step_89_relativistic_tov_binary_pulsar_closure.py", "args": [], "outputs": ["results/step_89_relativistic_tov_binary_pulsar_closure.json"], "records": []},
+    {"id": "step_85", "stage": 4, "script": "step_85_ambient_clock_transfer.py", "args": [], "outputs": ["results/step_85_ambient_clock_transfer.json"], "records": ["R17"]},
+    {"id": "step_86", "stage": 4, "script": "step_86_unified_lensing_and_local_covariant_closure.py", "args": [], "outputs": ["results/step_86_unified_lensing_and_local_covariant_closure.json"], "records": ["R20"]},
+    {"id": "step_87", "stage": 4, "script": "step_87_coupled_horizon_and_secular_pinning.py", "args": [], "outputs": ["results/step_87_coupled_horizon_and_secular_pinning.json"], "records": ["R21"]},
+    {"id": "step_88", "stage": 4, "script": "step_88_microscopic_disformal_eft_closure.py", "args": [], "outputs": ["results/step_88_microscopic_disformal_eft_closure.json"], "records": ["R22"]},
+    {"id": "step_89", "stage": 4, "script": "step_89_relativistic_tov_binary_pulsar_closure.py", "args": [], "outputs": ["results/step_89_relativistic_tov_binary_pulsar_closure.json"], "records": ["R23"]},
 
     {"id": "step_90", "stage": 4, "script": "step_90_two_zone_secular_drift_closure.py", "args": [], "outputs": ["results/step_90_two_zone_secular_drift_closure.json"], "records": ["R24"]},
 
     # Stage 5: End-to-end automated numerical and provenance validation
     {"id": "step_83", "stage": 5, "script": "step_83_consistency_validation.py", "args": [], "outputs": ["results/step_83_consistency_validation.json"], "records": ["R19"]},
+    {"id": "step_99", "stage": 5, "script": "step_99_sympy_core_audit.py", "args": [], "outputs": ["results/step_99_sympy_core_audit.json"], "records": []},
 ]
 
 # Optional and legacy diagnostic scripts retained for transparency (not cited in Appendix E;

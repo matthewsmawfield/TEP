@@ -32,7 +32,7 @@ All active pipeline steps are registered in dependency order in `scripts/run_pip
 
 ### Non-Destructive Validation and Regression Verification
 
-To inspect the complete ordered manifest, verify the pinned environment, confirm that every Appendix E record artifact (`R1`–`R19`) is present and valid, and run the automated consistency and unit-test checks without overwriting heavy PDE solves:
+To inspect the complete ordered manifest, verify the pinned environment, confirm that every Appendix E record artifact (`R1`–`R24`) is present and valid, and run the automated consistency and unit-test checks without overwriting heavy PDE solves:
 
 ```bash
 # Print the canonical dependency-ordered step manifest
@@ -54,9 +54,9 @@ The full computational pipeline is organized into five dependency-ordered stages
 
 1. **Stage 1 (Foundational profiles, transport geometry, and screening scalings):** `step_01`–`step_03`, `step_06`–`step_19`.
 2. **Stage 2 (Inhomogeneous constraints, ADM lapse, weak-field ledger, and compact-body charges):** `step_20`, `step_21_congruence_preservation`, `step_21_lapse_solvability`, `step_21_waveform_inference`, `step_24`, `step_26`–`step_32`, `step_51`.
-3. **Stage 3 (Two-branch master sector, unified radial profiles, PPN, embedded/two-centre PDEs, and GNSS covariance):** `step_52`, `step_53` (`--operator two_branch` and `--operator baseline`), `step_54`, `step_56`–`step_59`, `step_04`, `step_61`–`step_68`.
-4. **Stage 4 (Pulsar dipole/SEP controls and static flux-response evaluation, standard-siren and SN Ia bounds, 3D pairs, ambient susceptibility, shared-lapse ADM action, channel projectors, and coupled eigenmode stability):** `step_69`, `step_53b`, `step_70`–`step_75`, `step_76` (`--operator two_branch` and `--operator baseline`), `step_78`–`step_80`, `step_05`, `step_81`–`step_82`.
-5. **Stage 5 (End-to-end numerical and SHA-256 provenance validation):** `step_83`.
+3. **Stage 3 (Two-branch master sector, unified radial profiles, PPN, embedded/two-centre PDEs, and GNSS covariance):** `step_52`, `step_53` (`--operator two_branch` and `--operator baseline`), `step_54`, `step_56`, `step_56b`, `step_57`–`step_59`, `step_04`, `step_61`–`step_68`.
+4. **Stage 4 (Pulsar dipole/SEP controls and static flux-response evaluation, standard-siren and SN Ia bounds, 3D pairs, ambient susceptibility, shared-lapse ADM action, channel projectors, coupled eigenmode stability, and unified closures):** `step_69`, `step_53b`, `step_70`–`step_75`, `step_76` (`--operator two_branch` and `--operator baseline`), `step_78`–`step_80`, `step_05`, `step_81`–`step_82`, `step_85`–`step_90`.
+5. **Stage 5 (End-to-end numerical, symbolic, and SHA-256 provenance validation):** `step_83`, `step_99_sympy_core_audit`.
 
 Run individual stages, specific steps, or the full chain via the master orchestrator:
 
@@ -74,7 +74,7 @@ python3 scripts/run_pipeline.py --phase all
 ## Top-Level Utilities
 
 - `run_pipeline.py` — Master pipeline orchestrator and non-destructive validator enforcing the pinned environment, canonical execution order, and Appendix E artifact contract.
-- `generate_site_pdf.py` — Renders the built HTML manuscript (`site/dist/index.html`) into the publication PDF (`A0-TEP-v0.19-Jakarta.pdf`) with embedded XMP/DOI metadata.
+- `generate_site_pdf.py` — Renders the built HTML manuscript (`site/dist/index.html`) into the publication PDF (`A0-TEP-v0.20-Jakarta.pdf`) with embedded XMP/DOI metadata.
 - `utils/` — PDF rendering, compression, and post-processing utilities (`html_to_pdf.py`, `process_pdf.py`, `compress_pdf.py`).
 
 ## Shared Pipeline Modules (`steps/`)
@@ -122,12 +122,13 @@ All step scripts write their reproducible JSON artifacts to `results/` at the re
 - `step_32_embedded_propagator.py` — Axisymmetric finite-volume Newton solver for the nonlinear elliptic PDE $\nabla\cdot[P_{,X}\nabla\phi] = \rho$ of a point mass embedded in a uniform Galactic background gradient, quantifying external-field suppression and transition-scale compression. Outputs `results/step_32_embedded_propagator.json`.
 - `step_51_onshell_landscape_evolution.py` — Constrained time evolution of on-shell inhomogeneous initial data under the canonical scalar equation of motion and re-solved Hamiltonian/lapse constraints (Appendix E R14). Outputs `results/step_51_onshell_landscape_evolution.json`.
 
-### 3. Two-Branch Master Sector, Unified Profiles, and Stability (`step_52`–`step_83`)
+### 3. Two-Branch Master Sector, Unified Profiles, Stability, and Action Closures (`step_52`–`step_90`)
 
 - `step_52_admissibility_margin.py` — Pointwise disformal admissibility ledger evaluating Lorentzian signature ($1 + D > 0$), fluid hyperbolicity ($Z_t, Z_s > 0$), and propagation causality across realized astrophysical profiles and cosmological drift epochs. Outputs `results/step_52_admissibility_margin.json`.
 - `step_53_unified_profile.py` — Conservative radial finite-volume Newton solver for the unified kinetic and quartic boundary-value problem $\frac{1}{r^2}\frac{d}{dr}[r^2 P_{,X}(u')u'] = V_{{\rm eff},u}$ across stratified bodies (`--operator {two_branch,baseline}`). Outputs `results/step_53_unified_profile_two_branch.json` and `results/step_53_unified_profile_baseline.json`.
 - `step_54_master_sector_admissibility.py` — Master-sector admissibility evaluation across candidate functional forms for $\{P(X,\phi), V(\phi), B(\phi)\}$, proving uniqueness of the $p = 1/2$ flat-tail exponent, deriving $k = 4\sqrt{2}\,g_t/a_0 \simeq 16.03$ with zero free parameters, and selecting the two-branch kinetic operator $P_{,X}(\xi) = k\sqrt{\xi} + 2\xi$ and master potential family. Outputs `results/step_54_master_sector_admissibility.json`.
 - `step_56_embedded_two_branch.py` — Axisymmetric finite-volume nonlinear elliptic solver for a gravitational source embedded in an ambient scalar gradient under the two-branch kinetic operator $P_{,X}(\xi) = k\sqrt{\xi} + 2\xi$. Outputs `results/step_56_embedded_two_branch.json`.
+- `step_56b_wb_operator_closure.py` — Wide-binary operator closure verifying the embedded two-branch mutual-force normalization and transition-scale compression against Gaia DR3 kinematics (Appendix E R11). Outputs `results/step_56b_wb_operator_closure.json`.
 - `step_57_ppn_two_branch.py` — Solar-System PPN evaluation under the two-branch kinetic operator, locating the solar branch crossover at $r_c \simeq 78\text{ AU}$ and verifying that Cassini conjunction ($1.6\,R_\odot$) passes by a margin of $270\times\text{–}530\times$. Outputs `results/step_57_ppn_two_branch.json`.
 - `step_58_well_family.py` — Fixed-charge uniform-sphere compaction sweep over eight decades in radius, establishing the double-logarithmic central field scaling $u_c(R) \propto \ln\ln(1/R)$ and strictly positive asymptotic lapse $N_{\rm min} = e^{-u_c} > 0$ at all finite radii. Outputs `results/step_58_well_family.json`.
 - `step_59_two_center.py` — Interacting axisymmetric two-centre finite-volume solver under the two-branch flux law, extracting mutual two-body forces via stress-tensor surface integrals and direct matter-density integration. Outputs `results/step_59_two_center.json`.
@@ -151,7 +152,13 @@ All step scripts write their reproducible JSON artifacts to `results/` at the re
 - `step_80_shared_lapse_action_derivation.py` — Symbolic derivation of the unified matter metric $\tilde g_{\mu\nu}$, the spatially covariant preferred-foliation ADM/DHOST gravitational action on static space, the shared GW/EM principal wave operator $\Box_{\rm TEP}$ ($c_{\rm GW} = c_\gamma$, zero WKB Hubble friction), and reverse-cumulative ray-integrated Cassini Shapiro and Doppler PPN observables (Appendix E R19). Outputs `results/step_80_shared_lapse_action_derivation.json`.
 - `step_81_action_contract_audit.py` — Symbolic verification of local $P(X)$ principal perturbation coefficients and static constant-$M_{\rm Pl}$ tensor normalization alongside coarse-grained acoustic-shell parameters (Appendix E R19). Outputs `results/step_81_action_contract_audit.json`.
 - `step_82_stability_lower_bound.py` — Conservative discrete Poincaré and Schur-complement lower-bound calculator for the Lichnerowicz-coupled fluctuation operator at $N = 24, 32,$ and $40$ (Appendix E R18). Outputs `results/step_82_stability_lower_bound.json`.
-- `step_83_consistency_validation.py` — End-to-end automated validation suite verifying Hamiltonian residuals, CMC initial-slice lapse positivity, coupled eigenpair residuals, Bloch operator bounds, discrete stability bounds, ray-integrated Cassini PPN margins, R15 outgoing/scale-separated controls and static grid-envelope scope, preferred-frame control arithmetic, Appendix E artifact presence, and SHA-256 artifact provenance (Appendix E R19). It explicitly does not certify the open full relativistic DEF compact-body closure. Outputs `results/step_83_consistency_validation.json`.
+- `step_85_ambient_clock_transfer.py` — Radial two-branch wave transmission on the Earth background across $1\text{ nHz}$–$10\,\mu\text{Hz}$ (Appendix E R17). Outputs `results/step_85_ambient_clock_transfer.json`.
+- `step_86_unified_lensing_and_local_covariant_closure.py` — Unified $\sigma=1$ reciprocal light-cone lensing closure, shared $S_{\rm TT}^{(2)}/S_{\rm EM}^{(2)}$ wave operator, PPN/preferred-frame invariants, and strictly local covariant temporal-foliation completion (Appendix E R20). Outputs `results/step_86_unified_lensing_and_local_covariant_closure.json`.
+- `step_87_coupled_horizon_and_secular_pinning.py` — Coupled 3D Lichnerowicz horizon-branch matching ($u_{\rm bar}=0\to 22$) and coherent-tracking secular diagnostics (Appendix E R21). Outputs `results/step_87_coupled_horizon_and_secular_pinning.json`.
+- `step_88_microscopic_disformal_eft_closure.py` — Single-scale kinetically dressed microscopic disformal EFT closure anchored to $\Lambda_T \simeq 1.91\text{ meV}$, Cassini/GW170817 bounds (including bare $P_{,X}$ comparator), and Earth–MEO triangle holonomy benchmarks (Appendix E R22). Outputs `results/step_88_microscopic_disformal_eft_closure.json`.
+- `step_89_relativistic_tov_binary_pulsar_closure.py` — Symbolic and numerical relativistic TOV Tolman–Komar scalar-charge equivalence theorem at $\sigma=+1$, two-branch interior backreaction, Step 88 disformal metric compatibility check, and four-pulsar plus triple-pulsar SEP closure (Appendix E R23). Outputs `results/step_89_relativistic_tov_binary_pulsar_closure.json`.
+- `step_90_two_zone_secular_drift_closure.py` — Static spherical Earth relative-excursion quartic control at the Galactic offset $u_{\rm amb} = 2.8\times 10^{-7}$ (Appendix E R24). Outputs `results/step_90_two_zone_secular_drift_closure.json`.
+- `step_83_consistency_validation.py` and `step_99_sympy_core_audit.py` — End-to-end automated validation suite verifying Hamiltonian residuals, CMC initial-slice lapse positivity, coupled eigenpair residuals, Bloch operator bounds, discrete stability bounds, ray-integrated Cassini PPN margins, R15 outgoing/scale-separated controls and static grid-envelope scope, preferred-frame control arithmetic, first-principles SymPy symbolic contracts, Appendix E artifact presence, and SHA-256 artifact provenance (Appendix E R19). Outputs `results/step_83_consistency_validation.json` and `results/step_99_sympy_core_audit.json`.
 
 ### 4. Optional and Legacy Diagnostics (Not Cited in Appendix E)
 

@@ -1,5 +1,6 @@
-v0.19 (Jakarta) — 15 December 2026 — Standalone two-metric chronometric formulation, shared B=0 wave operator, and relativistic compact-body closure
+v0.20 (Jakarta) — 27 December 2026 — Noncanonical fluid-hyperbolicity audit, TOV precision refinements, and unified synthesis
 
-- Formulated the foundational two-metric theory natively as a standalone chronometric principle, demonstrating that at B=0 the quadratic gravitational and electromagnetic sectors share a single principal wave operator and geometric-optics cone
-- Derived the unified multi-scale environmental screening operator connecting terrestrial saturation, nested stellar-envelope boundary-value profiles, galactic halos, and relativistic Tolman-Oppenheimer-Volkoff compact-body scalar-charge suppression
-- Restated the GW170817 differential delay bound and the parameter-free standard-siren distance discriminator Xi(z) = 1/(1+z) with full source-to-detector normalization
+- Added the 17-regime noncanonical scalar-fluid spatial principal-symbol hyperbolicity audit and bare kinetic-stiffness comparator (B_0 <= 1.80 pointwise, <= 56.5 path-integrated) alongside the compact-star IR EFT domain boundary (r/R < 0.87).
+- Fixed strong-field envelope-damping monotonicity and upgraded relativistic TOV scalar-charge root-finding to scaled Newton iteration, confirming exact Tolman-Komar equivalence and disformal perturbation compatibility across binary and triple pulsars.
+- Added the reprocessing-based response to the GNSS analysis-chain critique, integrated the Park et al. (2026) Cassini tidal-quadrupole bound, and updated companion syntheses for GWTC-6.0, SN 2025wny, and 3D nonlinear AQUAL cluster lensing.
+- Clarified the distinction from the Einstein equivalence principle, upgraded the symbolic contract audit, and standardized equation numbering and layout formatting.

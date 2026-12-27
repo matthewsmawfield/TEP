@@ -220,12 +220,19 @@ def validate():
     checks['step90_relative_excursion_static_diagnostic'] = bool(
         s90['status'] == 'PASS' and not s90['order_unity_lapse_driver_supported'])
     s88 = read('step_88_microscopic_disformal_eft_closure.json')
+    s88_sf = s88['bounds_on_B0_for_B_of_u_grav']['strong_field_envelope_damping']
+    s88_fh = s88.get('fluid_hyperbolicity_audit_B0_eq_1', {})
     checks['step88_microscopic_disformal_eft_closure'] = bool(
         s88['status'] == 'PASS'
         and s88['single_scale_eft_identification']['admissible_window_B0_at_Lambda_X'][1] > 0
-        and s88['bounds_on_B0_for_B_of_u_grav']['IGM_cosmological_lapse_safety_for_B_of_u_grav']['lapse_safe_all_z'])
+        and s88['bounds_on_B0_for_B_of_u_grav']['IGM_cosmological_lapse_safety_for_B_of_u_grav']['lapse_safe_all_z']
+        and s88_sf['u=5.0'] < s88_sf['u=3.0']
+        and s88_sf['u=10.0'] <= s88_sf['u=5.0']
+        and s88_fh.get('vacuum_solar_earth_ns_surface_strictly_hyperbolic', False)
+        and s88_fh.get('ns_core_exceeds_unity_defining_ir_eft_boundary', False))
     s89 = read('step_89_relativistic_tov_binary_pulsar_closure.json')
     cov_thm = s89['symbolic_tolman_charge_theorem'].get('covariant_two_channel_stress_variation_theorem', {})
+    s89_fh = s89['two_branch_interior_backreaction'].get('step_88_disformal_fluid_hyperbolicity_tov_audit', {})
     checks['step89_relativistic_tov_binary_pulsar_closure'] = bool(
         s89['status'] == 'PASS'
         and s89['symbolic_tolman_charge_theorem']['theorem_verified']
@@ -234,7 +241,9 @@ def validate():
         and cov_thm.get('two_channel_sum_recovers_conformal_trace_beta_A_T_mu_mu', False)
         and s89['unified_two_branch_sigma1_binary_pulsar_closure']['all_four_binary_pulsars_pass_both_branches']
         and s89['unified_two_branch_sigma1_binary_pulsar_closure']['j0337_triple_pulsar_sep']['passes']
-        and s89['full_def_strong_field_closure_established_spherical_tov'])
+        and s89['full_def_strong_field_closure_established_spherical_tov']
+        and s89_fh.get('B_eff_eq_0_canonical_sigma1_sector', {}).get('strictly_hyperbolic_all_r', False)
+        and s89_fh.get('ir_B0_eq_1_hyperbolicity_boundary_identified', False))
     appendix_e_html = (ROOT / 'site/components/20_appendix_e.html').read_text()
     cited_artifacts = sorted(set(re.findall(r'results/[a-zA-Z0-9_]+\.json', appendix_e_html)))
     checks['appendix_e_local_artifacts_present'] = bool(

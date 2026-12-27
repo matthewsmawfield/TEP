@@ -4,8 +4,8 @@
 ![The Temporal Equivalence Principle](./site/public/og-image.jpg)
 
 **Author:** Matthew Lukin Smawfield  
-**Version:** v0.19 (Jakarta)
-**First published:** 18 August 2025 · **Last updated:** 15 December 2026
+**Version:** v0.20 (Jakarta)
+**First published:** 18 August 2025 · **Last updated:** 27 December 2026
 **Status:** Preprint  
 **DOI:** [10.5281/zenodo.16921911](https://doi.org/10.5281/zenodo.16921911)  
 **Website:** [https://mlsmawfield.com/tep/theory/](https://mlsmawfield.com/tep/theory/)  
@@ -19,7 +19,7 @@ This paper proposes a covariant, testable reformulation of relativity in which t
 
 The covariant action, field equations, conservation laws, and post-Newtonian mapping are developed. Decomposed along a temporal-synchrony foliation $\theta(x)$ with unit timelike flow $U_\mu$ and orthogonal spatial projector $\Pi_{\mu\nu}$, the scalar time field separates locally into cosmic unit drift $u_{\rm drift}(x)=\bar u(\theta(x))$ and baryon-sourced gravitational depth $u_{\rm grav}(x)=\varphi(x)-\bar u(\theta(x))$. Preserving local radial light-cone area reciprocity selects the canonical $\sigma=1$ reciprocal matter metric $\tilde{g}_{\mu\nu} = -A_{\rm loc}²(u_{\rm grav})\,U_\mu U_\nu + A_{\rm loc}^{-2}(u_{\rm grav})A_{\rm sp}²(u_{\rm drift})\,\Pi_{\mu\nu} + B_{\rm eff}(\phi,X)\bigl[\nabla_\mu\phi\nabla_\nu\phi - (U\cdot\nabla\phi)² U_\mu U_\nu\bigr]$ with $A(u)=\exp(-u)$ ($\beta_A=-1$). In the weak-field fixed-action implementation at $B=0$, this geometry yields $\Psi_{\rm sp}\equiv\Phi_{\rm dyn}$, $M_{\rm lens}/M_{\rm dyn}\equiv 1$, and $\gamma_{\rm PPN}=\beta_{\rm PPN}=1$. Electromagnetic waves and transverse-traceless gravitons share the same principal wave operator, enforcing $c_{\rm GW}\equiv c_\gamma$ at geometric-optics order. The proof that no extra modes propagate holds on the quadratic shared-cone branch. The fully coupled non-perturbative interior solution of the nonlinear temporal-foliation theory remains open.
 
-Screening is formulated via continuous Temporal Topology and nonlinear Temporal Shear. Within the surveyed power-law kinetic family, flat galactic rotation curves and Solar-System screening select the drift-anchored two-branch functional $\mathcal P'(\xi_{\rm grav}) = \varepsilon_{\rm reg} + k\sqrt{\xi_{\rm grav}} + 2\xi_{\rm grav}$ ($k\simeq 16.03$ fixed by $g_t = cH_0/2$ and $a_0$, $\Lambda_T=\sqrt{M_{\rm Pl}H_{\rm drift}/c}$) at zero per-system tuning. This single kinetic sector accounts for wide-binary kinematics, SPARC rotation curves, weak and strong gravitational lensing, and relativistic compact-body scalar-charge equivalence ($q_{\rm scalar}\equiv m_{\rm Tolman}$ at $\sigma=+1$) across binary-pulsar and triple-system bounds. Its transverse disformal coupling $B_{\rm eff}$ is anchored to $\Lambda_T$ and kinetically dressed by $Z(\xi_{\rm grav})^{-1} = [1+\mathcal P'(\xi_{\rm grav})]^{-1}$, admitting the natural order-unity benchmark $B_0=+1$ within $0\le B_0\le 2.76$ under Cassini and GW170817 constraints.
+Screening is formulated via continuous Temporal Topology and nonlinear Temporal Shear. Within the surveyed power-law kinetic family, flat galactic rotation curves and Solar-System screening select the drift-anchored two-branch functional $\mathcal P'(\xi_{\rm grav}) = \varepsilon_{\rm reg} + k\sqrt{\xi_{\rm grav}} + 2\xi_{\rm grav}$ ($k\simeq 16.03$ fixed by $g_t = cH_0/2$ and $a_0$, $\Lambda_T=\sqrt{M_{\rm Pl}H_{\rm drift}/c}$) at zero per-system tuning. This single kinetic sector accounts for wide-binary kinematics, SPARC rotation curves, weak and strong gravitational lensing, and relativistic compact-body scalar-charge equivalence ($q_{\rm scalar}\equiv m_{\rm Tolman}$ at $\sigma=+1$) across binary-pulsar and triple-system bounds. Its transverse disformal coupling $B_{\rm eff}$ is anchored to $\Lambda_T$ and, on the kinetically dressed EFT benchmark $Z(\xi_{\rm grav})^{-1} = [1+\mathcal P'(\xi_{\rm grav})]^{-1}$, admits the natural order-unity Wilson point $B_0=+1$ within $0\le B_0\le 2.76$ under Cassini and GW170817 constraints ($0\le B_0\le 1.80$ under the bare action stiffness $\mathcal P'(\xi_{\rm grav})$ alone), remaining strictly hyperbolic under the noncanonical scalar–fluid spatial symbol $Z_s^{\rm noncan}=1-B_{\rm eff}w\rho_E/(A²\mathcal P')>0$ from vacuum through Earth's interior and neutron-star crusts while perturbing neutron-star metrics by $\delta g_B = 1.94\times 10^{-30}$ isolated ($7.84\times 10^{-14}$ total / $7.80\times 10^{-22}$ interior differential at Galactic depth $u_{\rm gal}=2.8\times 10^{-7}$) and identifying a high-density $w>0$ IR EFT domain boundary inside relativistic compact-star cores, where compact-star interiors either require UV/density-saturation suppression above $\rho_T$ or reduce to the strictly hyperbolic $B_{\rm eff}=0$ canonical $\sigma=1$ conformal-reciprocal sector ($Z_s\equiv 1$).
 
 Cosmologically, TEP adopts an eternal, spatially infinite, inhomogeneous background whose gravitational three-space $\gamma_{ij}$ is static and non-expanding. The drift enters through the matter-frame ruler factor $A_{\rm sp}$, which recalibrates units rather than stretching geometry. Distances and densities expressed in matter units therefore evolve, allowing the observed redshift and apparent Hubble relation to emerge from the historical drift of the inhomogeneous temporal network, governed principally by the intergalactic ruler ratio $1+z=A_{\rm sp}(t_o)/A_{\rm sp}(t_e)$. The static-space tensor measure eliminates FLRW Hubble friction, preserving $1/r$ gravitational-wave amplitude decay and predicting the standard-siren distance ratio $\Xi(z)=d_L^{\rm GW}/d_L^{\rm EM}=1/(1+z)$. The dark-siren distance analysis remains diagnostic pending validation with simulated signal injections.
 
@@ -75,7 +75,7 @@ The current findings, numerical results and comparison assumptions are reported 
 
 ## Manuscript source
 
-The manuscript source is `site/components/`, ordered by `site/manifest.json`. The Markdown file (`A0-TEP-v0.19-Jakarta.md`) and `site/dist/` are generated build outputs — edit the components, then rebuild:
+The manuscript source is `site/components/`, ordered by `site/manifest.json`. The Markdown file (`A0-TEP-v0.20-Jakarta.md`) and `site/dist/` are generated build outputs — edit the components, then rebuild:
 
 ```bash
 cd site
@@ -97,8 +97,8 @@ Generate the PDF with `python3 scripts/generate_site_pdf.py` from the repository
   year         = {2025},
   month        = {8},
   day          = {18},
-  version      = {0.19 (Jakarta)},
-  note         = {First published 18 August 2025; last updated 15 December 2026},
+  version      = {0.20 (Jakarta)},
+  note         = {First published 18 August 2025; last updated 27 December 2026},
   publisher    = {Zenodo},
   doi          = {10.5281/zenodo.16921911},
   url          = {https://mlsmawfield.com/tep/theory/}
