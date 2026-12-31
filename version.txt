@@ -1,6 +1,6 @@
-v0.20 (Jakarta) — 27 December 2026 — Noncanonical fluid-hyperbolicity audit, TOV precision refinements, and unified synthesis
+v0.21 (Jakarta) — 31 December 2026 — Split-weight nonlinear action, neutron-star hyperbolicity, and reciprocal holonomy floor
 
-- Added the 17-regime noncanonical scalar-fluid spatial principal-symbol hyperbolicity audit and bare kinetic-stiffness comparator (B_0 <= 1.80 pointwise, <= 56.5 path-integrated) alongside the compact-star IR EFT domain boundary (r/R < 0.87).
-- Fixed strong-field envelope-damping monotonicity and upgraded relativistic TOV scalar-charge root-finding to scaled Newton iteration, confirming exact Tolman-Komar equivalence and disformal perturbation compatibility across binary and triple pulsars.
-- Added the reprocessing-based response to the GNSS analysis-chain critique, integrated the Park et al. (2026) Cassini tidal-quadrupole bound, and updated companion syntheses for GWTC-6.0, SN 2025wny, and 3D nonlinear AQUAL cluster lensing.
-- Clarified the distinction from the Einstein equivalence principle, upgraded the symbolic contract audit, and standardized equation numbering and layout formatting.
+- Formulated the split-weight nonlinear gravitational action, proving exact 4D Gauss–Codazzi equivalence, unity lensing-to-dynamical mass ratio, and standard PPN parameters.
+- Confirmed strict relativistic scalar-fluid hyperbolicity across 99.9999998% of a 1.46 solar-mass neutron star interior down to 15.7 m.
+- Derived the parameter-free kinematic-reciprocal closed-loop synchronization holonomy floor from Earth's CMB velocity across screened radial gradients.
+- Synchronized the cosmological ledger with Paper 18's native zero-CDM temporal-foliation Boltzmann closure.

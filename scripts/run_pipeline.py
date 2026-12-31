@@ -105,6 +105,7 @@ PIPELINE_MANIFEST: list[dict[str, Any]] = [
     {"id": "step_89", "stage": 4, "script": "step_89_relativistic_tov_binary_pulsar_closure.py", "args": [], "outputs": ["results/step_89_relativistic_tov_binary_pulsar_closure.json"], "records": ["R23"]},
 
     {"id": "step_90", "stage": 4, "script": "step_90_two_zone_secular_drift_closure.py", "args": [], "outputs": ["results/step_90_two_zone_secular_drift_closure.json"], "records": ["R24"]},
+    {"id": "step_91", "stage": 4, "script": "step_91_bns_contact_saddle_and_adm_bracket.py", "args": [], "outputs": ["results/step_91_bns_contact_saddle_and_adm_bracket.json"], "records": ["R25"]},
 
     # Stage 5: End-to-end automated numerical and provenance validation
     {"id": "step_83", "stage": 5, "script": "step_83_consistency_validation.py", "args": [], "outputs": ["results/step_83_consistency_validation.json"], "records": ["R19"]},

@@ -90,13 +90,38 @@
     "Lambda_T4_J_m3": 2.757343120236122e-10,
     "formulas": {
       "D_s_can": "B_eff * w * rho_E / A^2",
-      "D_s_noncan": "B_eff * w * rho_E / (A^2 * P_,X(xi_grav))",
-      "Z_s_noncan": "1 - D_s_noncan",
-      "Z_t_noncan": "1 + B_eff * rho_E / (A^2 * P_,X(xi_grav)) >= 1 for B_0 >= 0"
+      "D_s_noncan_frozen_B_proxy": "B_eff * w * rho_E / (A^2 * P_,X(xi_grav))",
+      "D_s_perp_exact": "(w * rho_E / (A^2 * P_,X(xi_grav))) * d[xi_grav * B_eff(u_grav, xi_grav)] / d xi_grav",
+      "D_s_par_exact": "(w * rho_E / (A^2 * [P_,X + 2 xi_grav P_,XX])) * d^2[(1/2) s^2 B_eff(u_grav, s^2/2)] / ds^2",
+      "Z_t_exact": "1 + (rho_E * B_eff - w * rho_E * xi_grav * d B_eff / d xi_grav) / (A^2 * P_,X(xi_grav)) >= 1"
     },
     "vacuum_solar_earth_ns_surface_strictly_hyperbolic": true,
+    "ns_core_bulk_at_gsurf_strictly_hyperbolic_variational_exact": true,
     "ns_core_exceeds_unity_defining_ir_eft_boundary": true,
+    "r0_spherical_gradient_node_exceeds_unity": true,
     "B_eff_eq_0_canonical_sigma1_sector_strictly_hyperbolic_everywhere": true,
+    "stellar_gradient_node_crossover_radii": {
+      "sun_core_saddle": {
+        "r_crit_m": 1160.4506012486913,
+        "r_crit_over_R": 1.667314082253867e-06,
+        "enclosed_volume_fraction": 4.63502685552904e-18
+      },
+      "white_dwarf_core_saddle": {
+        "r_crit_m": 255.8278317617193,
+        "r_crit_over_R": 2.5582783176171928e-05,
+        "enclosed_volume_fraction": 1.6743389106885656e-14
+      },
+      "neutron_star_tov_saddle_ref_step89": {
+        "r_crit_m": 15.74,
+        "r_crit_over_R": 0.001267,
+        "enclosed_volume_fraction": 2.032e-09
+      },
+      "B0_eq_0_minimal_reciprocal_core": {
+        "r_crit_m": 0.0,
+        "Z_s_everywhere": 1.0,
+        "Z_t_everywhere": 1.0
+      }
+    },
     "regimes": {
       "vacuum_IGM": {
         "label": "Vacuum / homogeneous IGM (u_grav = 0)",
@@ -108,6 +133,7 @@
         "g_m_s2": null,
         "xi": 0.0,
         "P_X": 0.001,
+        "K_par_time": 0.001,
         "Z_stiffness": 1.001,
         "D_s_can": 0.0,
         "Z_s_can": 1.0,
@@ -115,7 +141,13 @@
         "D_s_noncan": 0.0,
         "Z_s_noncan": 1.0,
         "Z_t_noncan": 1.0,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 0.0,
+        "Z_s_perp_exact": 1.0,
+        "D_s_par_exact": 0.0,
+        "Z_s_par_exact": 1.0,
+        "Z_t_exact": 1.0,
+        "hyperbolic_variational_exact": true
       },
       "ISM_galactic_disk": {
         "label": "Galactic ISM (1 H/cm^3, T ~ 1e4 K, solar circle)",
@@ -127,6 +159,7 @@
         "g_m_s2": null,
         "xi": 0.01327,
         "P_X": 1.8741169357868444,
+        "K_par_time": 3.773773871573688,
         "Z_stiffness": 2.8741169357868444,
         "D_s_can": 1.484837531962719e-20,
         "Z_s_can": 1.0,
@@ -134,7 +167,13 @@
         "D_s_noncan": 7.922864916320245e-21,
         "Z_s_noncan": 1.0,
         "Z_t_noncan": 1.0000000079228648,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 5.304543249900366e-21,
+        "Z_s_perp_exact": 1.0,
+        "D_s_par_exact": 4.1596260396642717e-22,
+        "Z_s_par_exact": 1.0,
+        "Z_t_exact": 1.0000000079228648,
+        "hyperbolic_variational_exact": true
       },
       "ISM_CMB_radiation": {
         "label": "Galactic CMB photon bath (w = 1/3, solar circle)",
@@ -146,6 +185,7 @@
         "g_m_s2": null,
         "xi": 0.01327,
         "P_X": 1.8741169357868444,
+        "K_par_time": 3.773773871573688,
         "Z_stiffness": 2.8741169357868444,
         "D_s_can": 1.3751788719175683e-18,
         "Z_s_can": 1.0,
@@ -153,7 +193,13 @@
         "D_s_noncan": 7.337743156033122e-19,
         "Z_s_noncan": 1.0,
         "Z_t_noncan": 1.0,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 4.912790554797945e-19,
+        "Z_s_perp_exact": 1.0,
+        "D_s_par_exact": 3.852428108591262e-20,
+        "Z_s_par_exact": 1.0,
+        "Z_t_exact": 1.0,
+        "hyperbolic_variational_exact": true
       },
       "solar_wind_1AU": {
         "label": "Solar wind at 1 AU (5 p/cm^3, 1e5 K)",
@@ -165,6 +211,7 @@
         "g_m_s2": 0.005930262843244523,
         "xi": 32666.12292955374,
         "P_X": 68229.46196832131,
+        "K_par_time": 201791.16879575013,
         "Z_stiffness": 68230.46196832131,
         "D_s_can": 3.1310850524053866e-23,
         "Z_s_can": 1.0,
@@ -172,7 +219,13 @@
         "D_s_noncan": 4.589051360040239e-28,
         "Z_s_noncan": 1.0,
         "Z_t_noncan": 1.0,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 9.749791980205894e-30,
+        "Z_s_perp_exact": 1.0,
+        "D_s_par_exact": -6.315305016891989e-30,
+        "Z_s_par_exact": 1.0,
+        "Z_t_exact": 1.0,
+        "hyperbolic_variational_exact": true
       },
       "earth_atmosphere_sea_level": {
         "label": "Earth atmosphere at sea level (1.013 bar)",
@@ -184,6 +237,7 @@
         "g_m_s2": 9.819973426224687,
         "xi": 4694785.1934281,
         "P_X": 9424303.188889883,
+        "K_par_time": 28238176.76363597,
         "Z_stiffness": 9424304.188889883,
         "D_s_can": 3.056227247480573e-06,
         "Z_s_can": 0.9999969437727525,
@@ -191,7 +245,13 @@
         "D_s_noncan": 3.24292118602837e-13,
         "Z_s_noncan": 0.9999999999996757,
         "Z_t_noncan": 1.352455622652366,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 5.976156244152588e-16,
+        "Z_s_perp_exact": 0.9999999999999994,
+        "D_s_par_exact": -3.9744174216801887e-16,
+        "Z_s_par_exact": 1.0000000000000004,
+        "Z_t_exact": 1.3524556226526896,
+        "hyperbolic_variational_exact": true
       },
       "earth_interior_mantle": {
         "label": "Earth interior mantle (PREM 100 GPa, mean rho)",
@@ -203,6 +263,7 @@
         "g_m_s2": 9.819973426224687,
         "xi": 4694785.1934281,
         "P_X": 9424303.188889883,
+        "K_par_time": 28238176.76363597,
         "Z_stiffness": 9424304.188889883,
         "D_s_can": 3.0170061673056003,
         "Z_s_can": -2.0170061673056003,
@@ -210,7 +271,13 @@
         "D_s_noncan": 3.2013042310250443e-07,
         "Z_s_noncan": 0.9999996798695769,
         "Z_t_noncan": 1587.769599124733,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 5.899463222263166e-10,
+        "Z_s_perp_exact": 0.9999999994100537,
+        "D_s_par_exact": -3.9234130520041344e-10,
+        "Z_s_par_exact": 1.0000000003923413,
+        "Z_t_exact": 1587.7695994442734,
+        "hyperbolic_variational_exact": true
       },
       "earth_interior_inner_core": {
         "label": "Earth inner core (PREM 360 GPa, g = 3 m/s^2)",
@@ -222,6 +289,7 @@
         "g_m_s2": 3.0,
         "xi": 2127021.6956049427,
         "P_X": 4277421.960172344,
+        "K_par_time": 12808887.310554573,
         "Z_stiffness": 4277422.960172344,
         "D_s_can": 23.93017077120589,
         "Z_s_can": -22.93017077120589,
@@ -229,7 +297,13 @@
         "D_s_noncan": 5.594531237278659e-06,
         "Z_s_noncan": 0.9999944054687627,
         "Z_t_noncan": 18158.078052060606,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 1.52899690091766e-08,
+        "Z_s_perp_exact": 0.999999984710031,
+        "D_s_par_exact": -1.0156535784692244e-08,
+        "Z_s_par_exact": 1.0000000101565358,
+        "Z_t_exact": 18158.078057639847,
+        "hyperbolic_variational_exact": true
       },
       "earth_center_r0_solar_floor": {
         "label": "Earth geometric center r -> 0 (360 GPa, 1 AU solar gradient floor)",
@@ -241,6 +315,7 @@
         "g_m_s2": 0.005930262843244523,
         "xi": 32666.12292955374,
         "P_X": 68229.46196832131,
+        "K_par_time": 201791.16879575013,
         "Z_stiffness": 68230.46196832131,
         "D_s_can": 1500.201800555383,
         "Z_s_can": -1499.201800555383,
@@ -248,7 +323,13 @@
         "D_s_noncan": 0.02198759534776811,
         "Z_s_noncan": 0.9780124046522319,
         "Z_t_noncan": 71360847.50780277,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 0.00046714334612241577,
+        "Z_s_perp_exact": 0.9995328566538776,
+        "D_s_par_exact": -0.0003025862216716035,
+        "Z_s_par_exact": 1.0003025862216717,
+        "Z_t_exact": 71360847.52932322,
+        "hyperbolic_variational_exact": true
       },
       "sun_photosphere": {
         "label": "Solar photosphere (1e3 Pa, g_surf)",
@@ -260,6 +341,7 @@
         "g_m_s2": 273.97206783012945,
         "xi": 43257635.90599379,
         "P_X": 86620701.60161947,
+        "K_par_time": 259756675.0142265,
         "Z_stiffness": 86620702.60161947,
         "D_s_can": 3.2824928690792207e-09,
         "Z_s_can": 0.9999999967175072,
@@ -267,7 +349,13 @@
         "D_s_noncan": 3.789501595329783e-17,
         "Z_s_noncan": 1.0,
         "Z_t_noncan": 1.0000006811668367,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 2.30622661094955e-20,
+        "Z_s_perp_exact": 1.0,
+        "D_s_par_exact": -1.5362509096560133e-20,
+        "Z_s_par_exact": 1.0,
+        "Z_t_exact": 1.0000006811668367,
+        "hyperbolic_variational_exact": true
       },
       "sun_interior_core_bulk": {
         "label": "Solar core bulk (2.5e16 Pa, g = 200 m/s^2)",
@@ -279,6 +367,7 @@
         "g_m_s2": 200.0,
         "xi": 35067617.56785614,
         "P_X": 70230161.11382718,
+        "K_par_time": 210595557.36236665,
         "Z_stiffness": 70230162.11382718,
         "D_s_can": 101214.28957532888,
         "Z_s_can": -101213.28957532888,
@@ -286,7 +375,13 @@
         "D_s_noncan": 0.0014411798003892294,
         "Z_s_noncan": 0.9985588201996107,
         "Z_t_noncan": 778.1606854544278,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 9.739995030228215e-07,
+        "Z_s_perp_exact": 0.999999026000497,
+        "D_s_par_exact": -6.487544598279662e-07,
+        "Z_s_par_exact": 1.00000064875446,
+        "Z_t_exact": 778.1621256602286,
+        "hyperbolic_variational_exact": true
       },
       "white_dwarf_interior_bulk": {
         "label": "White dwarf bulk interior (0.181 Msun, 1e20 Pa, g_surf)",
@@ -298,6 +393,7 @@
         "g_m_s2": 240216.78031009997,
         "xi": 3965609224.235096,
         "P_X": 7932227903.331532,
+        "K_par_time": 23795674255.132256,
         "Z_stiffness": 7932227904.331532,
         "D_s_can": 3584514.23778663,
         "Z_s_can": -3584513.23778663,
@@ -305,7 +401,13 @@
         "D_s_noncan": 0.00045189249243344815,
         "Z_s_noncan": 0.9995481075075665,
         "Z_t_noncan": 41.61407178068497,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 2.8753963137987774e-08,
+        "Z_s_perp_exact": 0.9999999712460369,
+        "D_s_par_exact": -1.9167701370942502e-08,
+        "Z_s_par_exact": 1.0000000191677014,
+        "Z_t_exact": 41.614523644423436,
+        "hyperbolic_variational_exact": true
       },
       "ns_outer_crust_surface": {
         "label": "Neutron star outer crust / surface (1e12 kg/m^3, w = 0.05)",
@@ -317,6 +419,7 @@
         "g_m_s2": 1345597372823.6108,
         "xi": 125089565028850.98,
         "P_X": 250179309342095.53,
+        "K_par_time": 750537748741893.0,
         "Z_stiffness": 250179309342096.53,
         "D_s_can": 5107231151.479343,
         "Z_s_can": -5107231150.479343,
@@ -324,7 +427,13 @@
         "D_s_noncan": 2.041428271950223e-05,
         "Z_s_noncan": 0.9999795857172805,
         "Z_t_noncan": 1.00040828565439,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 7.314678316443174e-12,
+        "Z_s_perp_exact": 0.9999999999926853,
+        "D_s_par_exact": -4.876449908467819e-12,
+        "Z_s_par_exact": 1.0000000000048765,
+        "Z_t_exact": 1.0004286999297949,
+        "hyperbolic_variational_exact": true
       },
       "ns_inner_crust_drip": {
         "label": "Neutron star inner crust (1e14 kg/m^3, w = 0.01)",
@@ -336,6 +445,7 @@
         "g_m_s2": 1345597372823.6108,
         "xi": 125089565028850.98,
         "P_X": 250179309342095.53,
+        "K_par_time": 750537748741893.0,
         "Z_stiffness": 250179309342096.53,
         "D_s_can": 102144623029.58687,
         "Z_s_can": -102144623028.58687,
@@ -343,7 +453,13 @@
         "D_s_noncan": 0.0004082856543900446,
         "Z_s_noncan": 0.99959171434561,
         "Z_t_noncan": 1.0408285654390044,
-        "hyperbolic_noncanonical": true
+        "hyperbolic_noncanonical": true,
+        "D_s_perp_exact": 1.4629356632886349e-10,
+        "Z_s_perp_exact": 0.9999999998537065,
+        "D_s_par_exact": -9.752899816935637e-11,
+        "Z_s_par_exact": 1.000000000097529,
+        "Z_t_exact": 1.0412368509471008,
+        "hyperbolic_variational_exact": true
       },
       "ns_core_bulk_at_gsurf": {
         "label": "Neutron star core bulk (5e17 kg/m^3, w = 1/3, at peak g_surf)",
@@ -355,6 +471,7 @@
         "g_m_s2": 1345597372823.6108,
         "xi": 125089565028850.98,
         "P_X": 250179309342095.53,
+        "K_par_time": 750537748741893.0,
         "Z_stiffness": 250179309342096.53,
         "D_s_can": 1.7024103838264474e+16,
         "Z_s_can": -1.7024103838264472e+16,
@@ -362,7 +479,13 @@
         "D_s_noncan": 68.04760906500742,
         "Z_s_noncan": -67.04760906500742,
         "Z_t_noncan": 205.14282719502225,
-        "hyperbolic_noncanonical": false
+        "hyperbolic_noncanonical": false,
+        "D_s_perp_exact": 2.4382261054810572e-05,
+        "Z_s_perp_exact": 0.9999756177389452,
+        "D_s_par_exact": -1.6254833028226058e-05,
+        "Z_s_par_exact": 1.0000162548330283,
+        "Z_t_exact": 273.1904118777686,
+        "hyperbolic_variational_exact": true
       },
       "ns_core_center_r0_gal_floor": {
         "label": "Neutron star core center r -> 0 (5e17 kg/m^3, w = 1/3, xi = xi_gal)",
@@ -374,6 +497,7 @@
         "g_m_s2": null,
         "xi": 0.01327,
         "P_X": 1.8741169357868444,
+        "K_par_time": 3.773773871573688,
         "Z_stiffness": 2.8741169357868444,
         "D_s_can": 1.481873784393931e+30,
         "Z_s_can": -1.481873784393931e+30,
@@ -381,7 +505,13 @@
         "D_s_noncan": 7.907050814690862e+29,
         "Z_s_noncan": -7.907050814690862e+29,
         "Z_t_noncan": 2.372115244407259e+30,
-        "hyperbolic_noncanonical": false
+        "hyperbolic_noncanonical": false,
+        "D_s_perp_exact": 5.293955339221923e+29,
+        "Z_s_perp_exact": -5.293955339221923e+29,
+        "D_s_par_exact": 4.151323392878515e+28,
+        "Z_s_par_exact": -4.151323392878515e+28,
+        "Z_t_exact": 2.6334247919541534e+30,
+        "hyperbolic_variational_exact": false
       },
       "ns_core_center_r0_saddle_xi0": {
         "label": "Neutron star core center r -> 0 (5e17 kg/m^3, w = 1/3, xi = 0 saddle)",
@@ -393,6 +523,7 @@
         "g_m_s2": null,
         "xi": 0.0,
         "P_X": 0.001,
+        "K_par_time": 0.001,
         "Z_stiffness": 1.001,
         "D_s_can": 4.254823716708432e+30,
         "Z_s_can": -4.254823716708432e+30,
@@ -400,7 +531,13 @@
         "D_s_noncan": 4.254823716708432e+33,
         "Z_s_noncan": -4.254823716708432e+33,
         "Z_t_noncan": 1.27644711501253e+34,
-        "hyperbolic_noncanonical": false
+        "hyperbolic_noncanonical": false,
+        "D_s_perp_exact": 4.2548237167084333e+33,
+        "Z_s_perp_exact": -4.2548237167084333e+33,
+        "D_s_par_exact": 4.254823716708432e+33,
+        "Z_s_par_exact": -4.254823716708432e+33,
+        "Z_t_exact": 1.27644711501253e+34,
+        "hyperbolic_variational_exact": false
       },
       "ns_core_center_r0_isolated_u": {
         "label": "Neutron star core center r -> 0 isolated (u_amb = 0, u = 1.39e-15, xi = 0)",
@@ -412,6 +549,7 @@
         "g_m_s2": null,
         "xi": 0.0,
         "P_X": 0.001,
+        "K_par_time": 0.001,
         "Z_stiffness": 1.001,
         "D_s_can": 105260563131727.39,
         "Z_s_can": -105260563131726.39,
@@ -419,10 +557,86 @@
         "D_s_noncan": 1.052605631317274e+17,
         "Z_s_noncan": -1.052605631317274e+17,
         "Z_t_noncan": 3.157816893951822e+17,
-        "hyperbolic_noncanonical": false
+        "hyperbolic_noncanonical": false,
+        "D_s_perp_exact": 1.052605631317274e+17,
+        "Z_s_perp_exact": -1.052605631317274e+17,
+        "D_s_par_exact": 1.0526056313172738e+17,
+        "Z_s_par_exact": -1.0526056313172738e+17,
+        "Z_t_exact": 3.157816893951822e+17,
+        "hyperbolic_variational_exact": false
       }
     },
-    "domain_boundary_conclusion": "The extra 1/P_,X(xi) noncanonical kinetic-screening factor keeps the Lambda_T-anchored B_0 = +1 IR EFT strictly hyperbolic (D_s_noncan << 1, Z_s_noncan > 0) across the entire vacuum, IGM, ISM, Solar-wind, Earth atmosphere/interior/center, Solar photosphere/core-bulk, WD bulk, and NS surface/crust domain (e.g. Earth mantle 3.20e-7, Earth center 2.20e-2 at the 1 AU solar gradient floor, Solar core bulk 1.44e-3, NS inner crust 4.08e-4). Inside relativistic compact-star cores (rho ~ 5e17 kg/m^3, w ~ 1/3, where D_s_noncan = 68.0 even at peak g_surf and 7.91e29 to 4.26e33 as r -> 0), D_s_noncan exceeds unity, defining the high-density w > 0 fluid-hyperbolicity domain boundary of the IR Lambda_T-anchored B_0 = +1 benchmark. Compact-star interiors therefore either require UV/density-saturation suppression above rho_T (not introduced as an ad hoc IR free parameter) or reduce to the strictly hyperbolic B_eff = 0 canonical sigma = 1 conformal-reciprocal sector where Z_s === 1 everywhere."
+    "domain_boundary_conclusion": "Retaining the exact functional derivative d B_eff / d xi_grav of the kinetically dressed operator B_eff(u, xi) propto [1 + P_,X(xi)]^{-1} in the coupled relativistic Schutz-Brown scalar-fluid second variation introduces an asymptotic scale-invariance cancellation (d[xi / Z(xi)]/dxi ~ k / [2 sqrt(2) (2 xi)^{3/2}] at xi >> 1): in the neutron-star core bulk at peak g_surf, D_s_perp_exact drops from the frozen-B proxy 68.0 down to 2.44e-5 (Z_s_perp_exact = 0.9999756 > 0, Z_s_par_exact = 1 + 1.63e-5 > 1, 41,000x safety margin), extending strict hyperbolicity across vacuum, IGM, ISM, Earth's interior/center (4.67e-4), Solar core bulk (9.74e-7), WD bulk (2.88e-8), NS crust (1.46e-10), and 99.9999998% of a fiducial TOV neutron star's volume (down to r/R = 0.00127, r = 15.7 m). Only inside the microscopic r -> 0 spherical gradient-node ball where self-gravity vanishes (nabla u_self(0) = 0, xi -> xi_gal or 0) does a pure (u_grav, xi_grav) IR EFT cross unity, defining the exact gradient-node UV boundary (while B_eff = 0 has Z_s === Z_t === 1 everywhere including r = 0)."
+  },
+  "zero_parameter_B0_eq_0_reciprocal_cmb_holonomy_floor": {
+    "w_CMB_km_s": 369.82,
+    "cmb_dipole_galactic_l_b_deg": [
+      264.02,
+      48.25
+    ],
+    "formula": "H_resid^(B=0)(C) = -(4 gamma_w^2 / c^2) oint_C u_grav(x) (w(t) . dx)",
+    "sidereal_harmonic_lock": "23h 56m 04.09s sidereal phase locked to CMB dipole + ~8% annual v_Earth modulation",
+    "reference_2000km_60deg": {
+      "ground_separation_deg": 60.0,
+      "ground_surface_arc_km": 6671.695598673524,
+      "slant_leg_AS_km": 4276.700847262589,
+      "slant_leg_SB_km": 4276.700847262589,
+      "one_loop_light_time_s": 0.050785458029096585,
+      "six_link_light_time_s": 0.10157091605819317,
+      "single_orientation_abs_H_s": 1.913084481667582e-21,
+      "direction_reversed_CW_minus_CCW_s": 3.826168963335164e-21,
+      "direction_reversed_fraction": 3.76699267056234e-20
+    },
+    "meo_20000km_1000km_arc": {
+      "ground_separation_deg": 8.993216059187306,
+      "ground_surface_arc_km": 1000.0,
+      "slant_leg_AS_km": 20025.840185365683,
+      "slant_leg_SB_km": 20025.840185365683,
+      "one_loop_light_time_s": 0.1369336661922675,
+      "six_link_light_time_s": 0.273867332384535,
+      "single_orientation_abs_H_s": 2.53948823678061e-21,
+      "direction_reversed_CW_minus_CCW_s": 5.07897647356122e-21,
+      "direction_reversed_fraction": 1.85453899497216e-20
+    },
+    "meo_20000km_2000km_arc": {
+      "ground_separation_deg": 17.986432118374612,
+      "ground_surface_arc_km": 2000.0,
+      "slant_leg_AS_km": 20103.003095896795,
+      "slant_leg_SB_km": 20103.003095896795,
+      "one_loop_light_time_s": 0.14078408267293233,
+      "six_link_light_time_s": 0.28156816534586465,
+      "single_orientation_abs_H_s": 5.055556265507285e-21,
+      "direction_reversed_CW_minus_CCW_s": 1.011111253101457e-20,
+      "direction_reversed_fraction": 3.590999898228754e-20
+    },
+    "meo_20000km_3000km_arc": {
+      "ground_separation_deg": 26.979648177561916,
+      "ground_surface_arc_km": 3000.0,
+      "slant_leg_AS_km": 20230.430373339543,
+      "slant_leg_SB_km": 20230.430373339543,
+      "one_loop_light_time_s": 0.14496982691498891,
+      "six_link_light_time_s": 0.28993965382997783,
+      "single_orientation_abs_H_s": 7.525048222441793e-21,
+      "direction_reversed_CW_minus_CCW_s": 1.5050096444883586e-20,
+      "direction_reversed_fraction": 5.190768577556847e-20
+    },
+    "meo_20000km_60deg_continental": {
+      "ground_separation_deg": 60.0,
+      "ground_surface_arc_km": 6671.695598673524,
+      "slant_leg_AS_km": 21095.450875167207,
+      "slant_leg_SB_km": 21095.450875167207,
+      "one_loop_light_time_s": 0.16298808073753454,
+      "six_link_light_time_s": 0.3259761614750691,
+      "single_orientation_abs_H_s": 1.5835228578661133e-20,
+      "direction_reversed_CW_minus_CCW_s": 3.1670457157322266e-20,
+      "direction_reversed_fraction": 9.71557460337309e-20
+    },
+    "wettzell_gring_4mx4m_control": {
+      "area_m2": 16.0,
+      "CW_minus_CCW_s": 1.2212632031951321e-32,
+      "earth_sagnac_s": 5.1926861846396365e-20,
+      "ratio_to_earth_sagnac": 2.351891024741149e-13
+    }
   },
   "satellite_triangle_holonomy_at_canonical_B0_eq_1": {
     "step_15_schematic_connection_benchmark_B0_eq_1_s": -4.3300560635264217e-13,
@@ -529,6 +743,6 @@
     "interpretation": "The direct loop integral uses the Gauss-law radial gradient du_i/dr = -2 y_i g_N,i/c^2. Differentiating the local algebraic depth proxy instead gives the opposite sign and is archived only as a nonphysical diagnostic. The absolute scalar depth remains boundary-dependent; the local depth proxy is used for the envelope normalization. The Z(xi)^-1 normalization remains a specific kinetically dressed EFT benchmark: canonical fluctuation normalization motivates the benchmark but does not by itself derive the classical metric-level matching. At Lambda_dis = Lambda_T = 1.91 meV, the natural order-unity Wilson coefficient B_0 = +1 clears ray-integrated Cassini Doppler at 1.6 R_sun by 498x (delta_gamma = +4.62e-8 vs 2.3e-5), Cassini Shapiro by 18.1x (+1.27e-6), Solar-circle pointwise GW170817 (3.62e-16 < 1e-15, B_0 <= 2.76), and 40 Mpc two-halo path-integrated GW170817 (B_0 <= 86.6)."
   },
   "provenance": {
-    "script_sha256": "094b527b4082280cc2d7a6dcc590e8d7568a4545fe6351abe2a8ee0926fd557f"
+    "script_sha256": "fe0a673ecb617375fddaac5827816a258b68ec20f15839fe40900e8b6402c92a"
   }
 }

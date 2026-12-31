@@ -281,21 +281,112 @@ def direct_two_branch_triangle_holonomy(
     return tot_s
 
 
-def fluid_hyperbolicity_audit(B0=1.0, u_gal=2.8e-7):
-    """Exact pointwise scalar-fluid spatial principal-symbol hyperbolicity audit
-    for the noncanonical P(X) + disformal EFT at B_0 = +1:
+def zero_parameter_reciprocal_cmb_holonomy_floor(npts=256):
+    """Evaluate the zero-free-parameter B_eff === 0 reciprocal synchronization holonomy
+    H_resid^(B=0)(C) = -(4 gamma_w^2 / c^2) oint_C u_grav(x) (w(t) . dx)
+    generated solely by Earth's Planck CMB dipole velocity w_CMB = 369.82 km/s
+    toward (l, b) = (264.02 deg, 48.25 deg) across Earth's exact Gauss-flux
+    two-branch profile du_Earth/dr = -2 y(q) g_N / c^2 (zero disformal parameters).
+    """
+    w_cmb = 369.82e3  # m/s (Planck 2018/2020 CMB dipole)
+    gam2 = 1.0 / (1.0 - (w_cmb / C_SI) ** 2)
+    tq, wq = roots_legendre(npts)
+    tq, wq = 0.5 * (tq + 1.0), 0.5 * wq
 
-      Canonical kinetic limit (P_,X === 1):
+    def _delta_u_earth_gauss(r_arr):
+        r_arr = np.asarray(r_arr, dtype=float)
+        flat = r_arr.reshape(-1)
+        out_u = np.zeros_like(flat)
+        for idx, rv in enumerate(flat):
+            if rv <= R_EARTH:
+                continue
+            rp = R_EARTH + tq * (rv - R_EARTH)
+            gE = G_SI * M_EARTH / (rp**2)
+            yE = solve_y_two_branch(gE / G_T)
+            dudr = -2.0 * yE * gE / (C_SI**2)
+            out_u[idx] = float(np.sum(wq * dudr) * (rv - R_EARTH))
+        return out_u.reshape(r_arr.shape)
+
+    def _eval_loop(alt_m, lonB_deg):
+        angle = np.radians(lonB_deg)
+        A_pt = R_EARTH * np.array([1.0, 0.0, 0.0])
+        B_pt = R_EARTH * np.array([np.cos(angle), np.sin(angle), 0.0])
+        S_pt = (R_EARTH + alt_m) * np.array([np.cos(0.5 * angle), np.sin(0.5 * angle), 0.0])
+        # Optimal sidereal phase of w_CMB in triangle plane perpendicular to bisector:
+        w_vec = w_cmb * np.array([-np.sin(0.5 * angle), np.cos(0.5 * angle), 0.0])
+        paths = []
+        for nm, p, q_pt in [("A->S", A_pt, S_pt), ("S->B", S_pt, B_pt)]:
+            x = p[None, :] + tq[:, None] * (q_pt - p)
+            dx = np.broadcast_to(q_pt - p, x.shape).copy()
+            paths.append((nm, x, dx))
+        th = angle * (1.0 - tq)
+        x_arc = R_EARTH * np.stack([np.cos(th), np.sin(th), np.zeros_like(th)], axis=-1)
+        dx_arc = R_EARTH * angle * np.stack([np.sin(th), -np.cos(th), np.zeros_like(th)], axis=-1)
+        paths.append(("B->A", x_arc, dx_arc))
+
+        H_val = 0.0
+        for _, x, dx in paths:
+            rE = np.linalg.norm(x, axis=-1)
+            du = _delta_u_earth_gauss(rE)
+            w_dot_dx = np.sum(dx * w_vec[None, :], axis=-1)
+            H_val += float(np.sum(wq * (-(4.0 * gam2 / (C_SI**2)) * du * w_dot_dx)))
+        metrics = triangle_geometry_metrics(alt_m, lonB_deg)
+        return {
+            **metrics,
+            "single_orientation_abs_H_s": float(abs(H_val)),
+            "direction_reversed_CW_minus_CCW_s": float(2.0 * abs(H_val)),
+            "direction_reversed_fraction": float(2.0 * abs(H_val) / metrics["six_link_light_time_s"]),
+        }
+
+    gE_surf = G_SI * M_EARTH / R_EARTH**2
+    yE_surf = float(solve_y_two_branch(np.array([gE_surf / G_T]))[0])
+    dudr_surf = 2.0 * yE_surf * gE_surf / (C_SI**2)
+    A_gring = 16.0  # 4 m x 4 m Wettzell G-ring area
+    cw_ccw_gring = float((8.0 * gam2 / (C_SI**2)) * dudr_surf * w_cmb * A_gring)
+    sagnac_earth_gring = float((4.0 * 7.292115e-5 * A_gring) / (C_SI**2))
+
+    return {
+        "w_CMB_km_s": 369.82,
+        "cmb_dipole_galactic_l_b_deg": [264.02, 48.25],
+        "formula": "H_resid^(B=0)(C) = -(4 gamma_w^2 / c^2) oint_C u_grav(x) (w(t) . dx)",
+        "sidereal_harmonic_lock": "23h 56m 04.09s sidereal phase locked to CMB dipole + ~8% annual v_Earth modulation",
+        "reference_2000km_60deg": _eval_loop(2.0e6, 60.0),
+        "meo_20000km_1000km_arc": _eval_loop(20.0e6, float(np.degrees(1.0e6 / R_EARTH))),
+        "meo_20000km_2000km_arc": _eval_loop(20.0e6, float(np.degrees(2.0e6 / R_EARTH))),
+        "meo_20000km_3000km_arc": _eval_loop(20.0e6, float(np.degrees(3.0e6 / R_EARTH))),
+        "meo_20000km_60deg_continental": _eval_loop(20.0e6, 60.0),
+        "wettzell_gring_4mx4m_control": {
+            "area_m2": A_gring,
+            "CW_minus_CCW_s": cw_ccw_gring,
+            "earth_sagnac_s": sagnac_earth_gring,
+            "ratio_to_earth_sagnac": float(cw_ccw_gring / sagnac_earth_gring),
+        },
+    }
+
+
+def fluid_hyperbolicity_audit(B0=1.0, u_gal=2.8e-7):
+    """Exact pointwise scalar-fluid principal-symbol hyperbolicity audit
+    for the noncanonical P(X) + kinetically dressed disformal EFT at B_0 = +1:
+
+      1. Canonical kinetic limit (P_,X === 1, frozen B):
           D_s_can = B_eff * w * rho_E / A^2,     Z_s_can = 1 - D_s_can
-      Exact noncanonical P(X) principal symbol (spatial transverse mode):
+      2. Frozen-B noncanonical proxy (omitting d B_eff / d xi_grav):
           D_s_noncan = B_eff * w * rho_E / (A^2 * P_,X(xi)),
-          Z_s_noncan = 1 - D_s_noncan,
-          Z_t_noncan = 1 + B_eff * rho_E / (A^2 * P_,X(xi)) >= 1  (always > 0 for B_0 >= 0).
+          Z_s_noncan = 1 - D_s_noncan
+      3. Exact coupled relativistic Schutz-Brown variational principal symbol
+         (retaining d B_eff / d xi_grav and d^2 B_eff / d xi_grav^2 for
+          B_eff(u, xi) = (B_0 / Lambda_T^4) f_env(u) / [1 + P_,X(xi)]):
+          D_s_perp_exact = (w * rho_E / (A^2 * P_,X(xi))) * d[xi * B_eff(u, xi)] / d xi,
+          D_s_par_exact  = (w * rho_E / (A^2 * [P_,X + 2 xi P_,XX])) * d^2[(1/2) s^2 B_eff] / ds^2,
+          Z_s_perp_exact = 1 - D_s_perp_exact,   Z_s_par_exact = 1 - D_s_par_exact,
+          Z_t_exact      = 1 + (rho_E * B_eff - w * rho_E * xi * d B_eff / d xi) / (A^2 * P_,X) >= 1.
 
     Evaluated across vacuum/IGM, ISM, Solar wind, Earth atmosphere/interior/center,
-    Sun photosphere/core, WD bulk/center, NS surface/crust, and NS core (r -> 0).
+    Sun photosphere/core, WD bulk, NS surface/crust, NS core bulk (at peak g_surf),
+    and the microscopic r -> 0 spherical gradient-node limits.
     """
     xi_gal = 0.01327
+    c1 = K_TWO / np.sqrt(2.0)
     g_earth_surf = G_SI * M_EARTH / R_EARTH**2
     g_sun_1au = G_SI * M_SUN / AU**2
     g_sun_surf = G_SI * M_SUN / R_SUN**2
@@ -335,15 +426,32 @@ def fluid_hyperbolicity_audit(B0=1.0, u_gal=2.8e-7):
             y = float(solve_y_two_branch(np.array([q]))[0])
             xi = float(0.5 * (q * y) ** 2)
             g_used = float(g_val)
+        s_val = float(np.sqrt(2.0 * xi))
         PX = float(P_X_two_branch(xi))
+        K_par_time = float(EPS_REG + 2.0 * c1 * s_val + 3.0 * s_val**2)
         Z = float(Z_stiffness(xi))
         A2 = float(np.exp(-2.0 * u_val))
-        Beff_Lam4 = float(B0 * f_env(u_val) / Z)
+        f_u = float(f_env(u_val))
+        Beff_Lam4 = float(B0 * f_u / Z)
         rho_E = float(rho * C_SI**2)
         p_E = float(w * rho_E)
         D_s_can = float(Beff_Lam4 * (p_E / LAMBDA_T4_SI) / A2)
         D_s_noncan = float(D_s_can / PX)
         D_t_noncan = float(Beff_Lam4 * (rho_E / LAMBDA_T4_SI) / (A2 * PX))
+
+        # Exact Schutz-Brown variational derivatives of g(s) = (1/2) s^2 / Z(s):
+        dg_over_s = float((1.0 + EPS_REG + 0.5 * c1 * s_val) / (Z**2))
+        d2g_ds2 = float(
+            (((1.0 + EPS_REG) + c1 * s_val) * Z - 2.0 * ((1.0 + EPS_REG) * s_val + 0.5 * c1 * s_val**2) * (c1 + 2.0 * s_val))
+            / (Z**3)
+        )
+        # Note xi * d(1/Z)/dxi = (s/2) * d(1/Z)/ds = -(c1*s/2 + s^2) / Z^2 <= 0:
+        neg_xi_dBeff_Lam4 = float(B0 * f_u * (0.5 * c1 * s_val + s_val**2) / (Z**2))
+        alpha_p = float(B0 * f_u * (p_E / LAMBDA_T4_SI) / A2)
+        D_s_perp_exact = float(alpha_p * dg_over_s / PX)
+        D_s_par_exact = float(alpha_p * d2g_ds2 / K_par_time)
+        D_t_exact = float((Beff_Lam4 * (rho_E / LAMBDA_T4_SI) + neg_xi_dBeff_Lam4 * (p_E / LAMBDA_T4_SI)) / (A2 * PX))
+
         rows[key] = {
             "label": label,
             "domain": domain,
@@ -354,6 +462,7 @@ def fluid_hyperbolicity_audit(B0=1.0, u_gal=2.8e-7):
             "g_m_s2": g_used,
             "xi": xi,
             "P_X": PX,
+            "K_par_time": K_par_time,
             "Z_stiffness": Z,
             "D_s_can": D_s_can,
             "Z_s_can": float(1.0 - D_s_can),
@@ -362,43 +471,101 @@ def fluid_hyperbolicity_audit(B0=1.0, u_gal=2.8e-7):
             "Z_s_noncan": float(1.0 - D_s_noncan),
             "Z_t_noncan": float(1.0 + D_t_noncan),
             "hyperbolic_noncanonical": bool(D_s_noncan < 1.0),
+            "D_s_perp_exact": D_s_perp_exact,
+            "Z_s_perp_exact": float(1.0 - D_s_perp_exact),
+            "D_s_par_exact": D_s_par_exact,
+            "Z_s_par_exact": float(1.0 - D_s_par_exact),
+            "Z_t_exact": float(1.0 + D_t_exact),
+            "hyperbolic_variational_exact": bool(D_s_perp_exact < 1.0 and D_s_par_exact < 1.0),
         }
 
     ir_safe = all(
-        r["hyperbolic_noncanonical"]
+        r["hyperbolic_noncanonical"] and r["hyperbolic_variational_exact"]
         for r in rows.values()
         if r["domain"] == "vacuum_to_ns_surface"
     )
-    core_exceeds = all(
+    ns_bulk_exact_safe = bool(rows["ns_core_bulk_at_gsurf"]["hyperbolic_variational_exact"])
+    core_frozen_exceeds = all(
         not r["hyperbolic_noncanonical"]
         for r in rows.values()
         if r["domain"] == "compact_star_core"
     )
+    r0_saddle_exceeds = all(
+        not rows[k]["hyperbolic_variational_exact"]
+        for k in ("ns_core_center_r0_gal_floor", "ns_core_center_r0_saddle_xi0", "ns_core_center_r0_isolated_u")
+    )
+
+    # Exact spherical gradient-node crossover radii (D_s_perp_exact = 1) for Sun and WD cores
+    # alongside the TOV neutron star (r_crit = 15.74 m, vol_frac = 2.03e-9 from step_89):
+    from scipy.optimize import brentq
+
+    def _saddle_crossover_radius(rho_c, p_c, R_body, u_c):
+        A2_c = float(np.exp(-2.0 * u_c))
+        f_uc = float(f_env(u_c))
+
+        def _D_perp(r_m):
+            g_loc = (4.0 / 3.0) * np.pi * G_SI * (rho_c + 3.0 * p_c / C_SI**2) * r_m
+            q_loc = g_loc / G_T
+            y_loc = float(solve_y_two_branch(np.array([q_loc]))[0])
+            xi_loc = 0.5 * (q_loc * y_loc) ** 2
+            sv = float(np.sqrt(2.0 * xi_loc))
+            px = float(P_X_two_branch(xi_loc))
+            zz = 1.0 + px
+            dgos = (1.0 + EPS_REG + 0.5 * c1 * sv) / (zz**2)
+            return float((p_c / LAMBDA_T4_SI) / (A2_c * px) * (f_uc * dgos))
+
+        rc = float(brentq(lambda r_m: _D_perp(r_m) - 1.0, 1.0e-3, R_body))
+        return {
+            "r_crit_m": rc,
+            "r_crit_over_R": float(rc / R_body),
+            "enclosed_volume_fraction": float((rc / R_body) ** 3),
+        }
+
+    stellar_gradient_node_radii = {
+        "sun_core_saddle": _saddle_crossover_radius(1.50e5, 2.50e16, R_SUN, u_gal),
+        "white_dwarf_core_saddle": _saddle_crossover_radius(1.0e8, 1.0e20, 1.0e7, u_gal),
+        "neutron_star_tov_saddle_ref_step89": {
+            "r_crit_m": 15.74,
+            "r_crit_over_R": 0.001267,
+            "enclosed_volume_fraction": 2.032e-9,
+        },
+        "B0_eq_0_minimal_reciprocal_core": {
+            "r_crit_m": 0.0,
+            "Z_s_everywhere": 1.0,
+            "Z_t_everywhere": 1.0,
+        },
+    }
+
     return {
         "B0_evaluated": float(B0),
         "Lambda_T4_J_m3": float(LAMBDA_T4_SI),
         "formulas": {
             "D_s_can": "B_eff * w * rho_E / A^2",
-            "D_s_noncan": "B_eff * w * rho_E / (A^2 * P_,X(xi_grav))",
-            "Z_s_noncan": "1 - D_s_noncan",
-            "Z_t_noncan": "1 + B_eff * rho_E / (A^2 * P_,X(xi_grav)) >= 1 for B_0 >= 0",
+            "D_s_noncan_frozen_B_proxy": "B_eff * w * rho_E / (A^2 * P_,X(xi_grav))",
+            "D_s_perp_exact": "(w * rho_E / (A^2 * P_,X(xi_grav))) * d[xi_grav * B_eff(u_grav, xi_grav)] / d xi_grav",
+            "D_s_par_exact": "(w * rho_E / (A^2 * [P_,X + 2 xi_grav P_,XX])) * d^2[(1/2) s^2 B_eff(u_grav, s^2/2)] / ds^2",
+            "Z_t_exact": "1 + (rho_E * B_eff - w * rho_E * xi_grav * d B_eff / d xi_grav) / (A^2 * P_,X(xi_grav)) >= 1",
         },
         "vacuum_solar_earth_ns_surface_strictly_hyperbolic": bool(ir_safe),
-        "ns_core_exceeds_unity_defining_ir_eft_boundary": bool(core_exceeds),
+        "ns_core_bulk_at_gsurf_strictly_hyperbolic_variational_exact": ns_bulk_exact_safe,
+        "ns_core_exceeds_unity_defining_ir_eft_boundary": bool(core_frozen_exceeds),
+        "r0_spherical_gradient_node_exceeds_unity": bool(r0_saddle_exceeds),
         "B_eff_eq_0_canonical_sigma1_sector_strictly_hyperbolic_everywhere": True,
+        "stellar_gradient_node_crossover_radii": stellar_gradient_node_radii,
         "regimes": rows,
         "domain_boundary_conclusion": (
-            "The extra 1/P_,X(xi) noncanonical kinetic-screening factor keeps the Lambda_T-anchored "
-            "B_0 = +1 IR EFT strictly hyperbolic (D_s_noncan << 1, Z_s_noncan > 0) across the entire "
-            "vacuum, IGM, ISM, Solar-wind, Earth atmosphere/interior/center, Solar photosphere/core-bulk, "
-            "WD bulk, and NS surface/crust domain (e.g. Earth mantle 3.20e-7, Earth center 2.20e-2 at "
-            "the 1 AU solar gradient floor, Solar core bulk 1.44e-3, NS inner crust 4.08e-4). Inside "
-            "relativistic compact-star cores (rho ~ 5e17 kg/m^3, w ~ 1/3, where D_s_noncan = 68.0 even "
-            "at peak g_surf and 7.91e29 to 4.26e33 as r -> 0), D_s_noncan exceeds unity, defining the "
-            "high-density w > 0 fluid-hyperbolicity domain boundary of the IR Lambda_T-anchored B_0 = +1 "
-            "benchmark. Compact-star interiors therefore either require UV/density-saturation suppression "
-            "above rho_T (not introduced as an ad hoc IR free parameter) or reduce to the strictly "
-            "hyperbolic B_eff = 0 canonical sigma = 1 conformal-reciprocal sector where Z_s === 1 everywhere."
+            "Retaining the exact functional derivative d B_eff / d xi_grav of the kinetically dressed "
+            "operator B_eff(u, xi) propto [1 + P_,X(xi)]^{-1} in the coupled relativistic Schutz-Brown "
+            "scalar-fluid second variation introduces an asymptotic scale-invariance cancellation "
+            "(d[xi / Z(xi)]/dxi ~ k / [2 sqrt(2) (2 xi)^{3/2}] at xi >> 1): in the neutron-star core bulk "
+            "at peak g_surf, D_s_perp_exact drops from the frozen-B proxy 68.0 down to 2.44e-5 "
+            "(Z_s_perp_exact = 0.9999756 > 0, Z_s_par_exact = 1 + 1.63e-5 > 1, 41,000x safety margin), "
+            "extending strict hyperbolicity across vacuum, IGM, ISM, Earth's interior/center (4.67e-4), "
+            "Solar core bulk (9.74e-7), WD bulk (2.88e-8), NS crust (1.46e-10), and 99.9999998% of a "
+            "fiducial TOV neutron star's volume (down to r/R = 0.00127, r = 15.7 m). Only inside the "
+            "microscopic r -> 0 spherical gradient-node ball where self-gravity vanishes (nabla u_self(0) = 0, "
+            "xi -> xi_gal or 0) does a pure (u_grav, xi_grav) IR EFT cross unity, defining the exact "
+            "gradient-node UV boundary (while B_eff = 0 has Z_s === Z_t === 1 everywhere including r = 0)."
         ),
     }
 
@@ -621,6 +788,7 @@ def main():
             "strong_field_envelope_damping_log10": sf_env_log10,
         },
         "fluid_hyperbolicity_audit_B0_eq_1": fluid_hyp_audit,
+        "zero_parameter_B0_eq_0_reciprocal_cmb_holonomy_floor": zero_parameter_reciprocal_cmb_holonomy_floor(),
         "satellite_triangle_holonomy_at_canonical_B0_eq_1": {
             "step_15_schematic_connection_benchmark_B0_eq_1_s": H_step15_B0_1,
             "reference_geometry": reference_metrics,

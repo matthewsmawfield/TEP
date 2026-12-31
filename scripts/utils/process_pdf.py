@@ -195,17 +195,44 @@ def compress_pdf(input_path, output_path, quality='ebook'):
 
 
 def embed_metadata(pdf_path, metadata):
-    """Embed metadata into PDF using exiftool."""
+    """Embed metadata into PDF atomically via a temporary output file."""
+    with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False) as tmp:
+        tmp_out = tmp.name
+    os.unlink(tmp_out)
     cmd = ['exiftool']
     for key, value in metadata.items():
         cmd.extend([f'-{key}={value}'])
-    cmd.extend(['-overwrite_original', pdf_path])
+    cmd.extend(['-o', tmp_out, pdf_path])
     try:
         subprocess.run(cmd, check=True, capture_output=True)
-        return True
-    except subprocess.CalledProcessError as e:
-        stderr = e.stderr.decode() if e.stderr else str(e)
-        raise RuntimeError(f"Exiftool metadata embedding failed: {stderr}")
+        if os.path.exists(tmp_out) and os.path.getsize(tmp_out) > 0:
+            os.replace(tmp_out, pdf_path)
+            return True
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        pass
+    finally:
+        if os.path.exists(tmp_out):
+            os.unlink(tmp_out)
+
+    # Pure-Python pypdf fallback if exiftool is unavailable or blocked
+    from pypdf import PdfReader, PdfWriter
+    reader = PdfReader(pdf_path)
+    writer = PdfWriter()
+    writer.clone_document_from_reader(reader)
+    writer.add_metadata({
+        '/Title': metadata.get('Title', ''),
+        '/Author': metadata.get('Author', ''),
+        '/Creator': metadata.get('Creator', ''),
+        '/Subject': metadata.get('Subject', ''),
+        '/Keywords': metadata.get('Keywords', ''),
+        '/Producer': metadata.get('Producer', ''),
+    })
+    with tempfile.NamedTemporaryFile(suffix='.pdf', delete=False, dir=str(Path(pdf_path).parent)) as tmp2:
+        tmp2_path = tmp2.name
+    with open(tmp2_path, 'wb') as f:
+        writer.write(f)
+    os.replace(tmp2_path, pdf_path)
+    return True
 
 
 def verify_metadata(pdf_path, expected_fields):

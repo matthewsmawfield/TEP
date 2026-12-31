@@ -183,6 +183,7 @@ def validate():
         and abs(s85['static_limit']['T_surface'] - 1.0) < 1e-5
         and all(abs(r['T_surface'] - 1.0) < 5e-2 for r in s85['rows'] if r['freq_hz'] <= 1e-5))
     s86 = read('step_86_unified_lensing_and_local_covariant_closure.json')
+    s86_sw = s86.get('split_weight_local_nonlinear_adm_closure', {})
     checks['step86_unified_lensing_and_local_covariant_closure'] = bool(
         s86['status'] == 'PASS'
         and s86['unified_lensing_and_shared_cone']['M_lens_over_M_dyn_sigma1'] == '1'
@@ -194,7 +195,10 @@ def validate():
         and s86['preferred_frame_ppn_general_sigma']['quantitative_checks_sigma1']['LLR_canonical_potential_charge_control']['passes']
         and s86['preferred_frame_ppn_general_sigma']['quantitative_checks_sigma1']['J1738_shell_shear_control']['passes']
         and s86['local_covariant_cuscuton_khronon_completion']['extra_propagating_scalar_DOF_on_SVT_cuscuton_branch'] == 0
-        and s86['local_covariant_cuscuton_khronon_completion']['strictly_local_covariant_action'])
+        and s86['local_covariant_cuscuton_khronon_completion']['strictly_local_covariant_action']
+        and s86_sw.get('split_weight_static_Psi_sp_equals_Phi_dyn_exact', False)
+        and s86_sw.get('c_GW_sq_equals_c_EM_sq_everywhere', False)
+        and s86_sw.get('curved_inhomogeneous_gauge_fixed_det_omega_degree') == 2)
     s87 = read('step_87_coupled_horizon_and_secular_pinning.json')
     checks['step87_coupled_horizon_and_secular_diagnostics'] = bool(
         s87['status'] == 'PASS'
@@ -229,6 +233,7 @@ def validate():
         and s88_sf['u=5.0'] < s88_sf['u=3.0']
         and s88_sf['u=10.0'] <= s88_sf['u=5.0']
         and s88_fh.get('vacuum_solar_earth_ns_surface_strictly_hyperbolic', False)
+        and s88_fh.get('ns_core_bulk_at_gsurf_strictly_hyperbolic_variational_exact', False)
         and s88_fh.get('ns_core_exceeds_unity_defining_ir_eft_boundary', False))
     s89 = read('step_89_relativistic_tov_binary_pulsar_closure.json')
     cov_thm = s89['symbolic_tolman_charge_theorem'].get('covariant_two_channel_stress_variation_theorem', {})
@@ -243,6 +248,7 @@ def validate():
         and s89['unified_two_branch_sigma1_binary_pulsar_closure']['j0337_triple_pulsar_sep']['passes']
         and s89['full_def_strong_field_closure_established_spherical_tov']
         and s89_fh.get('B_eff_eq_0_canonical_sigma1_sector', {}).get('strictly_hyperbolic_all_r', False)
+        and s89_fh.get('core_bulk_r_ge_0p0013_strictly_hyperbolic_variational_exact', False)
         and s89_fh.get('ir_B0_eq_1_hyperbolicity_boundary_identified', False))
     appendix_e_html = (ROOT / 'site/components/20_appendix_e.html').read_text()
     cited_artifacts = sorted(set(re.findall(r'results/[a-zA-Z0-9_]+\.json', appendix_e_html)))

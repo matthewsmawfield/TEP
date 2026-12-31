@@ -90,6 +90,35 @@ class ConsistencyRepairs(unittest.TestCase):
         earth_flux_background(n=200)
         self.assertEqual(unified_profile.OPERATOR, before)
 
+    def test_split_weight_nonlinear_adm_and_variational_disformal_hyperbolicity(self):
+        s86 = json.loads((ROOT / 'results/step_86_unified_lensing_and_local_covariant_closure.json').read_text())
+        sw = s86['split_weight_local_nonlinear_adm_closure']
+        self.assertTrue(sw['single_F_TT_candidate_obstruction_confirmed'])
+        self.assertTrue(sw['split_weight_static_Psi_sp_equals_Phi_dyn_exact'])
+        self.assertTrue(sw['c_GW_sq_equals_c_EM_sq_everywhere'])
+        self.assertTrue(sw['WKB_IGM_measure_equals_one'])
+        self.assertEqual(sw['curved_inhomogeneous_gauge_fixed_det_omega_degree'], 2)
+
+        s88 = json.loads((ROOT / 'results/step_88_microscopic_disformal_eft_closure.json').read_text())
+        fh88 = s88['fluid_hyperbolicity_audit_B0_eq_1']
+        self.assertTrue(fh88['ns_core_bulk_at_gsurf_strictly_hyperbolic_variational_exact'])
+        self.assertLess(fh88['regimes']['ns_core_bulk_at_gsurf']['D_s_perp_exact'], 1e-4)
+
+        s89 = json.loads((ROOT / 'results/step_89_relativistic_tov_binary_pulsar_closure.json').read_text())
+        fh89 = s89['two_branch_interior_backreaction']['step_88_disformal_fluid_hyperbolicity_tov_audit']
+        self.assertTrue(fh89['core_bulk_r_ge_0p0013_strictly_hyperbolic_variational_exact'])
+        self.assertLess(fh89['enclosed_nonhyperbolic_gradient_node_volume_fraction'], 1e-8)
+
+        # Gauss-Codazzi 4D equivalence, zero-parameter B=0 reciprocal holonomy floor, and SymPy Audit 6:
+        self.assertTrue(sw['nonlinear_4d_gauss_codazzi_residual_zero'])
+        self.assertTrue(sw['single_field_conformal_time_clock_factorization_verified'])
+        b0_floor = s88['zero_parameter_B0_eq_0_reciprocal_cmb_holonomy_floor']
+        self.assertGreater(b0_floor['meo_20000km_60deg_continental']['direction_reversed_CW_minus_CCW_s'], 3.0e-20)
+        self.assertLess(b0_floor['wettzell_gring_4mx4m_control']['ratio_to_earth_sagnac'], 1.0e-12)
+        nodes = fh88['stellar_gradient_node_crossover_radii']
+        self.assertLess(nodes['sun_core_saddle']['enclosed_volume_fraction'], 1.0e-17)
+        self.assertLess(nodes['white_dwarf_core_saddle']['enclosed_volume_fraction'], 1.0e-13)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -71,9 +71,7 @@
             <text id="~3000-km-baselines" fill="#4a5568" fill-rule="nonzero" font-family="Helvetica" font-size="13" font-weight="normal">
                 <tspan x="682" y="540">~3000 km baselines</tspan>
             </text>
-            <text id="10⁻¹⁸-precision-target" fill="#4a5568" fill-rule="nonzero" font-family="Helvetica" font-size="13" font-weight="normal">
-                <tspan x="681" y="555">10⁻¹⁸ precision target</tspan>
-            </text>
+            <text id="10-18-precision-target" fill="#4a5568" fill-rule="nonzero" font-family="Helvetica" font-size="13" font-weight="normal" text-anchor="middle" x="740" y="556">10<tspan dy="-4" font-size="9">−18</tspan><tspan dy="4"> precision target</tspan></text>
             <text id="GR-subtraction-required" fill="#4a5568" fill-rule="nonzero" font-family="Helvetica" font-size="13" font-weight="normal">
                 <tspan x="670.5" y="570">GR subtraction required</tspan>
             </text>

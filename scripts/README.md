@@ -74,7 +74,7 @@ python3 scripts/run_pipeline.py --phase all
 ## Top-Level Utilities
 
 - `run_pipeline.py` — Master pipeline orchestrator and non-destructive validator enforcing the pinned environment, canonical execution order, and Appendix E artifact contract.
-- `generate_site_pdf.py` — Renders the built HTML manuscript (`site/dist/index.html`) into the publication PDF (`A0-TEP-v0.20-Jakarta.pdf`) with embedded XMP/DOI metadata.
+- `generate_site_pdf.py` — Renders the built HTML manuscript (`site/dist/index.html`) into the publication PDF (`A0-TEP-v0.21-Jakarta.pdf`) with embedded XMP/DOI metadata.
 - `utils/` — PDF rendering, compression, and post-processing utilities (`html_to_pdf.py`, `process_pdf.py`, `compress_pdf.py`).
 
 ## Shared Pipeline Modules (`steps/`)

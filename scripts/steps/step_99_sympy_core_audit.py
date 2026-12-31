@@ -189,6 +189,126 @@ def audit_4_synchronization_holonomy_curl() -> dict:
     }
 
 
+def audit_5_split_weight_nonlinear_adm_and_disformal_hessian() -> dict:
+    """Verify split-weight local ADM static closure, G_loc(z), and exact Schutz-Brown disformal Hessian."""
+    s, k, eps_reg = sp.symbols("s k eps_reg", positive=True)
+    c1 = k / sp.sqrt(2)
+    Z = 1 + eps_reg + c1 * s + s**2
+    g_disf = sp.Rational(1, 2) * s**2 / Z
+    dg_over_s = sp.simplify(sp.diff(g_disf, s) / s)
+    expected_dg_over_s = sp.simplify((1 + eps_reg + c1 * s / 2) / Z**2)
+    assert sp.simplify(dg_over_s - expected_dg_over_s) == 0
+
+    # Asymptotic s >> 1 suppression factor relative to frozen-B 1/Z:
+    # (dg_over_s) / (1 / Z) = (1 + eps_reg + c1 * s / 2) / Z -> c1 / (2 s) = k / (2 sqrt(2) s) -> 0
+    ratio_vs_frozen_B = sp.simplify(dg_over_s * Z)
+    assert sp.limit(ratio_vs_frozen_B, s, sp.oo) == 0
+    assert sp.simplify(sp.limit(ratio_vs_frozen_B * s, s, sp.oo) - c1 / 2) == 0
+
+    # Split-weight Cavendish G_loc(z) & siren Xi(z) identity:
+    G_star, A_e, A_o, M_t, f_e, r_c = sp.symbols("G_star A_e A_o M_t f_e r_c", positive=True)
+    G_loc_e, G_loc_o = G_star * A_e**2, G_star * A_o**2
+    f_o = (A_e / A_o) * f_e
+    M_det = sp.simplify(
+        (((A_e / A_o) ** 2 * (G_loc_e * M_t) ** sp.Rational(5, 3) * f_e ** sp.Rational(11, 3)) / f_o ** sp.Rational(11, 3))
+        ** sp.Rational(3, 5)
+        / G_loc_o
+    )
+    h_obs = (4 * G_star * A_e / r_c) * M_t * (G_loc_e * M_t * f_e) ** sp.Rational(2, 3)
+    d_L_GW = sp.simplify((4 * G_loc_o * M_det * (G_loc_o * M_det * f_o) ** sp.Rational(2, 3)) / h_obs)
+    Xi_z = sp.simplify(d_L_GW / ((A_o**2 / A_e) * r_c))
+    assert sp.simplify(M_det - (A_e / A_o) * M_t) == 0
+    assert sp.simplify(Xi_z - A_e / A_o) == 0
+
+    # Ambient A_loc relational invariance of local binary-pulsar quadrupole GW damping (Rule 16):
+    A_amb, r_t, Om_t = sp.symbols("A_amb r_t Om_t", positive=True)
+    # Coordinate variables r_c = A_amb r_t, Om_c = A_amb Om_t, v_c = A_amb^2 (r_t Om_t), c_GW = c * A_amb^2:
+    E_bind_coord = sp.Rational(1, 2) * G_star * A_amb * M_t**2 / r_t
+    S_amp_quad = M_t * A_amb ** (-3) * (A_amb**2 * r_t * Om_t) ** 2
+    P_GW_coord = (1 / A_amb**2) * (G_star * (A_amb * Om_t) * S_amp_quad) ** 2 / G_star
+    rate_proper_tau = sp.simplify(A_amb ** (-1) * P_GW_coord / E_bind_coord)
+    quadrupole_damping_ratio = sp.simplify(rate_proper_tau / rate_proper_tau.subs(A_amb, 1))
+    assert quadrupole_damping_ratio == 1
+
+    return {
+        "variational_transverse_disformal_factor": str(dg_over_s),
+        "high_gradient_cancellation_limit_times_s": str(c1 / 2),
+        "derived_M_det": str(M_det),
+        "derived_Xi_z": str(Xi_z),
+        "binary_pulsar_quadrupole_damping_ambient_Aloc_ratio": int(quadrupole_damping_ratio),
+        "verified": True,
+    }
+
+
+def audit_6_minimal_reciprocal_holonomy_and_quartic_polynomial() -> dict:
+    """Verify parameter-free B_eff=0 reciprocal CMB-dipole holonomy, local two-way isotropy,
+    and smooth quartic gradient polynomial k=16 vs 16.03 consistency."""
+    c, L, u = sp.symbols("c L u", positive=True)
+    wx, wy, wz, nx, ny, nz, x, y = sp.symbols("wx wy wz nx ny nz x y", real=True)
+    dt = sp.Symbol("dt", real=True)
+
+    # 1. Exact B_eff = 0 reciprocal metric boosted into GCRS (foliation frame moving at w in GCRS):
+    w2 = wx**2 + wy**2 + wz**2
+    gam = 1 / sp.sqrt(1 - w2 / c**2)
+    U_cov = sp.Matrix([-gam, gam * wx / c, gam * wy / c, gam * wz / c])
+    eta = sp.diag(-1, 1, 1, 1)
+    Pi = eta + U_cov * U_cov.T
+    A = sp.exp(-u)
+    gtilde = -A**2 * (U_cov * U_cov.T) + A ** (-2) * Pi
+
+    dx_vec = sp.Matrix([c * dt, L * nx, L * ny, L * nz])
+    null_eq = sp.expand((dx_vec.T * gtilde * dx_vec)[0]).subs(nx**2, 1 - ny**2 - nz**2)
+    sol_cdt = sp.solve(null_eq, c * dt)
+    pos_branch = [s for s in sol_cdt if sp.simplify(s.subs({u: 0, wx: 0, wy: 0, wz: 0})) == L][0]
+    cdt_O1 = sp.series(pos_branch, u, 0, 2).removeO()
+    cdt_rev = cdt_O1.subs({nx: -nx, ny: -ny, nz: -nz})
+
+    # Forward minus backward flight time along chord L * n_hat, exact to all orders in w/c at O(u):
+    asym_cdt = sp.simplify(cdt_O1 - cdt_rev)
+    expected_asym = -8 * L * c * u * (nx * wx + ny * wy + nz * wz) / (c**2 - w2)
+    assert sp.simplify(asym_cdt - expected_asym) == 0
+
+    # Non-vanishing curl of B_eff = 0 synchronization 1-form Delta_sigma = -(4 gamma_w^2 / c^2) u(x,y) w:
+    u_fn = sp.Function("u")(x, y)
+    sig_x = -4 * u_fn * wx / (c**2 - w2)
+    sig_y = -4 * u_fn * wy / (c**2 - w2)
+    curl_z = sp.simplify(sp.diff(sig_y, x) - sp.diff(sig_x, y))
+    expected_curl_z = -4 * (sp.diff(u_fn, x) * wy - sp.diff(u_fn, y) * wx) / (c**2 - w2)
+    assert sp.simplify(curl_z - expected_curl_z) == 0
+
+    # 2. Smooth convex quartic gradient polynomial P((1/2) s^2) and foliation sound speed:
+    s_g, k_s, eps_r = sp.symbols("s_g k_s eps_r", positive=True)
+    xi_g = sp.Rational(1, 2) * s_g**2
+    P_poly = sp.Rational(1, 2) * eps_r * s_g**2 + (k_s / (3 * sp.sqrt(2))) * s_g**3 + sp.Rational(1, 4) * s_g**4
+    P_xi = sp.simplify(sp.diff(P_poly, s_g) / s_g)
+    assert sp.simplify(P_xi - (eps_r + k_s * sp.sqrt(xi_g) + 2 * xi_g)) == 0
+
+    # Longitudinal foliation sound speed squared v_par^2 = (d^2 P_poly / ds^2) / P_xi in (1, 3):
+    P_ss = sp.simplify(sp.diff(P_poly, s_g, 2))
+    v_par_sq = sp.simplify(P_ss / P_xi)
+    assert sp.limit(v_par_sq, s_g, 0) == 1
+    assert sp.limit(v_par_sq, s_g, sp.oo) == 3
+
+    # Exact dyadic k = 16 = (2 / beta_A^2)^4 gives a_eff = c H_0 / (4 sqrt(2)):
+    beta_A = sp.Integer(-1)
+    k_dyadic = (2 / beta_A**2) ** 4
+    assert k_dyadic == 16
+    c_H0 = sp.Symbol("c_H0", positive=True)
+    g_t = c_H0 / 2
+    a_eff_k16 = sp.simplify(4 * sp.sqrt(2) * g_t / k_dyadic)
+    assert sp.simplify(a_eff_k16 - c_H0 / (4 * sp.sqrt(2))) == 0
+
+    return {
+        "B0_zero_forward_minus_backward_cdt": str(asym_cdt),
+        "B0_zero_curl_z": str(curl_z),
+        "quartic_gradient_polynomial_P_s": str(P_poly),
+        "v_par_sq_IR_UV_limits": [1, 3],
+        "exact_dyadic_k": int(k_dyadic),
+        "a_eff_at_k16": str(a_eff_k16),
+        "verified": True,
+    }
+
+
 def main() -> int:
     print("=" * 72)
     print("TEP STEP 99: SYMPY SYMBOLIC AUDIT (PAPER 0)")
@@ -199,6 +319,8 @@ def main() -> int:
         "audit_2_causal_area_reciprocity_ppn": audit_2_causal_area_reciprocity_ppn(),
         "audit_3_screening_transfer_bracket": audit_3_screening_transfer_bracket(),
         "audit_4_synchronization_holonomy_curl": audit_4_synchronization_holonomy_curl(),
+        "audit_5_split_weight_nonlinear_adm_and_disformal_hessian": audit_5_split_weight_nonlinear_adm_and_disformal_hessian(),
+        "audit_6_minimal_reciprocal_holonomy_and_quartic_polynomial": audit_6_minimal_reciprocal_holonomy_and_quartic_polynomial(),
     }
 
     all_passed = True
@@ -222,7 +344,7 @@ def main() -> int:
 
     print(f"\nWrote {out_path}")
     print("=" * 72)
-    print(f"TEP (PAPER 0) SYMPY AUDIT: {'PASSED (4/4)' if all_passed else 'FAILED'}")
+    print(f"TEP (PAPER 0) SYMPY AUDIT: {'PASSED (6/6)' if all_passed else 'FAILED'}")
     print("=" * 72)
     return 0 if all_passed else 1
 
