@@ -289,7 +289,6 @@
     </script>
     
     <!-- MathJax for mathematical formulas -->
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <script>
         MathJax = {
             tex: {
@@ -304,6 +303,7 @@
             }
         };
     </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     
     
     <style>
@@ -1597,6 +1597,28 @@
         a, .doi a, .ref-item a, .reference a, .references a { word-break: normal !important; overflow-wrap: break-word !important; }
 </style>
       <meta name="citation_fulltext_html_url" content="https://mlsmawfield.com/tep/theory/">
+    <style id="tep-equation-no-vscroll">
+    @media screen {
+        .equation, pre.equation, p.equation, .equation-box {
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        .equation mjx-container[display="true"],
+        pre.equation mjx-container[display="true"],
+        p.equation mjx-container[display="true"],
+        .equation-box mjx-container[display="true"] {
+            overflow: visible;
+        }
+        mjx-container[display="true"] {
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+        mjx-assistive-mml {
+            max-height: 1px !important;
+            overflow: hidden !important;
+        }
+    }
+    </style>
 </head>
   <body>
     <header class="header" role="banner">
@@ -1714,15 +1736,7 @@
         window.addEventListener('beforeprint', () => { document.title = pdfTitle; });
         window.addEventListener('afterprint', () => { document.title = originalTitle; });
     </script>
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-            if (window.MathJax && window.MathJax.typesetPromise) {
-                window.MathJax.typesetPromise().catch(function (err) {
-                    console.error('MathJax error:', err.message);
-                });
-            }
-        });
-    </script>
+    <!-- MathJax 3 startup typesets static HTML automatically -->
 
     <script>
     /* TEP-FIT-WIDE-EQUATIONS */
